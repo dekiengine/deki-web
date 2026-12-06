@@ -1,0 +1,12 @@
+# Hugo build output
+public/
+resources/_gen/
+.hugo_build.lock
+
+# Pinned Hugo, if the deploy command is ever run by hand
+/hugo
+/hugo.exe
+
+# Wrangler
+.wrangler/
+node_modules/

@@ -1,0 +1,42 @@
+{{ define "main" }}
+{{/* `post` switches the body copy to the reading treatment: the site's prose
+     is mono and deliberately dim, which suits a spec strip and a caption but
+     not a page someone reads end to end. */}}
+<section class="content-page post">
+  <div class="content-inner">
+    <span class="stamp"><span class="idx">N</span>{{ $category := .Params.category | default "blog" }}<span>{{ or (T (printf "category_%s" $category)) $category }}</span></span>
+    <h1 class="content-title">{{ .Title }}</h1>
+    {{ with .Params.summary }}<p class="content-lede">{{ . }}</p>{{ end }}
+
+    <div class="meta-strip">
+      <div class="meta-cell">
+        <div class="key">{{ T "meta_posted" }}</div>
+        <div class="val"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format (T "date_long") }}</time></div>
+      </div>
+      {{ with .Params.author }}
+      <div class="meta-cell"><div class="key">{{ T "meta_by" }}</div><div class="val">{{ . }}</div></div>
+      {{ end }}
+      <div class="meta-cell"><div class="key">{{ T "meta_read" }}</div><div class="val">{{ T "reading_minutes" .ReadingTime }}</div></div>
+    </div>
+
+    {{/* Only a cover the post actually brought. The house placeholder fills a
+         card on the front page, where a missing picture would leave a hole in
+         a row; at the top of the post it would be decoration standing in for
+         nothing. */}}
+    {{ with .Params.cover }}
+      <figure class="post-cover">
+        <img src="{{ . }}" alt="{{ $.Params.coverAlt | default "" }}" loading="lazy">
+        {{/* coverCredit: who made what the picture shows, as markdown, on a
+             strip joined to its bottom edge. */}}
+        {{ with $.Params.coverCredit }}<figcaption class="post-credit">{{ . | markdownify }}</figcaption>{{ end }}
+      </figure>
+    {{ end }}
+
+    <div class="content-body">
+      {{ .Content }}
+    </div>
+
+    <a href="{{ "blog/" | relLangURL }}" class="section-link">&#8592; {{ T "all_posts" }}</a>
+  </div>
+</section>
+{{ end }}

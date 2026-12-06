@@ -1,0 +1,49 @@
+{{/* The sponsors, at the end of every page, above the footer. One big tile
+     each, all the same size: the mark, and how many of their devices are in
+     Deki. A tile opens the sponsor's own page (content/brands/), which is
+     where their devices and the links to their store are, so a sponsor is
+     added in one place. The last tile is the invitation. Friends follow, in
+     tiles of the same size, from the thanks page.
+
+     A mark goes here only with its owner's leave. */}}
+{{ with site.GetPage "/brands" }}
+<section id="sponsors" class="sponsors-band">
+  <div class="sponsors-head">
+    <h2 class="section-title">{{ .Title }}</h2>
+    {{ with site.GetPage "/thanks" }}<a href="{{ .RelPermalink }}" class="section-link">{{ T "footer_thanks" }} &#8594;</a>{{ end }}
+  </div>
+  {{ with .Params.summary }}<p class="sponsors-lede">{{ . }}</p>{{ end }}
+  <div class="sponsors-row">
+    {{ range .RegularPages.ByWeight }}
+    {{ $works := where .Params.devices "status" "works" }}
+    <a class="sponsor-card" href="{{ .RelPermalink }}">
+      <span class="sponsor-mark"><img src="{{ .Params.logo }}" width="{{ .Params.width }}" height="{{ .Params.height }}" alt="{{ .Title }}" loading="lazy"></span>
+      <span class="sponsor-device">
+        {{ if $works }}{{ T "sponsor_devices" (len $works) }}{{ else }}{{ range first 1 .Params.devices }}{{ .name }} &middot; {{ T "device_soon" }}{{ end }}{{ end }}
+      </span>
+    </a>
+    {{ end }}
+    <a class="sponsor-card sponsor-invite" href="mailto:devkirbyrawr@gmail.com">
+      <span class="sponsor-invite-title">+ {{ T "sponsor_invite_title" }}</span>
+      <span class="sponsor-device">{{ T "sponsor_invite_text" }}</span>
+    </a>
+  </div>
+  {{ with site.GetPage "/thanks" }}
+  {{ range where .Params.groups "id" "friends" }}
+  <div class="friends-head">
+    <h3 class="friends-title">{{ .title }}</h3>
+    {{ with .intro }}<p class="friends-lede">{{ . }}</p>{{ end }}
+  </div>
+  <div class="sponsors-row">
+    {{ range .entries }}
+    <a class="sponsor-card" href="{{ .url }}" rel="noopener">
+      {{ with .badge }}<span class="sponsor-badge">{{ . }}</span>{{ end }}
+      <span class="sponsor-mark"><img src="{{ .logo }}" width="{{ .width }}" height="{{ .height }}" alt="{{ .name }}" loading="lazy"></span>
+      {{ with .device }}<span class="sponsor-device">{{ . }}</span>{{ end }}
+    </a>
+    {{ end }}
+  </div>
+  {{ end }}
+  {{ end }}
+</section>
+{{ end }}

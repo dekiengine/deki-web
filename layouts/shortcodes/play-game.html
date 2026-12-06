@@ -1,0 +1,9 @@
+{{/* A game built with Deki's Web platform, playable in the post:
+       {{< play-game src="/play/farm/" poster="/img/news/farm-web.png" title="Tiny Farm" play="Play" >}}
+     Shows the poster with a Play button. Nothing of the game loads until
+     Play is pressed; then a frame with the game takes the poster's place.
+     The frame is the game's own size (width, height: 960x540 by default)
+     and is scaled to fit, so the game inside is never scaled and a click
+     lands where it is aimed. credit="..." (markdown) puts who made the art
+     on a strip joined to the bottom of the game. */}}
+{{ partial "play-game.html" (dict "id" (printf "game-%d" .Ordinal) "src" (.Get "src") "poster" (.Get "poster") "title" (.Get "title") "play" (.Get "play") "credit" (.Get "credit") "inner" .Inner "width" (.Get "width") "height" (.Get "height")) }}

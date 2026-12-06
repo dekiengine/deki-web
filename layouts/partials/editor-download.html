@@ -1,0 +1,8 @@
+<div class="dl-buttons">
+  {{ range $i, $f := .files }}
+    <a class="dl-btn{{ if eq $i 0 }} is-primary{{ end }}" data-os="{{ $f.os }}" href="{{ $f.url }}">
+      <span class="dl-btn-label">{{ replace $.label "{os}" (index $.names $f.os) }}</span>
+      {{ if gt $f.size 0 }}<span class="dl-btn-size">{{ printf "%.0f MB" (div (float $f.size) 1048576) }}</span>{{ end }}
+    </a>
+  {{ end }}
+</div>

@@ -1,0 +1,207 @@
+{{/* /store/: the store's front page. The app the store features beside
+     the Deki Store app, then a bar to search and filter, and right under it
+     every app as a shelf of cards.
+
+     The catalog (data/store.json) is the list the store owner signed. An app
+     is on this page because it is in that list, and each card's page is made
+     from it by content/store/_content.gotmpl. Nothing here is written by
+     hand, so the page cannot show an app that was never checked.
+
+     An app's name, summary and developer are the developer's own words. They
+     are printed as text and never as HTML: no safeHTML and no markdownify on
+     anything that comes from the catalog. */}}
+{{ define "head" }}<script src="/js/store.js" defer></script>{{ end }}
+
+{{ define "main" }}
+{{ $all := .Pages.ByTitle }}
+{{/* The store's own app is not one more card on the shelf: it has its own
+     card beside the featured app. */}}
+{{ $storeApp := false }}
+{{ range where $all "Params.app.id" site.Params.store_app }}{{ $storeApp = . }}{{ end }}
+{{ $apps := where $all "Params.app.id" "ne" site.Params.store_app }}
+
+{{/* The featured app: the first of params.store_featured that is in the
+     catalog, or else the first app with a screenshot. */}}
+{{ $featured := false }}
+{{ range site.Params.store_featured }}
+  {{ if not $featured }}{{ range where $apps "Params.app.id" . }}{{ $featured = . }}{{ end }}{{ end }}
+{{ end }}
+{{ if not $featured }}
+  {{ range $apps }}{{ if and (not $featured) .Params.app.screenshots }}{{ $featured = . }}{{ end }}{{ end }}
+{{ end }}
+
+<section class="shop-top">
+  <div class="shop-top-text">
+    <h1 class="shop-title">{{ .Title }}</h1>
+    <a class="shop-dev-link" href="{{ "store/developer/" | relLangURL }}">{{ T "store_dev_link" }} &rarr;</a>
+  </div>
+</section>
+
+{{ if $apps }}
+  {{/* The device models the apps run on, each once, for the device filter. */}}
+  {{ $rows := slice }}
+  {{ $seen := slice }}
+  {{ range $apps }}
+    {{ range partial "store-app-devices.html" .Params.app }}
+      {{ if not (in $seen .id) }}
+        {{ $seen = $seen | append .id }}
+        {{ $rows = $rows | append (dict "maker" .maker "model" .model "id" .id "system" (default "" .system) "name" .name "image" (default "" .image)) }}
+      {{ end }}
+    {{ end }}
+  {{ end }}
+  {{ $makers := slice }}
+  {{ range $rows }}{{ $makers = $makers | append .maker }}{{ end }}
+  {{ $paid := 0 }}
+  {{ range $apps }}{{ if gt (int (default 0 .Params.app.priceCents)) 0 }}{{ $paid = add $paid 1 }}{{ end }}{{ end }}
+  {{ $games := where $apps "Params.app.category" "game" }}
+  {{ $tools := where $apps "Params.app.category" "app" }}
+
+  {{/* The front: the featured app and the Deki Store app, above the bar,
+       so the bar sits right on top of the shelf it searches and filters. */}}
+  {{ if or $featured $storeApp }}
+  <section class="shop-front{{ if not (and $featured $storeApp) }} is-single{{ end }}">
+    {{ with $featured }}
+    {{ $app := .Params.app }}
+    {{ $paidApp := gt (int (default 0 $app.priceCents)) 0 }}
+    <a class="shop-feature" href="{{ .RelPermalink }}">
+      <span class="shop-feature-pic">
+        {{ range first 1 (default slice $app.screenshots) }}
+        <img{{ if le (int .width) 480 }} class="is-pixel"{{ end }} src="{{ printf "%s/%s" site.Params.store_files .path }}" alt="" width="{{ .width }}" height="{{ .height }}">
+        {{ end }}
+      </span>
+      <span class="shop-feature-text">
+        <span class="shop-label">{{ T "store_featured" }}</span>
+        <span class="shop-feature-name">{{ $app.name }}</span>
+        <span class="shop-feature-by">{{ $app.developer }}</span>
+        <span class="shop-feature-foot">
+          <span class="shop-price{{ if $paidApp }} is-paid{{ end }}">{{ if $paidApp }}{{ lang.FormatNumber 2 (div (float $app.priceCents) 100) }} &euro;{{ else }}{{ T "store_free" }}{{ end }}</span>
+          <span class="shop-feature-go">{{ T "store_view" }}<span class="shop-feature-arrow" aria-hidden="true">&rarr;</span></span>
+        </span>
+      </span>
+    </a>
+    {{ end }}
+    {{ with $storeApp }}{{ partial "store-app-band.html" . }}{{ end }}
+  </section>
+  {{ end }}
+
+  {{/* The bar: search, games or apps, free or paid and the order, and
+       under them the devices. store.js shows it and does the finding;
+       without JavaScript every app stays on the shelf. */}}
+  <div class="shop-bar" data-store-tools hidden>
+    <label class="shop-search">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" data-store-search placeholder="{{ T "store_search" }}" aria-label="{{ T "store_search" }}" autocomplete="off" spellcheck="false">
+    </label>
+    <div class="shop-filters">
+      {{ if and $games $tools }}
+      <div class="shop-tabs" role="group" aria-label="{{ T "store_category" }}">
+        <button type="button" class="is-on" data-store-category="" aria-pressed="true">{{ T "store_cat_all" }}</button>
+        <button type="button" data-store-category="game" aria-pressed="false">{{ T "store_cat_games" }}</button>
+        <button type="button" data-store-category="app" aria-pressed="false">{{ T "store_cat_apps" }}</button>
+      </div>
+      {{ end }}
+      {{ if and (gt $paid 0) (lt $paid (len $apps)) }}
+      <select data-store-price aria-label="{{ T "store_price_filter" }}">
+        <option value="">{{ T "store_price_filter" }}</option>
+        <option value="0">{{ T "store_free" }}</option>
+        <option value="1">{{ T "store_paid" }}</option>
+      </select>
+      {{ end }}
+      <select data-store-sort aria-label="{{ T "store_sort" }}">
+        <option value="name">{{ T "store_sort_name" }}</option>
+        <option value="price">{{ T "store_sort_price" }}</option>
+      </select>
+    </div>
+    {{/* Your devices: a tile for each device the apps run on, in one row
+         that scrolls sideways and never grows, with a list of brands and a box
+         to search that narrow it. Someone may pick several; the shelf keeps
+         the apps that run on any of them.
+         Picking one leaves on the shelf the apps that run on it, folds the
+         row to one line and is kept for the next visit (store.js). Without
+         JavaScript the row stays hidden and every app is on the shelf. */}}
+    {{ if gt (len $rows) 1 }}
+    <section class="shop-mine" data-store-mine hidden>
+      <div class="shop-mine-head">
+        <h2 class="shop-heading">{{ T "store_your_devices" }}</h2>
+        <div class="shop-mine-tools" data-mine-find>
+        {{ if gt (len ($makers | uniq)) 1 }}
+        <select class="shop-mine-brand" data-mine-brand aria-label="{{ T "store_brand" }}">
+          <option value="">{{ T "store_all_brands" }}</option>
+          {{ range sort ($makers | uniq) }}<option value="{{ . }}">{{ . }}</option>{{ end }}
+        </select>
+        {{ end }}
+        <label class="shop-mine-search">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="search" data-mine-search placeholder="{{ T "store_find_device" }}" aria-label="{{ T "store_find_device" }}" autocomplete="off" spellcheck="false">
+        </label>
+        </div>
+      </div>
+      <div class="shop-mine-picked" data-mine-picked hidden>
+        <span class="shop-mine-chips" data-mine-chips data-remove="{{ T "store_remove_device" }}"></span>
+        <button type="button" class="shop-mine-change" data-mine-add>+ {{ T "store_add_device" }}</button>
+        <button type="button" class="shop-mine-clear" data-mine-clear aria-label="{{ T "store_all_systems" }}">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div class="shop-mine-strip" data-mine-grid>
+      <div class="shop-mine-grid">
+        {{ range sort $rows "name" }}
+        <button type="button" class="shop-mine-tile" data-device="{{ .id }}" data-maker="{{ .maker }}" data-find="{{ lower (printf "%s %s %s" .maker .model .system) }}">
+          <span class="shop-mine-pic">{{ with .image }}<img src="{{ . }}" alt="" loading="lazy">{{ end }}</span>
+          <span class="shop-mine-maker">{{ .maker }}</span>
+          <span class="shop-mine-model">{{ .model }}</span>
+          {{ partial "store-system-tag.html" .system }}
+        </button>
+        {{ end }}
+      </div>
+        <button type="button" class="shop-mine-arrow is-prev" hidden aria-label="{{ T "store_prev_devices" }}">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
+        </button>
+        <button type="button" class="shop-mine-arrow is-next" hidden aria-label="{{ T "store_next_devices" }}">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+        </button>
+      </div>
+      <p class="shop-none" data-mine-none hidden>{{ T "store_device_none" }}</p>
+    </section>
+    {{ end }}
+  </div>
+
+
+  <section class="shop-shelf">
+    <div class="shop-shelf-head">
+      <h2 class="shop-heading">{{ T "store_shelf" }}</h2>
+      <span class="shop-found" data-store-found data-text="{{ T "store_found" }}">{{ T "store_found" | replaceRE "%d" (string (len $apps)) }}</span>
+    </div>
+    <p class="shop-none" data-store-none hidden>{{ T "store_none" }}</p>
+    <div class="shop-grid" data-store-grid data-yours="{{ T "store_runs_on_yours" }}">
+      {{ range $apps }}{{ partial "store-card.html" . }}{{ end }}
+    </div>
+  </section>
+{{ else }}
+  <section class="shop-shelf">
+    {{ with $storeApp }}<div class="shop-front is-single">{{ partial "store-app-band.html" . }}</div>{{ end }}
+    <p class="shop-none">{{ T "store_empty" }}</p>
+  </section>
+{{ end }}
+
+{{/* What the store does for someone who takes an app from it. */}}
+<section class="store-how">
+  <div class="store-how-grid">
+    <div class="store-how-item">
+      <span class="store-how-n">01</span>
+      <h2>{{ T "store_checked_title" }}</h2>
+      <p>{{ T "store_checked_text" }}</p>
+    </div>
+    <div class="store-how-item">
+      <span class="store-how-n">02</span>
+      <h2>{{ T "store_signed_title" }}</h2>
+      <p>{{ T "store_signed_text" }}</p>
+    </div>
+    <div class="store-how-item">
+      <span class="store-how-n">03</span>
+      <h2>{{ T "store_yours_title" }}</h2>
+      <p>{{ T "store_yours_text" }}</p>
+    </div>
+  </div>
+</section>
+{{ end }}

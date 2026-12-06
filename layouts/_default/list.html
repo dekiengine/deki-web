@@ -1,0 +1,144 @@
+{{ define "main" }}
+<section class="content-page post">
+  <div class="content-inner">
+    <h1 class="content-title">{{ .Title }}</h1>
+    {{ with .Params.summary }}<p class="content-lede">{{ . }}</p>{{ end }}
+
+    {{ with .Content }}<div class="content-body">{{ . }}</div>{{ end }}
+
+    {{ if eq .Section "packages" }}
+      {{/* The catalog is the registry, not a folder of hand-written pages.
+           Keeping the two in step by hand did not work: deki-3d shipped in
+           0.16.0 and was missing here for two releases, and nothing on the
+           site could have told anyone. Now a package exists on this page
+           because it exists in the registry, which is the same list the
+           editor's Package Manager installs from.
+
+           Fetched at build time, with the copy in data/ as the fallback so a
+           registry that is slow or down cannot fail a deploy, it only means
+           the page is as fresh as the last commit. */}}
+      {{ $registry := hugo.Data.registry }}
+      {{ $url := "https://dekiengine.github.io/registry/index.json" }}
+      {{ $fetched := try (resources.GetRemote $url) }}
+      {{ with $fetched.Err }}
+        {{ warnf "packages: cannot reach the registry (%s), using the bundled copy" . }}
+      {{ else }}
+        {{ $parsed := try (transform.Unmarshal $fetched.Value) }}
+        {{ with $parsed.Err }}
+          {{ warnf "packages: the registry did not parse (%s), using the bundled copy" . }}
+        {{ else }}
+          {{ $registry = $parsed.Value }}
+        {{ end }}
+      {{ end }}
+
+      {{/* A local page adds the hand-written summary, the category and the
+           body. A package without one still gets a card; it just links
+           straight to its own documentation. */}}
+      {{ $pages := dict }}
+      {{ range .Pages }}
+        {{ $pages = merge $pages (dict .Title .) }}
+      {{ end }}
+
+      {{ $cards := slice }}
+      {{ range $registry.packages }}
+        {{ $page := index $pages .id }}
+        {{ $cards = $cards | append (dict
+          "id" .id
+          "summary" (or (and $page $page.Params.summary) .description)
+          "href" (or (and $page $page.RelPermalink) .docs (printf "https://github.com/%s" .repo))
+          "version" .latest
+          "category" (or (and $page $page.Params.category) "other")
+          "tag" (and $page (or $page.Params.chip $page.Params.bus))
+          "chip" (and $page $page.Params.chip)
+          "bus" (and $page $page.Params.bus)
+          "cover" (and $page $page.Params.cover)
+          "deprecated" (or .deprecated .replacedBy (and $page $page.Params.deprecated))
+          "replacedBy" (or .replacedBy (and $page $page.Params.replacedBy))
+        ) }}
+      {{ end }}
+
+      {{/* A package published with a page here before it is in the registry
+           (it needs the next release to build) gets a card too, its status
+           where the version would be, so it can be found before it can be
+           installed. Only one with a status: a page that lost its registry
+           entry by mistake should be noticed, not listed. */}}
+      {{ $listed := slice }}
+      {{ range $registry.packages }}{{ $listed = $listed | append .id }}{{ end }}
+      {{ range .Pages }}
+        {{ if and .Params.status (not (in $listed .Title)) }}
+          {{ $cards = $cards | append (dict
+            "id" .Title
+            "summary" .Params.summary
+            "href" .RelPermalink
+            "version" .Params.status
+            "category" (or .Params.category "other")
+            "tag" (or .Params.chip .Params.bus)
+            "chip" .Params.chip
+            "bus" .Params.bus
+            "cover" .Params.cover
+          ) }}
+        {{ end }}
+      {{ end }}
+
+      {{ $groups := slice
+        (dict "key" "gameplay"   "label" (T "group_gameplay"))
+        (dict "key" "assets"     "label" (T "group_assets"))
+        (dict "key" "platform"   "label" (T "group_platform"))
+        (dict "key" "bus"        "label" (T "group_bus"))
+        (dict "key" "peripheral" "label" (T "group_peripheral"))
+        (dict "key" "data"       "label" (T "group_data"))
+        (dict "key" "other"      "label" (T "group_other"))
+      }}
+
+      {{/* A deprecated package is listed last, in a group of its own, with
+           what replaces it where its version would be. */}}
+      {{ $current := slice }}
+      {{ $deprecated := slice }}
+      {{ range $cards }}
+        {{ if .deprecated }}
+          {{ $deprecated = $deprecated | append (merge . (dict "category" "deprecated"
+            "version" (cond (ne (.replacedBy | default "") "") (printf (T "deprecated_use") .replacedBy) (T "deprecated_none")))) }}
+        {{ else }}
+          {{ $current = $current | append . }}
+        {{ end }}
+      {{ end }}
+      {{ $cards = $current | append $deprecated }}
+      {{ $groups = $groups | append (dict "key" "deprecated" "label" (T "group_deprecated")) }}
+
+      {{ range $groups }}
+        {{ $in := where $cards "category" .key }}
+        {{ if $in }}
+          <h2 class="catalog-heading">{{ .label | safeHTML }}</h2>
+          <div class="catalog-grid">
+            {{ range $in }}
+              <a class="catalog-card" href="{{ .href }}">
+                {{ with .cover }}<img class="card-cover" src="{{ . }}" alt="" width="720" height="480" loading="lazy">{{ end }}
+                <span class="card-body">
+                  <span class="card-title">{{ .id }}</span>
+                  <span class="card-summary">{{ .summary }}</span>
+                  <span class="card-tag">
+                    {{ with .chip }}{{ . }}{{ end }}{{ if and .chip .bus }} &middot; {{ end }}{{ with .bus }}{{ . }}{{ end }}
+                    {{ if .tag }} &middot; {{ end }}{{ .version }}
+                  </span>
+                </span>
+              </a>
+            {{ end }}
+          </div>
+        {{ end }}
+      {{ end }}
+
+    {{ else if .Pages }}
+      <div class="catalog-grid">
+        {{ range .Pages }}
+          <a class="catalog-card" href="{{ .Permalink }}">
+            <span class="card-body">
+              <span class="card-title">{{ .Title }}</span>
+              <span class="card-summary">{{ .Params.summary | default "" }}</span>
+            </span>
+          </a>
+        {{ end }}
+      </div>
+    {{ end }}
+  </div>
+</section>
+{{ end }}

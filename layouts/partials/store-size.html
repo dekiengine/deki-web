@@ -1,0 +1,5 @@
+{{/* A file size in bytes, as MB or KB. */}}
+{{ $bytes := float . }}
+{{ $text := printf "%.0f KB" (div $bytes 1024) }}
+{{ if ge $bytes 1048576.0 }}{{ $text = printf "%.1f MB" (div $bytes 1048576) }}{{ end }}
+{{ return $text }}

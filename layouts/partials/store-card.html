@@ -1,0 +1,38 @@
+{{/* One app on a shelf: its cover, name, developer, kind and price, and
+     once someone picks their device, that it runs on it. Called with the app's page. The
+     data- attributes are what store.js searches, filters and sorts by. */}}
+{{ $app := .Params.app }}
+{{ $paid := gt (int (default 0 $app.priceCents)) 0 }}
+{{ $devices := partial "store-app-devices.html" $app }}
+{{ $ids := slice }}
+{{ range $devices }}{{ $ids = $ids | append .id }}{{ end }}
+<a class="shop-card" href="{{ .RelPermalink }}"
+   data-systems="{{ delimit $ids " " }}"
+   data-search="{{ lower (printf "%s %s %s" $app.name $app.developer (default "" $app.summary)) }}"
+   data-category="{{ default "" $app.category }}"
+   data-paid="{{ if $paid }}1{{ else }}0{{ end }}"
+   data-price="{{ int (default 0 $app.priceCents) }}"
+   data-name="{{ lower $app.name }}">
+  {{/* The first screenshot is the cover. A small one is a device's screen,
+       drawn with hard pixels as the device draws it. An app without a
+       screenshot shows the first letter of its name. */}}
+  <span class="shop-card-cover">
+    {{ with first 1 (default slice $app.screenshots) }}
+      {{ range . }}<img{{ if le (int .width) 480 }} class="is-pixel"{{ end }} src="{{ printf "%s/%s" site.Params.store_files .path }}" alt="" width="{{ .width }}" height="{{ .height }}" loading="lazy">{{ end }}
+    {{ else }}
+      <span class="store-letter" aria-hidden="true">{{ substr $app.name 0 1 }}</span>
+    {{ end }}
+  </span>
+  {{/* Under the cover, on the page itself: the name with the price beside
+       it, then who made it and what kind it is. */}}
+  <span class="shop-card-body">
+    <span class="shop-card-head">
+      <span class="shop-card-name">{{ $app.name }}</span>
+      <span class="shop-price{{ if $paid }} is-paid{{ end }}">{{ if $paid }}{{ lang.FormatNumber 2 (div (float $app.priceCents) 100) }} &euro;{{ else }}{{ T "store_free" }}{{ end }}</span>
+    </span>
+    <span class="shop-card-by">{{ $app.developer }}{{ with $app.category }} &middot; {{ if eq . "game" }}{{ T "store_cat_game" }}{{ else }}{{ T "store_cat_app" }}{{ end }}{{ end }}</span>
+    {{/* Once someone picks their device, store.js says here that the app
+         runs on it. The app's page lists every device. */}}
+    <span class="shop-yours" hidden></span>
+  </span>
+</a>

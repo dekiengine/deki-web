@@ -1,0 +1,17 @@
+{{/* Stops the site build when a family in data/store_devices.yaml holds
+     boards that are not the same machine for an app: another build
+     (target) or another screen. Tested, verified and "does not run" are said
+     of a family, so a family that mixed T-Display and T-Display S3 would
+     promise one board what was seen on the other. */}}
+{{ $first := dict }}
+{{ range hugo.Data.store_devices.devices }}
+  {{ $family := default .id .family }}
+  {{ $have := index $first $family }}
+  {{ if $have }}
+    {{ if or (ne $have.target .target) (ne $have.screen .screen) }}
+      {{ errorf "data/store_devices.yaml: the family %q holds %s (%s, %s) and %s (%s, %s). A family is one machine: the same target and the same screen." $family $have.id $have.target $have.screen .id .target .screen }}
+    {{ end }}
+  {{ else }}
+    {{ $first = merge $first (dict $family (dict "id" .id "target" .target "screen" .screen)) }}
+  {{ end }}
+{{ end }}

@@ -1,0 +1,21 @@
+{{- /*
+  A page's last-modified date, for the sitemap and the structured data.
+
+  It is normally the date of the last commit that touched the page (.Lastmod,
+  from git). This repository's history starts at one commit, "Deki website",
+  which every page was part of; for a page nobody has changed since, git would
+  give that commit's date. data/lastmod.json keeps the date each page really
+  last changed before then, so those pages keep it. A page changed after the
+  first commit has a newer commit of its own and takes its date as usual.
+*/ -}}
+{{- $lm := .Lastmod -}}
+{{- with .GitInfo -}}
+  {{- if eq .Subject site.Data.lastmod.subject -}}
+    {{- with $.File -}}
+      {{- with index site.Data.lastmod.files (replace .Path "\\" "/") -}}
+        {{- $lm = time.AsTime . -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $lm -}}

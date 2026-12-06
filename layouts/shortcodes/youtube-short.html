@@ -1,0 +1,9 @@
+{{/* A YouTube Short, upright: {{< youtube-short id="..." title="..." >}}.
+     From YouTube's privacy-enhanced domain, which sets no cookies until the
+     video plays, so a reader who does not press play is not tracked. */}}
+<figure class="short-video">
+  <iframe src="https://www.youtube-nocookie.com/embed/{{ .Get "id" }}?rel=0&amp;playsinline=1"
+          title="{{ .Get "title" }}" loading="lazy"
+          allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+  {{ with .Get "title" }}<figcaption>{{ . }}</figcaption>{{ end }}
+</figure>

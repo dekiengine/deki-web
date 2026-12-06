@@ -1,0 +1,38 @@
+{{ define "main" }}
+{{/* Same reading treatment as a post, so the index's own standfirst and any
+     intro prose match what a reader gets one click later. */}}
+<section class="content-page post">
+  <div class="content-inner">
+    <span class="stamp"><span class="idx">N</span>{{ $category := .Params.category | default "blog" }}<span>{{ or (T (printf "category_%s" $category)) $category }}</span></span>
+    <h1 class="content-title">{{ .Title }}</h1>
+    {{ with .Params.summary }}<p class="content-lede">{{ . }}</p>{{ end }}
+
+    {{ with .Content }}<div class="content-body">{{ . }}</div>{{ end }}
+
+    {{ $posts := .Pages.ByDate.Reverse }}
+    {{ if $posts }}
+      <div class="post-list">
+        {{ range $p := $posts }}
+          <a class="post-row" href="{{ $p.Permalink }}">
+            {{/* The post's own cover, or the house picture the front page's
+                 news cards fall back to, so every row has one. */}}
+            <span class="post-thumb">
+              <img src="{{ $p.Params.cover | default "/img/news-default.png" }}" alt=""
+                   width="1200" height="675" loading="lazy">
+            </span>
+            <span class="post-body">
+              <span class="post-date">
+                <time datetime="{{ $p.Date.Format "2006-01-02" }}">{{ $p.Date.Format "2006 &middot; 01 &middot; 02" | safeHTML }}</time>
+              </span>
+              <span class="post-title">{{ $p.Title }}</span>
+              <span class="post-summary">{{ $p.Params.summary | default $p.Summary }}</span>
+            </span>
+          </a>
+        {{ end }}
+      </div>
+    {{ else }}
+      <p class="content-lede">{{ T "nothing_posted" }}</p>
+    {{ end }}
+  </div>
+</section>
+{{ end }}

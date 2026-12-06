@@ -1,0 +1,19 @@
+# Headers Cloudflare adds to the site's files. The files are served before the
+# Worker (src/worker.js) runs, so a header for a page goes here.
+
+# The store's developer page sends files in the signed-in developer's name, so
+# no other site may hold it in a frame and trick a click. A page cannot set
+# this rule itself: a meta tag ignores frame-ancestors. The rest of its policy
+# is in its own head (layouts/store/developer.html).
+/store/developer/*
+  Content-Security-Policy: frame-ancestors 'none'
+  X-Frame-Options: DENY
+/ja/store/developer/*
+  Content-Security-Policy: frame-ancestors 'none'
+  X-Frame-Options: DENY
+/ko/store/developer/*
+  Content-Security-Policy: frame-ancestors 'none'
+  X-Frame-Options: DENY
+/zh/store/developer/*
+  Content-Security-Policy: frame-ancestors 'none'
+  X-Frame-Options: DENY

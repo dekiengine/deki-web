@@ -1,0 +1,181 @@
+{{/* /store/developer/: where a developer signs in with GitHub and sends an
+     app for review. The page is the same for everyone; store-developer.js
+     asks the store's API (params.store_api) who is signed in and shows the
+     step they are at: sign in, accept the terms, or send a file and see
+     their uploads.
+
+     Everything the API answers is the developer's own text and is put on the
+     page as text only. The policy below lets the page run nothing but this
+     site's scripts and Turnstile's, and talk to nothing but the API: an
+     injected script could otherwise send files in the developer's name. The
+     site forbids framing it (static/_headers). No inline style is allowed:
+     the logo's animation is in main.css. */}}
+{{ define "head" }}
+  {{ $api := site.Params.store_api }}
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; connect-src {{ $api }}; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' blob:; base-uri 'none'; form-action 'none'">
+  <script src="/js/store-developer.js" defer></script>
+{{ end }}
+
+{{ define "main" }}
+{{ $api := site.Params.store_api }}
+{{/* The words the script shows, in this page's language, and the device
+     models it offers under "Devices" and "Needs". */}}
+{{ $keys := slice
+  "store_dev_withdraw" "store_dev_withdraw_sure" "store_dev_new_version" "store_dev_note" "store_dev_sent_on"
+  "store_dev_status_uploading" "store_dev_status_receiving" "store_dev_status_pending" "store_dev_status_approved"
+  "store_dev_status_published" "store_dev_status_rejected" "store_dev_status_withdrawn" "store_dev_status_failed"
+  "store_dev_hashing" "store_dev_describing" "store_dev_sending_shot" "store_dev_sending_build" "store_dev_sent"
+  "store_dev_withdrawn" "store_dev_turnstile_wait"
+  "store_dev_err_offline" "store_dev_err_login_failed" "store_dev_err_account_too_new" "store_dev_err_blocked"
+  "store_dev_err_signed_out" "store_dev_err_field" "store_dev_err_turnstile" "store_dev_err_app_id_taken"
+  "store_dev_err_version_not_newer" "store_dev_err_version_uploaded" "store_dev_err_today" "store_dev_err_waiting"
+  "store_dev_err_store_full" "store_dev_err_store_busy" "store_dev_err_too_many_apps" "store_dev_err_upload" "store_dev_err_rate"
+  "store_dev_err_other" "store_dev_err_big_file" "store_dev_err_shot_png" "store_dev_err_shot_big"
+  "store_dev_err_shots_count" "store_dev_err_nothing_changed" "store_dev_err_changes_today"
+  "store_dev_err_no_builds" "store_dev_err_same_system" "store_dev_err_pick_system" "store_dev_err_unknown_system"
+  "store_dev_err_file_app" "store_dev_err_file_code"
+  "store_dev_change_devices" "store_dev_send_devices" "store_dev_cancel" "store_dev_devices_sent" "store_dev_no_devices"
+  "store_dev_change_pending" "store_dev_change_rejected" "store_dev_change_withdraw" "store_dev_change_withdrawn"
+  "store_dev_app_id" "store_dev_name" "store_dev_summary" "store_dev_kind" "store_dev_target" "store_dev_version"
+  "store_dev_version_code" "store_dev_needs" "store_dev_min_screen" "store_dev_shots"
+  "store_dev_screen_or_larger" "store_dev_pick_system" "store_dev_remove" "store_dev_send_summary"
+  "store_dev_drop" "store_dev_drop_more" "store_dev_tested" "store_dev_tested_on"
+  "store_dev_where" "store_dev_leave_out" "store_dev_everywhere_help" "store_dev_where_all" "store_dev_where_except"
+  "store_dev_says_nothing" "store_dev_needs_nothing" "store_dev_build_needs"
+  "store_cat_game" "store_cat_app"
+  "store_need_keyboard" "store_need_trackball" "store_need_touch" "store_need_buttons" "store_need_wifi"
+  "store_need_bluetooth" "store_need_lora" "store_need_gps" "store_need_external-storage" "store_need_psram"
+  "store_need_spi" "store_need_i2c"
+}}
+{{ $text := dict }}
+{{ range $keys }}{{ $text = merge $text (dict (strings.TrimPrefix "store_" .) (T .)) }}{{ end }}
+{{/* Each model with its family: the developer marks families, and a
+     family of one model goes by that model's name. */}}
+{{ partial "store-family-check.html" . }}
+{{ $devices := slice }}
+{{ range hugo.Data.store_devices.devices }}
+  {{ $name := printf "%s %s" .maker .model }}
+  {{ $family := default .id .family }}
+  {{ $familyName := default $name (index (default dict hugo.Data.store_devices.families) $family) }}
+  {{ $devices = $devices | append (dict "id" .id "name" $name "family" $family "familyName" $familyName "target" .target "system" (default "" .system) "screen" .screen "has" (default slice .has)) }}
+{{ end }}
+
+<section class="shop-top dev-top">
+  <a class="dev-back" href="{{ "store/" | relLangURL }}">&larr; {{ T "store_shelf" }}</a>
+  <h1 class="shop-title">{{ .Title }}</h1>
+  <p class="dev-lede">{{ T "store_dev_lede" }}</p>
+</section>
+
+<section class="dev" id="dev" data-api="{{ $api }}" data-turnstile="{{ site.Params.store_turnstile }}" data-lang="{{ site.Language.Lang }}">
+  <script type="application/json" id="dev-text">{{ $text }}</script>
+  <script type="application/json" id="dev-devices">{{ $devices }}</script>
+
+  <noscript><p class="dev-note">{{ T "store_dev_noscript" }}</p></noscript>
+  <p class="dev-msg" id="dev-msg" role="status" aria-live="polite" hidden></p>
+
+  <p class="dev-note" data-view="loading">{{ T "store_dev_loading" }}</p>
+
+  {{/* Signed out. The button is a plain link to the API, which goes on to
+       GitHub and comes back here. */}}
+  <div class="dev-columns" data-view="signin" hidden>
+    <div class="dev-panel">
+      <h2 class="dev-h2">{{ T "store_dev_signin_title" }}</h2>
+      <p class="dev-text">{{ T "store_dev_signin_text" }}</p>
+      <a class="btn-primary dev-github" href="{{ $api }}/v1/login">{{ T "store_dev_signin" }}</a>
+    </div>
+    <div class="dev-panel">
+      <h2 class="dev-h2">{{ T "store_dev_steps_title" }}</h2>
+      <ol class="dev-steps">
+        <li>{{ T "store_dev_step1" }}</li>
+        <li>{{ T "store_dev_step2" }}</li>
+        <li>{{ T "store_dev_step3" }}</li>
+        <li>{{ T "store_dev_step4" }}</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="dev-who" data-view="who" hidden>
+    <span>{{ T "store_dev_signed_in" }} <b id="dev-login"></b></span>
+    <button type="button" class="dev-link" id="dev-signout">{{ T "store_dev_signout" }}</button>
+  </div>
+
+  <div class="dev-panel dev-terms" data-view="terms" hidden>
+    <h2 class="dev-h2">{{ T "store_dev_terms_title" }}</h2>
+    <p class="dev-text">{{ T "store_dev_terms_intro" }}</p>
+    <ol class="dev-steps">
+      {{ range seq 9 }}<li>{{ T (printf "store_dev_term%d" .) }}</li>{{ end }}
+    </ol>
+    <label class="dev-check"><input type="checkbox" id="dev-terms-ok"> {{ T "store_dev_terms_ok" }}</label>
+    <button type="button" class="btn-primary" id="dev-terms-accept" disabled>{{ T "store_dev_terms_accept" }}</button>
+  </div>
+
+  {{/* The submission. The app files come first: a Tactility .app says its
+       own id, name, version and system, so most apps need nothing else
+       typed. Each file is one line (made by store-developer.js); what a
+       device needs for it is folded away, and left alone every device of
+       its system gets it. The id and version fields show only when a file
+       cannot say them, such as a handheld's .zip. */}}
+  <form class="dev-panel dev-form" id="dev-form" data-view="upload" hidden novalidate>
+    <h2 class="dev-h2">{{ T "store_dev_form_title" }}</h2>
+
+    <div class="dev-builds" id="dev-builds"></div>
+    <label class="dev-drop" id="dev-drop">
+      <input type="file" id="dev-file-input" multiple class="dev-drop-input">
+      <span class="dev-drop-title" id="dev-drop-title">{{ T "store_dev_drop" }}</span>
+      <span class="dev-drop-help">{{ T "store_dev_drop_help" }}</span>
+    </label>
+
+    <div class="dev-pair dev-pair-3" id="dev-ids" hidden>
+      <label class="dev-field">
+        <span class="dev-label">{{ T "store_dev_app_id" }}</span>
+        <input name="appId" required maxlength="64" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="com.yourname.game">
+      </label>
+      <label class="dev-field">
+        <span class="dev-label">{{ T "store_dev_version" }}</span>
+        <input name="version" required maxlength="32" autocomplete="off" spellcheck="false" placeholder="1.0.0">
+      </label>
+      <label class="dev-field">
+        <span class="dev-label">{{ T "store_dev_version_code" }}</span>
+        <input name="versionCode" required type="number" min="1" max="2000000000" step="1" inputmode="numeric" placeholder="1">
+      </label>
+    </div>
+
+    <label class="dev-field">
+      <span class="dev-label">{{ T "store_dev_name" }}</span>
+      <input name="name" required maxlength="60" autocomplete="off">
+    </label>
+    <label class="dev-field">
+      <span class="dev-label">{{ T "store_dev_summary" }}</span>
+      <textarea name="summary" maxlength="200" rows="2"></textarea>
+    </label>
+    <div class="dev-field" role="radiogroup" aria-label="{{ T "store_dev_kind" }}">
+      <span class="dev-seg">
+        <label><input type="radio" name="category" value="game" checked><span>{{ T "store_cat_game" }}</span></label>
+        <label><input type="radio" name="category" value="app"><span>{{ T "store_cat_app" }}</span></label>
+      </span>
+    </div>
+
+    <div class="dev-field">
+      <span class="dev-label">{{ T "store_dev_shots" }}</span>
+      <div class="dev-shots" id="dev-shots"></div>
+      <label class="dev-drop dev-drop-small" id="dev-shots-drop">
+        <input type="file" id="dev-shots-input" accept="image/png" multiple class="dev-drop-input">
+        <span class="dev-drop-title">{{ T "store_dev_shots_drop" }}</span>
+        <span class="dev-drop-help">{{ T "store_dev_shots_help" }}</span>
+      </label>
+    </div>
+
+    <div class="dev-turnstile" id="dev-turnstile"></div>
+    <div class="dev-send">
+      <button type="submit" class="btn-primary" id="dev-submit">{{ T "store_dev_send" }}</button>
+      <span class="dev-progress" id="dev-progress" role="status" aria-live="polite"></span>
+    </div>
+  </form>
+
+  <div class="dev-mine" data-view="upload" hidden>
+    <h2 class="dev-h2">{{ T "store_dev_mine_title" }}</h2>
+    <p class="dev-note" id="dev-none" hidden>{{ T "store_dev_mine_none" }}</p>
+    <ul class="dev-uploads" id="dev-uploads"></ul>
+  </div>
+</section>
+{{ end }}

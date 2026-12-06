@@ -1,0 +1,167 @@
+{{/* One app of the store, in two columns. On the left: its name, who made
+     it and what it is, its screenshots, how to get it and how to check the
+     download. On the right, kept in view: one box with the price, the way to
+     get it and its details. On a phone the box comes right after the name.
+     Under both, more apps.
+
+     Everything from the catalog is printed as text. The address of a
+     download or a screenshot is the store's files address plus the catalog's
+     path, which the signing tool only accepts as lowercase letters, digits,
+     '.', '-', '_' and '/'. A screenshot is always a PNG the store's review
+     wrote out itself. */}}
+{{ define "head" }}<script src="/js/store.js" defer></script>{{ end }}
+
+{{ define "main" }}
+{{ $app := .Params.app }}
+{{ $shots := default slice $app.screenshots }}
+{{ $paid := gt (int (default 0 $app.priceCents)) 0 }}
+{{ $price := T "store_free" }}
+{{ if $paid }}{{ $price = printf "%s €" (lang.FormatNumber 2 (div (float $app.priceCents) 100)) }}{{ end }}
+{{ $kind := "" }}
+{{ with $app.category }}{{ if eq . "game" }}{{ $kind = T "store_cat_game" }}{{ else }}{{ $kind = T "store_cat_app" }}{{ end }}{{ end }}
+{{/* The store's own app, when the catalog has it. Every other app is then
+     installed from it first, and its files are the second way. The store
+     app itself can only be downloaded, so there the download comes first. */}}
+{{ $storePage := false }}
+{{ range where (where site.RegularPages "Section" "store") "Params.app.id" site.Params.store_app }}{{ $storePage = . }}{{ end }}
+{{ $viaStore := and $storePage (ne $app.id site.Params.store_app) }}
+{{ $shelf := site.GetPage "/store" }}
+
+<section class="shop-app">
+  <nav class="shop-crumbs" aria-label="{{ T "nav_store" }}">
+    {{ with $shelf }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}
+    {{ with $app.category }}<span aria-hidden="true">/</span><a href="{{ $shelf.RelPermalink }}#{{ if eq . "game" }}games{{ else }}apps{{ end }}">{{ if eq . "game" }}{{ T "store_cat_games" }}{{ else }}{{ T "store_cat_apps" }}{{ end }}</a>{{ end }}
+    <span aria-hidden="true">/</span><span>{{ $app.name }}</span>
+  </nav>
+
+  {{ $sizes := slice }}
+  {{ range $app.files }}{{ $sizes = $sizes | append (int .sizeBytes) }}{{ end }}
+  {{ $sizes = sort $sizes }}
+  <div class="shop-app-layout">
+    <header class="shop-app-head">
+      <h1 class="shop-app-name">{{ $app.name }}</h1>
+      <p class="shop-app-by">{{ $app.developer }}{{ with $kind }} &middot; {{ . }}{{ end }}</p>
+      {{ with $app.summary }}<p class="shop-app-summary">{{ . }}</p>{{ end }}
+    </header>
+
+    {{/* The box: the price, one button that leads to how to get the app,
+         and its details. */}}
+    <aside class="shop-app-side">
+      <div class="shop-buy">
+        <span class="shop-app-price{{ if not $paid }} is-free{{ end }}">{{ $price }}</span>
+        <a class="btn-primary shop-app-btn" href="#get">{{ T "store_get_app" (dict "Name" $app.name) }}</a>
+        <dl class="shop-buy-facts">
+          <div><dt>{{ T "store_version" }}</dt><dd>{{ $app.version }}</dd></div>
+          <div><dt>{{ T "store_size" }}</dt><dd>{{ partial "store-size.html" (index $sizes 0) }}{{ if ne (index $sizes 0) (index $sizes (sub (len $sizes) 1)) }} &ndash; {{ partial "store-size.html" (index $sizes (sub (len $sizes) 1)) }}{{ end }}</dd></div>
+          <div><dt>{{ T "store_devices" }}</dt><dd>{{ range $i, $d := partial "store-app-devices.html" $app }}{{ if $i }}, {{ end }}{{ $d.label }}{{ end }}</dd></div>
+        </dl>
+      </div>
+    </aside>
+
+    <div class="shop-app-body">
+    {{/* The screenshots in a row that scrolls sideways. Each is a link to its
+         picture; store.js opens it in a viewer instead and adds arrows to the
+         row. */}}
+    {{ if $shots }}
+    <div class="shop-shots" data-strip>
+      <div class="shop-shots-track" tabindex="0" role="group" aria-label="{{ T "store_shots_label" }}">
+        {{ range $index, $shot := $shots }}
+        <a class="shop-shot" href="{{ printf "%s/%s" site.Params.store_files $shot.path }}" data-shot="{{ $index }}" aria-label="{{ T "store_shot_alt" (dict "Name" $app.name) }} {{ add $index 1 }}">
+          <img{{ if le (int $shot.width) 480 }} class="is-pixel"{{ end }} src="{{ printf "%s/%s" site.Params.store_files $shot.path }}" alt="{{ T "store_shot_alt" (dict "Name" $app.name) }}" width="{{ $shot.width }}" height="{{ $shot.height }}"{{ if gt $index 1 }} loading="lazy"{{ end }}>
+        </a>
+        {{ end }}
+      </div>
+      <button class="shop-strip-arrow is-prev" type="button" hidden aria-label="{{ T "store_prev" }}">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
+      </button>
+      <button class="shop-strip-arrow is-next" type="button" hidden aria-label="{{ T "store_next" }}">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+      </button>
+    </div>
+    {{ end }}
+
+      {{/* The downloads, one row per device model: each file once for every
+           model in the store's list that it runs on (store-devices.html).
+           A build for a system such as Tactility shows each approved board
+           that has what the app needs; they share the one file. */}}
+      {{ $rows := slice }}
+      {{ range $app.files }}
+        {{ $file := . }}
+        {{ range partial "store-devices.html" $file }}
+          {{ $rows = $rows | append (dict "name" .name "device" . "file" $file) }}
+        {{ end }}
+      {{ end }}
+      {{/* How to get it. With the Deki Store app in the catalog, that comes
+           first and the files are the second way; the store app itself is
+           only a file. */}}
+      <h2 class="shop-heading" id="get">{{ T "store_get_app" (dict "Name" $app.name) }}</h2>
+      {{ if $viaStore }}
+      <div class="shop-way">
+        <h3 class="shop-way-title">{{ T "store_way_store" }}</h3>
+        <p class="shop-way-text">{{ T "store_via_text" (dict "Name" $app.name) }}</p>
+        <p class="shop-way-small">{{ T "store_way_missing" }} <a href="{{ $storePage.RelPermalink }}">{{ T "store_app_get" }} &rarr;</a></p>
+      </div>
+      {{ end }}
+      <div class="shop-way">
+        {{ if $viaStore }}<h3 class="shop-way-title">{{ T "store_way_file" }}</h3>{{ end }}
+      <div class="store-files">
+        {{ range sort $rows "name" }}
+        {{ $row := partial "store-file-row.html" (dict "device" .device "file" .file) }}
+        {{ if eq (default "public" .file.download) "public" }}
+        <a class="store-file" href="{{ printf "%s/%s" site.Params.store_files .file.path }}" download>{{ $row }}<span class="store-file-get">{{ T "store_get" }}</span></a>
+        {{ else }}
+        <span class="store-file is-closed">{{ $row }}<span class="store-file-get">{{ T "store_not_open" }}</span></span>
+        {{ end }}
+        {{ end }}
+      </div>
+      {{ with $rows }}<p class="store-marks-note">{{ T "store_marks_note" }}</p>{{ end }}
+      </div>
+
+      <h2 class="shop-heading">{{ T "store_verify" }}</h2>
+      <p class="store-note">{{ T "store_hash_note" }}</p>
+      <details class="store-hashes-fold">
+        <summary>{{ T "store_show_hashes" (dict "Count" (len $app.files)) }}</summary>
+        <dl class="store-hashes">
+          {{ range $app.files }}
+          {{ $names := slice }}{{ range partial "store-devices.html" . }}{{ $names = $names | append .name }}{{ end }}<div><dt>{{ with $names }}{{ delimit . ", " }}{{ end }}</dt><dd><code>{{ .sha256 }}</code></dd></div>
+          {{ end }}
+        </dl>
+      </details>
+    </div>
+  </div>
+
+  {{/* More apps: those of the same kind first. */}}
+  {{ $others := where (where site.RegularPages "Section" "store") "Params.app.id" "not in" (slice $app.id site.Params.store_app) }}
+  {{ $related := slice }}
+  {{ $ids := slice }}
+  {{ with $app.category }}{{ range (where $others "Params.app.category" .).ByTitle }}{{ $related = $related | append . }}{{ $ids = $ids | append .Params.app.id }}{{ end }}{{ end }}
+  {{ range $others.ByTitle }}{{ if not (in $ids .Params.app.id) }}{{ $related = $related | append . }}{{ end }}{{ end }}
+  {{ with first 4 $related }}
+  <section class="shop-related">
+    <h2 class="shop-heading">{{ T "store_more" }}</h2>
+    <div class="shop-grid">
+      {{ range . }}{{ partial "store-card.html" . }}{{ end }}
+    </div>
+  </section>
+  {{ end }}
+</section>
+
+{{/* The viewer store.js opens a screenshot in. */}}
+{{ if $shots }}
+<dialog class="shop-viewer" data-viewer aria-label="{{ T "store_shots_label" }}">
+  <img alt="" data-viewer-img>
+  <button class="shop-viewer-close" type="button" data-viewer-close aria-label="{{ T "store_close" }}">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+  </button>
+  {{ if gt (len $shots) 1 }}
+  <button class="shop-viewer-arrow is-prev" type="button" data-viewer-prev aria-label="{{ T "store_prev" }}">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
+  </button>
+  <button class="shop-viewer-arrow is-next" type="button" data-viewer-next aria-label="{{ T "store_next" }}">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+  </button>
+  <span class="shop-viewer-count" data-viewer-count></span>
+  {{ end }}
+</dialog>
+{{ end }}
+{{ end }}

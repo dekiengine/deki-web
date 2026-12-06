@@ -1,0 +1,7 @@
+{{/* The tag of the system a device runs apps through, such as Tactility:
+     its mark and its name. Called with the system's name; returns nothing
+     for a device that runs its build itself. */}}
+{{ with . }}
+{{ $system := index hugo.Data.store_devices.systems . }}
+<span class="shop-system-tag">{{ with $system }}{{ with .mark }}<img src="{{ . }}" alt="" width="14" height="14">{{ end }}{{ end }}{{ . }}</span>
+{{ end }}

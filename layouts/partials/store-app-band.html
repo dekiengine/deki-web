@@ -1,0 +1,42 @@
+{{/* The Deki Store app, as the card on the store's front beside the
+     featured app: what the app is, what it runs on, and where to get it.
+     Called with the store app's page.
+
+     It is quieter than the featured app beside it: one line of text and an
+     outlined button. What it runs on is a strip of every device model it
+     runs on, sliding slowly past: each with its photo, its brand over its
+     model, and the tag of the system it runs apps through. The strip is the
+     list twice over, so it loops without a jump; a short list is repeated
+     until it is long enough to fill the card. It stops while pointed at,
+     and stands still for someone who asks for less motion. */}}
+{{ $page := . }}
+{{ $devices := partial "store-app-devices.html" $page.Params.app }}
+{{ $loop := $devices }}
+{{ if $devices }}
+  {{ range seq 4 }}{{ if lt (len $loop) 5 }}{{ $loop = $loop | append $devices }}{{ end }}{{ end }}
+{{ end }}
+<div class="shop-storeapp">
+  <div>
+    <h2 class="shop-storeapp-title">{{ T "store_app_kicker" }}</h2>
+    <p class="shop-storeapp-lede">{{ T "store_app_short" }}</p>
+  </div>
+  <div class="shop-storeapp-runs">
+    <span class="shop-storeapp-runs-label">{{ T "store_app_runs_on" }}</span>
+    <div class="shop-marquee" style="--marquee-time: {{ mul (len $loop) 3 }}s">
+      <div class="shop-marquee-track">
+        {{ range $copy := slice 0 1 }}
+        <ul class="shop-marquee-group"{{ if $copy }} aria-hidden="true"{{ end }}>
+          {{ range $loop }}
+          <li>
+            <span class="shop-storeapp-pic">{{ with .image }}<img src="{{ . }}" alt="" loading="lazy">{{ end }}</span>
+            <span class="shop-storeapp-maker"><small>{{ .maker }}</small>{{ .model }}</span>
+            {{ partial "store-system-tag.html" .system }}
+          </li>
+          {{ end }}
+        </ul>
+        {{ end }}
+      </div>
+    </div>
+  </div>
+  <a class="btn-secondary shop-storeapp-btn" href="{{ $page.RelPermalink }}">{{ T "store_app_get" }}</a>
+</div>

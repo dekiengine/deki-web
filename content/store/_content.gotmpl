@@ -1,0 +1,22 @@
+{{/* One page per app in the store's catalog (data/store.json), in every
+     language. The catalog is the list the store owner signed, and it is the
+     only source: an app has a page here because it is in the catalog.
+
+     The path swaps the id's dots for slashes, so two ids can never share a
+     path; the address keeps the id as it is written. An address set here is
+     taken from the site's root, so each language adds its own folder, as
+     Hugo does for every other page. The app's own text
+     (name, summary, developer) is the developer's and is the same in every
+     language. It reaches the page as plain text only. */}}
+{{ $.EnableAllLanguages }}
+{{ $folder := "" }}
+{{ if ne $.Site.Language.Lang "en" }}{{ $folder = printf "/%s" $.Site.Language.Lang }}{{ end }}
+{{ range hugo.Data.store.apps }}
+  {{ $.AddPage (dict
+    "kind" "page"
+    "path" (replace .id "." "/")
+    "title" .name
+    "url" (printf "%s/store/%s/" $folder .id)
+    "params" (dict "summary" .summary "app" .)
+  ) }}
+{{ end }}

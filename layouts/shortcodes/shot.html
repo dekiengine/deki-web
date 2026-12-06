@@ -1,0 +1,7 @@
+{{/* A picture with who made what it shows on a strip joined to its bottom
+     edge, as wide as the picture:
+       {{< shot src="/img/news/x.png" alt="..." >}}Art: [pack](https://...) by [author](https://...).{{< /shot >}} */}}
+<figure class="post-shot">
+  <img src="{{ .Get "src" }}" alt="{{ .Get "alt" }}" loading="lazy">
+  {{ with .Inner }}<figcaption class="post-credit">{{ . | markdownify }}</figcaption>{{ end }}
+</figure>

@@ -1,0 +1,10 @@
+{{/* The page's `areas` (each a `title` and a `text`) as a grid of small cards:
+     what was a two-column table whose second column was a paragraph. */}}
+<div class="area-cards">
+  {{ range .Page.Params.areas }}
+  <div class="area-card">
+    <h3>{{ .title }}</h3>
+    <p>{{ .text | markdownify }}</p>
+  </div>
+  {{ end }}
+</div>

@@ -1,0 +1,120 @@
+{{/* A page's own link-preview card, 1200 by 630: its title, its summary and,
+     when it has one, its cover, on the site card's grid with its logo
+     (assets/og, from tools/make-og-base.py). Made at build time, so a new
+     page gets one without anyone drawing it. Returns the card's absolute URL.
+
+     The title is in the page's own language: Japanese, Chinese and Korean
+     pages draw with that language's Noto Sans. */}}
+{{ $page := . }}
+{{ $lang := site.Language.Lang }}
+{{ $cjk := in (slice "ja" "zh") $lang }}
+
+{{ $fonts := dict
+  "title" (resources.Get "og/fonts/SpaceGrotesk-Medium.ttf")
+  "mono" (resources.Get "og/fonts/JetBrainsMono-Regular.ttf")
+  "ja" (resources.Get "og/fonts/NotoSansJP-Medium.otf")
+  "zh" (resources.Get "og/fonts/NotoSansSC-Medium.otf")
+  "ko" (resources.Get "og/fonts/NotoSansKR-Medium.otf") }}
+{{ $titleFont := index $fonts "title" }}
+{{ $textFont := index $fonts "title" }}
+{{/* EM for og-wrap.html: at 0.62 its estimate is at least the real width
+     of every title and summary line on the site, measured with Pillow. */}}
+{{ $titleEm := 0.62 }}
+{{ $textEm := 0.62 }}
+{{/* How far images.Text moves down a line, as a share of the size, before
+     linespacing is added: measured on the cards, about 1 for Space Grotesk
+     and JetBrains Mono and 1.37 for the Noto fonts. */}}
+{{ $advance := 1.0 }}
+{{ with index $fonts $lang }}
+  {{ $titleFont = . }}
+  {{ $textFont = . }}
+  {{ $titleEm = 0.66 }}
+  {{ $textEm = 0.66 }}
+  {{ $advance = 1.37 }}
+{{ end }}
+
+{{/* The cover's box: COVER_* in tools/make-og-base.py. */}}
+{{ $coverX := 700 }}
+{{ $coverY := 150 }}
+{{ $coverW := 440 }}
+{{ $coverH := 330 }}
+
+{{ $cover := false }}
+{{ with $page.Params.cover }}
+  {{ $cover = resources.Get (strings.TrimPrefix "/" .) }}
+{{ end }}
+
+{{ $base := resources.Get "og/base.png" }}
+{{ $textW := 1060 }}
+{{ if $cover }}
+  {{ $base = resources.Get "og/base-cover.png" }}
+  {{ $textW = 590 }}
+{{ end }}
+
+{{/* Above the title: what kind of page this is, and a post's date. */}}
+{{ $label := "" }}
+{{ if and (eq $page.Section "blog") $page.IsPage }}
+  {{ $label = printf "NEWS · %s" ($page.Date.Format "2006-01-02") }}
+{{ else if eq $page.Section "blog" }}
+  {{ $label = "NEWS" }}
+{{ else if and (eq $page.Section "packages") $page.IsPage }}
+  {{ $label = "PACKAGE" }}
+{{ end }}
+
+{{/* The title is the same size on every card, so the logo stays the main
+     part: at most four lines, the last cut with "…" when it runs on. */}}
+{{ $title := $page.Title }}
+{{ $titleSize := 44 }}
+{{ $titleLines := partial "og-wrap.html" (dict "text" $title "size" $titleSize "width" $textW "max" 4 "em" $titleEm "cjk" $cjk) }}
+
+{{/* Under the title, a short line that makes people click: the page's own
+     `card` from its front matter, or else its summary. */}}
+{{ $desc := or $page.Params.card $page.Params.summary $page.Summary | plainify | htmlUnescape }}
+{{ $descSize := 26 }}
+{{ $titleLead := int (math.Ceil (mul $titleSize (math.Max 1.12 $advance))) }}
+{{ $descLead := int (math.Ceil (mul $descSize (math.Max 1.5 $advance))) }}
+{{ $titleGap := sub $titleLead (int (math.Ceil (mul $titleSize $advance))) }}
+{{ $descGap := sub $descLead (int (math.Ceil (mul $descSize $advance))) }}
+
+{{ $y := 222 }}
+{{ $filters := slice }}
+{{ with $label }}
+  {{ $filters = $filters | append (images.Text . (dict "font" (index $fonts "mono") "size" 20 "color" "#3ac3ff" "x" 68 "y" 186)) }}
+{{ end }}
+{{ $filters = $filters | append (images.Text (delimit $titleLines "\n") (dict "font" $titleFont "size" $titleSize "color" "#e8e6e1" "x" 66 "y" $y "linespacing" $titleGap)) }}
+{{ $y = add $y (mul (len $titleLines) $titleLead) 24 }}
+
+{{/* The line is short: at most two lines, in whole sentences, never one cut
+     short. When not even the first fits, the card has none. */}}
+{{ $descMax := div (sub 540 $y) $descLead }}
+{{ if gt $descMax 2 }}
+  {{ $descMax = 2 }}
+{{ end }}
+{{ $keep := "" }}
+{{ $full := false }}
+{{ range findRE `(?s).+?(?:[.!?]["')]?(?:\s+|$)|[。！？]|$)` $desc }}
+  {{ if not $full }}
+    {{ $try := printf "%s%s" $keep . }}
+    {{ $l := partial "og-wrap.html" (dict "text" (trim $try " \n") "size" $descSize "width" $textW "max" 99 "em" $textEm "cjk" $cjk) }}
+    {{ if le (len $l) $descMax }}
+      {{ $keep = $try }}
+    {{ else }}
+      {{ $full = true }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+{{ with trim $keep " \n" }}
+  {{ $descLines := partial "og-wrap.html" (dict "text" . "size" $descSize "width" $textW "max" 99 "em" $textEm "cjk" $cjk) }}
+  {{ $filters = $filters | append (images.Text (delimit $descLines "\n") (dict "font" $textFont "size" $descSize "color" "#b4b4ae" "x" 67 "y" $y "linespacing" $descGap)) }}
+{{ end }}
+
+{{ if $cover }}
+  {{ $fit := $cover.Fit (printf "%dx%d" $coverW $coverH) }}
+  {{ $cx := add $coverX (div (sub $coverW $fit.Width) 2) }}
+  {{ $cy := add $coverY (div (sub $coverH $fit.Height) 2) }}
+  {{ $filters = $filters | append (images.Overlay $fit $cx $cy) }}
+{{ end }}
+
+{{ $card := $base | images.Filter $filters }}
+{{ $card = $card.Process "jpg q88" }}
+{{ return $card.Permalink }}

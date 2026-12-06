@@ -1,0 +1,77 @@
+{{/* Wraps text for a link-preview card: returns the lines that fit WIDTH
+     pixels at SIZE, at most MAX of them, the last one cut with "…" when the
+     text runs on.
+
+     images.Text cannot measure, so the widths are estimates: a character is
+     taken as EM of the size, capitals and digits as 1.25 EM, narrow letters
+     and punctuation as 0.55 EM (wide characters, CJK and Hangul, as 1). The
+     estimates lean wide, so a line ends a little early rather than off the
+     card. Japanese and Chinese have no spaces, so they break between any two
+     characters; other text breaks between words. */}}
+{{ $text := .text }}
+{{ $size := .size }}
+{{ $width := .width }}
+{{ $max := .max }}
+{{ $em := .em }}
+{{ $cjk := .cjk }}
+
+{{/* Tokens: words with their following space, or single characters. */}}
+{{ $tokens := slice }}
+{{ if $cjk }}
+  {{ $word := "" }}
+  {{ range split $text "" }}
+    {{ if findRE `^[\x21-\x7e]$` . }}
+      {{ $word = printf "%s%s" $word . }}
+    {{ else }}
+      {{ with $word }}{{ $tokens = $tokens | append . }}{{ end }}
+      {{ $word = "" }}
+      {{ $tokens = $tokens | append . }}
+    {{ end }}
+  {{ end }}
+  {{ with $word }}{{ $tokens = $tokens | append . }}{{ end }}
+{{ else }}
+  {{ range split $text " " }}{{ with . }}{{ $tokens = $tokens | append (printf "%s " .) }}{{ end }}{{ end }}
+{{ end }}
+
+{{ $lines := slice }}
+{{ $line := "" }}
+{{ $lineW := 0.0 }}
+{{ $cut := false }}
+{{ range $tokens }}
+  {{ if not $cut }}
+    {{ $w := 0.0 }}
+    {{ range split . "" }}
+      {{ if findRE `^[A-Z0-9mwMW@%&]$` . }}
+        {{ $w = add $w (mul $size $em 1.25) }}
+      {{ else if findRE `^[ijlft.,:;'!|() ]$` . }}
+        {{ $w = add $w (mul $size $em 0.55) }}
+      {{ else if findRE `^[\x00-\x7f]$` . }}
+        {{ $w = add $w (mul $size $em) }}
+      {{ else }}
+        {{ $w = add $w (mul $size 1.0) }}
+      {{ end }}
+    {{ end }}
+    {{ if and (gt (add $lineW $w) $width) (ne $line "") }}
+      {{ $lines = $lines | append (strings.TrimRight " " $line) }}
+      {{ $line = "" }}
+      {{ $lineW = 0.0 }}
+      {{ if ge (len $lines) $max }}{{ $cut = true }}{{ end }}
+    {{ end }}
+    {{ if not $cut }}
+      {{ $line = printf "%s%s" $line . }}
+      {{ $lineW = add $lineW $w }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+{{ if and (not $cut) (ne $line "") }}
+  {{ $lines = $lines | append (strings.TrimRight " " $line) }}
+{{ end }}
+{{ if $cut }}
+  {{ $last := index $lines (sub (len $lines) 1) }}
+  {{ $runes := split $last "" }}
+  {{ $keep := sub (len $runes) 2 }}
+  {{ if lt $keep 1 }}{{ $keep = 1 }}{{ end }}
+  {{ $last = printf "%s…" (strings.TrimRight " ,.;:、。" (delimit (first $keep $runes) "")) }}
+  {{ $lines = first (sub (len $lines) 1) $lines | append $last }}
+{{ end }}
+{{ return $lines }}

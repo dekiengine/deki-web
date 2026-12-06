@@ -1,0 +1,49 @@
+{{/* The device models one file of an app runs on, from the store's list of
+     devices (data/store_devices.yaml): those that take the file's build,
+     have everything the file needs, a screen at least as large as it asks
+     for, and whose family the developer does not say it fails on (notOn).
+     A model the developer never marked, like one added to the list later,
+     is in. Tested, verified and notOn name families: the boards that are
+     the same machine ("family" in store_devices.yaml, else the model alone).
+     Each comes back as its entry plus "name" (maker and model), "label" (the
+     name, and the system it runs apps through when it has one) and "mark":
+     "verified" (the store ran it there), "tested" (the developer did) or
+     "unknown". FileForDevice and MarkForDevice in deki-store say the same on
+     a device.
+
+     Called with the file. A build no listed model takes returns nothing:
+     the store promises no device for it. */}}
+{{ partial "store-family-check.html" . }}
+{{ $file := . }}
+{{ $needs := slice }}
+{{ range split (default "" $file.needs) " " }}{{ with . }}{{ $needs = $needs | append . }}{{ end }}{{ end }}
+{{ $tested := split (default "" $file.testedOn) " " }}
+{{ $notOn := split (default "" $file.notOn) " " }}
+{{ $verified := split (default "" $file.verifiedOn) " " }}
+{{ $minW := 0 }}
+{{ $minH := 0 }}
+{{ with $file.minScreen }}
+  {{ $size := split . "x" }}
+  {{ $minW = int (index $size 0) }}
+  {{ $minH = int (index $size 1) }}
+{{ end }}
+{{ $out := slice }}
+{{ range hugo.Data.store_devices.devices }}
+  {{ $family := default .id .family }}
+  {{ if and (eq .target $file.target) (not (in $notOn $family)) }}
+    {{ $has := .has }}
+    {{ $ok := true }}
+    {{ range $needs }}{{ if not (in $has .) }}{{ $ok = false }}{{ end }}{{ end }}
+    {{ $size := split .screen "x" }}
+    {{ if or (lt (int (index $size 0)) $minW) (lt (int (index $size 1)) $minH) }}{{ $ok = false }}{{ end }}
+    {{ if $ok }}
+      {{ $name := printf "%s %s" .maker .model }}
+      {{ $label := $name }}
+      {{ with .system }}{{ $label = printf "%s (%s)" $name . }}{{ end }}
+      {{ $mark := "unknown" }}
+      {{ if in $verified $family }}{{ $mark = "verified" }}{{ else if in $tested $family }}{{ $mark = "tested" }}{{ end }}
+      {{ $out = $out | append (merge . (dict "name" $name "label" $label "mark" $mark "family" $family)) }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+{{ return $out }}

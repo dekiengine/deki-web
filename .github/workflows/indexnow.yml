@@ -1,0 +1,73 @@
+# After a push to main goes live, tell search engines which pages changed.
+#
+# Cloudflare Workers Builds deploys the push; this builds the site before and
+# after it, waits until dekiengine.com/version.txt shows the push (or a later
+# commit), and submits the changed pages over IndexNow (tools/indexnow.py).
+# Run by hand, it submits every page.
+name: IndexNow
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:  # by hand: submits every page
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  HUGO_VERSION: "0.165.0"  # the same Hugo as the deploy (wrangler.jsonc)
+
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # page dates come from git
+
+      - name: Install Hugo
+        run: |
+          curl -sSfL "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.tar.gz" | tar -xz -C "$RUNNER_TEMP" hugo
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/hugo" version
+
+      - name: Build the site after the push
+        run: hugo --gc --minify --quiet -d "$RUNNER_TEMP/new"
+
+      - name: Build the site before the push
+        if: github.event_name == 'push'
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if [ -z "$BEFORE" ] || [ "$BEFORE" = 0000000000000000000000000000000000000000 ] || ! git cat-file -e "$BEFORE^{commit}"; then
+            echo "No earlier commit to compare with: every page will be submitted."
+            exit 0
+          fi
+          git worktree add --detach "$RUNNER_TEMP/oldsrc" "$BEFORE"
+          cd "$RUNNER_TEMP/oldsrc"
+          hugo --gc --minify --quiet -d "$RUNNER_TEMP/old" || {
+            echo "The earlier commit does not build: every page will be submitted."
+            rm -rf "$RUNNER_TEMP/old"
+          }
+
+      - name: Wait for the deploy
+        run: |
+          for i in $(seq 1 60); do
+            live=$(curl -sf "https://dekiengine.com/version.txt?t=$(date +%s)" | tr -d '[:space:]' || true)
+            if [ "$live" = "$GITHUB_SHA" ] || { [ -n "$live" ] && git merge-base --is-ancestor "$GITHUB_SHA" "$live" 2>/dev/null; }; then
+              echo "Live: $live"
+              exit 0
+            fi
+            echo "Live is ${live:-unknown}, waiting for $GITHUB_SHA"
+            sleep 20
+          done
+          echo "The deploy did not show up within 20 minutes."
+          exit 1
+
+      - name: Submit to IndexNow
+        run: python3 tools/indexnow.py --old "$RUNNER_TEMP/old" --new "$RUNNER_TEMP/new"

@@ -1,0 +1,44 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "hugo-dekiengine",
+  "compatibility_date": "2026-04-03",
+  "main": "src/worker.js",
+  "observability": {
+    "enabled": true
+  },
+  "assets": {
+    "directory": "public",
+    "binding": "ASSETS"
+  },
+  // Pin the Hugo that builds this site instead of taking whatever the build
+  // image ships. The image was on 0.147.7 while local builds were on 0.165.0,
+  // which means a template feature newer than the image's Hugo would pass
+  // locally and fail - or worse, silently render differently - up here. The
+  // download is the same extended release used locally, verified on
+  // linux/amd64. --gc --minify matches the local command too, so the HTML that
+  // deploys is the HTML that was tested. Bump the version in all three places
+  // on this line together.
+  //
+  // Before Hugo: the page dates come from git (enableGitInfo), which needs the
+  // whole history, and a build checkout may be shallow. Fetch it, or build
+  // without git dates if that fails rather than give every page today's date.
+  // After Hugo: version.txt names the commit that is live, which the IndexNow
+  // workflow (.github/workflows/indexnow.yml) waits for.
+  "build": {
+    "command": "if ! git rev-parse --git-dir >/dev/null 2>&1 || { [ \"$(git rev-parse --is-shallow-repository)\" = true ] && ! GIT_TERMINAL_PROMPT=0 git fetch --quiet --unshallow; }; then echo 'No git history: building without git dates'; export HUGO_ENABLEGITINFO=false; fi; curl -sSfL https://github.com/gohugoio/hugo/releases/download/v0.165.0/hugo_extended_0.165.0_linux-amd64.tar.gz | tar -xz hugo && ./hugo --gc --minify && echo \"${WORKERS_CI_COMMIT_SHA:-unknown}\" > public/version.txt"
+  },
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+
+  // Ko-fi donations, read by the milestone bar (migrations/0001). Without the
+  // binding the site still works: /api/kofi answers 503 and the bar keeps the
+  // figure it was built with.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "deki-donations",
+      "database_id": "9ea7154a-204e-4fec-8ac6-8e2ca29eddaa"
+    }
+  ]
+}

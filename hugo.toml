@@ -1,0 +1,129 @@
+baseURL = 'https://dekiengine.com/'
+title = 'Deki Engine'
+
+# English at /, Japanese at /ja/, Simplified Chinese at /zh/, Korean at /ko/.
+# A page is translated by a sibling file with
+# the language in its name (engine.md -> engine.ja.md); layout text is in
+# i18n/<language>.yaml. A page without a translation is only in English.
+defaultContentLanguage = 'en'
+# Japanese has no spaces between words: count reading time and cut summaries
+# by character instead.
+hasCJKLanguage = true
+
+# A page's last-modified date (the sitemap's lastmod, and dateModified in the
+# structured data) is the date of the last commit that touched it, so search
+# engines see which pages changed. Needs the full git history: the deploy's
+# build command fetches it, and turns this off if it cannot. Pages not changed
+# since the repository's first commit keep their earlier date from
+# data/lastmod.json (layouts/partials/lastmod.html).
+enableGitInfo = true
+[frontmatter]
+  lastmod = [':git', 'lastmod', ':default']
+
+[languages]
+  [languages.en]
+    label = 'English'
+    locale = 'en-US'
+    weight = 1
+  [languages.ja]
+    label = '日本語'
+    locale = 'ja-JP'
+    weight = 2
+    [languages.ja.params]
+      goal_label = '週に 1 日、Deki だけに打ち込む日'
+  [languages.zh]
+    label = '简体中文'
+    locale = 'zh-CN'
+    weight = 3
+    [languages.zh.params]
+      goal_label = '每周专心投入 Deki 的一天'
+  [languages.ko]
+    label = '한국어'
+    locale = 'ko-KR'
+    weight = 4
+    [languages.ko.params]
+      goal_label = '일주일에 하루, Deki에만 집중하는 날'
+
+[params]
+  # The Discord invite, e.g. 'https://discord.gg/abc123'. This is the only
+  # place it is written: the nav link, the front-page button and the
+  # /discord/ short link all read it. Use an invite set to never expire with
+  # no use limit - a default invite dies after 7 days and takes every link
+  # with it. While this is empty the site shows no Discord link at all.
+  discord = 'https://discord.gg/BjeQScUXkY'
+
+  # The subreddit. The nav shows its button while this is set.
+  reddit = 'https://www.reddit.com/r/dekiengine/'
+
+  # GitHub Sponsors profile. The /donate/ page shows the card while this is
+  # filled in. The listing is on the dekiengine org, approved and public.
+  sponsors = 'https://github.com/sponsors/dekiengine'
+
+  # More places to give, same rule for all of them: a donation, never a sale.
+  # Patreon stays off the list because it is built around tiers and rewards,
+  # and a reward promised for a fixed monthly amount is what turns a donation
+  # into a sale, with VAT and an invoice behind it. Ko-fi and Buy Me a Coffee
+  # can do the same thing through memberships and shop items, so leave those
+  # features switched off in their settings and take plain donations only.
+  #
+  # Ko-fi profile, e.g. 'https://ko-fi.com/<name>'. One-off or monthly, card
+  # or PayPal, no account needed by the giver, and Ko-fi takes 0% of a
+  # donation. Approval is instant, unlike GitHub Sponsors.
+  kofi = 'https://ko-fi.com/devkirbyrawr'
+
+  # Where the store's files are served from. A file's address is this plus
+  # the path the signed catalog gives it (data/store.json).
+  store_files = 'https://store.dekiengine.com'
+  # The id of the store's own app in the catalog: the app a device installs
+  # once to get every other app. The store pages lead with it when the
+  # catalog has it.
+  store_app = 'com.dekiengine.store'
+  # The apps the store's front features, by id, first one in the catalog
+  # wins. Empty, it features the first app with a screenshot.
+  store_featured = []
+  # The developer API the developer page signs in and sends files through
+  # (dekiengine/deki-store-api), and the page's Turnstile site key, which is
+  # public. The page's content policy lets it talk to this API alone.
+  store_api = 'https://store-api.dekiengine.com'
+  store_turnstile = '0x4AAAAAAGFQsikoAQWC6RdR'
+
+  # One milestone, shown on /donate/ and on the front page as a bar against
+  # the running total. It is always on screen, at zero if that is where it is,
+  # because a bar nobody can see is a bar nobody can move.
+  #
+  # A goal says what the money would let you do and promises nothing to any
+  # particular donor, which is what keeps this a donation rather than a sale.
+  # CHANGE THESE - the number should mean something to you, not to me.
+  goal_eur = 200
+  goal_label = 'one focused day a week on Deki'
+
+# A line break inside a Japanese paragraph joins the lines with nothing
+# between them, as Japanese is written, instead of with a stray space.
+[markup.goldmark.extensions.cjk]
+  enable = true
+  eastAsianLineBreaks = true
+
+# The images under static/img are also assets, so the link-preview cards
+# (layouts/partials/og-card.html) can draw a page's cover into its card. A
+# mount into assets replaces Hugo's default one, so that is listed again.
+[module]
+  [[module.mounts]]
+    source = 'assets'
+    target = 'assets'
+  [[module.mounts]]
+    source = 'static/img'
+    target = 'assets/img'
+  [[module.mounts]]
+    source = 'static'
+    target = 'static'
+
+# The editor page asks GitHub for the latest release on every build. Hugo keeps
+# a fetched file forever by default, so a local build kept showing an old
+# version; an hour is fresh enough and still saves the request while editing.
+[caches.getresource]
+  maxAge = '1h'
+
+# The menu of a page's sections (toc: true) lists its main headings only.
+[markup.tableOfContents]
+  startLevel = 2
+  endLevel = 2

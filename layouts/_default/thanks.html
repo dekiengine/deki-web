@@ -1,0 +1,70 @@
+{{/* The thanks page: everyone the footer credits, with a line on what each
+     did. The groups and their text are front matter, so each language file
+     carries its own wording and this layout only lays it out. An entry with a
+     logo shows the mark; one without, a person or a text-only credit, shows
+     the name. A logo goes here only with its owner's leave, as in the
+     footer. */}}
+{{ define "main" }}
+<section class="content-page">
+  <div class="content-inner">
+    <h1 class="content-title">{{ .Title }}</h1>
+    {{ with .Params.summary }}<p class="content-lede">{{ . }}</p>{{ end }}
+
+    <div class="content-body">
+      {{ range .Params.groups }}
+      <h2 id="{{ .id }}">{{ .title }}</h2>
+      {{ with .intro }}<p>{{ . | markdownify }}</p>{{ end }}
+      {{ if .plain }}
+      {{/* People, not companies: a plain list of names and what they did,
+           with nothing in the mark column to read as a logo. */}}
+      <ul class="thanks-plain">
+        {{ range .entries }}
+        <li>
+          {{ if .url }}<a href="{{ .url }}" rel="noopener"><strong>{{ .name }}</strong></a>{{ else }}<strong>{{ .name }}</strong>{{ end }}
+          &middot; {{ .text | markdownify }}
+        </li>
+        {{ end }}
+      </ul>
+      {{ else if eq .id "sponsors" }}
+      {{/* Sponsors have pages of their own (content/brands/); the line on
+           what each did is that page's `thanks`. */}}
+      <div class="thanks-list">
+        {{ range (site.GetPage "/brands").RegularPages.ByWeight }}
+        <div class="thanks-entry">
+          <div class="thanks-entry-mark">
+            <a class="thanks-logo" href="{{ .RelPermalink }}">
+              <img src="{{ .Params.logo }}" width="{{ .Params.width }}" height="{{ .Params.height }}"
+                   alt="{{ .Title }}" loading="lazy">
+            </a>
+          </div>
+          <p>{{ .Params.thanks | markdownify }} <a href="{{ .RelPermalink }}">{{ .Title }}: {{ T "sponsor_page" }} &#8594;</a></p>
+        </div>
+        {{ end }}
+      </div>
+      {{ else }}
+      <div class="thanks-list">
+        {{ range .entries }}
+        <div class="thanks-entry">
+          <div class="thanks-entry-mark">
+            {{ if .logo }}
+              <a class="thanks-logo" href="{{ .url }}" rel="noopener">
+                <img src="{{ .logo }}" width="{{ .width }}" height="{{ .height }}"
+                     alt="{{ .name }}" loading="lazy">
+              </a>
+            {{ else if .url }}
+              <a class="thanks-entry-name" href="{{ .url }}" rel="noopener">{{ .name }}</a>
+            {{ else }}
+              <span class="thanks-entry-name">{{ .name }}</span>
+            {{ end }}
+            {{ with .badge }}<span class="thanks-badge">{{ . }}</span>{{ end }}
+          </div>
+          <p>{{ .text | markdownify }}</p>
+        </div>
+        {{ end }}
+      </div>
+      {{ end }}
+      {{ end }}
+    </div>
+  </div>
+</section>
+{{ end }}

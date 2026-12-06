@@ -1,0 +1,49 @@
+{{/* A sponsor's own page: something they can link to. Their mark, a line on
+     what they did, and a card for every device of theirs in Deki, each with
+     where to buy it. More devices is more cards, so the page grows with what
+     they give. A device's `links` are where to read more about it. All of it
+     is the page's front matter (content/brands/). */}}
+{{ define "main" }}
+{{ $name := .Title }}
+<section class="sponsor-page">
+  <a class="sponsor-back" href="{{ .Parent.RelPermalink }}">&#8592; {{ .Parent.Title }}</a>
+
+  <div class="sponsor-hero">
+    <a class="sponsor-hero-mark" href="{{ .Params.site }}" rel="noopener">
+      <img src="{{ .Params.logo }}" width="{{ .Params.width }}" height="{{ .Params.height }}" alt="{{ $name }}">
+    </a>
+    <p class="sponsor-hero-lede">{{ .Params.summary }}</p>
+    <a class="btn-primary" href="{{ .Params.site }}" rel="noopener">{{ T "sponsor_visit" (dict "name" $name) }} &#8599;</a>
+  </div>
+
+  <h2 class="sponsor-devices-title">{{ T "sponsor_devices_title" }}</h2>
+  <div class="device-grid">
+    {{ range .Params.devices }}
+    <div class="device-card">
+      <div class="device-shot">
+        {{ with .image }}<img src="{{ . }}" alt="{{ $.Title }} {{ $name }}" loading="lazy">{{ else }}<span class="device-shot-empty">{{ $name }}</span>{{ end }}
+      </div>
+      <div class="device-body">
+        <span class="device-status{{ if eq .status "works" }} is-works{{ end }}">{{ if eq .status "works" }}{{ T "device_works" }}{{ else }}{{ T "device_soon" }}{{ end }}</span>
+        <h3>{{ .name }}</h3>
+        <p>{{ .text | markdownify }}</p>
+        {{/* Where to read more: the maker's wiki, manual, examples and
+             schematics, and videos or posts of it running Deki. */}}
+        {{ with .links }}
+        <ul class="device-refs">
+          {{ range . }}<li><a href="{{ .url }}" rel="noopener">{{ .name }} &#8599;</a></li>{{ end }}
+        </ul>
+        {{ end }}
+        <div class="device-links">
+          {{ with .store }}<a class="device-buy" href="{{ . }}" rel="noopener">{{ T "device_buy" }} &#8599;</a>{{ end }}
+          {{ with .package }}<a href="{{ . }}">{{ T "device_package" }}</a>{{ end }}
+          {{ with .guide }}<a href="{{ . }}">{{ T "device_guide" }}</a>{{ end }}
+        </div>
+      </div>
+    </div>
+    {{ end }}
+  </div>
+
+  <p class="sponsor-note">{{ T "sponsor_provided" (dict "name" $name) }}</p>
+</section>
+{{ end }}

@@ -1,0 +1,3014 @@
+/*
+ * dekiengine.com - Schematic / Mono.
+ * Warm-neutral dark with the Deki blue accent. JetBrains Mono everywhere,
+ * Space Grotesk for display. Hairline grids, datasheet annotations.
+ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:        #0a0b0d;
+  --bg2:       #101113;
+  --bg3:       #15161a;
+  --bg-code:   #060709;
+
+  --line:      #1d1f23;
+  --line2:     #26282d;
+
+  --fg:        #e8e6e1;
+  --dim:       #7a7a76;
+  --dim2:      #52524f;
+  /* Body copy for anything read end to end. --dim is a label colour:
+   * against --bg it lands near 4.4:1, under the AA floor for text. */
+  --prose:     #cdcbc6;
+
+  /* Deki blue. The single accent across the entire site - same value as
+   * EditorTheme.h's Accent, so the site and the editor read as one product. */
+  --accent:     oklch(0.78 0.16 240);   /* #3ac3ff */
+  --accent-dim: oklch(0.58 0.13 240);
+  --accent-soft: color-mix(in oklab, oklch(0.78 0.16 240) 12%, transparent);
+
+  /* Syntax highlighting, kept warm so strings and numbers stay distinct from
+   * the blue used for keywords and identifiers. */
+  --str:       #9bd0a0;
+  --num:       #e2c799;
+
+  /* Noto Sans JP, SC and KR draw Japanese, Chinese and Korean; each is only
+     loaded on its own language's pages. */
+  --mono:    "JetBrains Mono", "Noto Sans JP", "Noto Sans SC", "Noto Sans KR", "Fira Code", "Cascadia Code", ui-monospace, Consolas, monospace;
+  --display: "Space Grotesk", "Noto Sans JP", "Noto Sans SC", "Noto Sans KR", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* Page gutter - JSX uses 64px. Falls back tighter on narrow screens. On a
+   * screen wider than the page it grows, so the nav, every section and the
+   * footer share one centred band of --page-max instead of spreading to the
+   * edges. 1280 holds the front page's three news cards in one row with no
+   * empty columns beside them. The percentage is of the section's own width,
+   * which leaves out the scrollbar that 100vw would count. */
+  --page-max: 1280px;
+  --gutter: max(64px, calc((100% - var(--page-max)) / 2));
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--mono);
+  font-size: 14px;
+  line-height: 1.6;
+  min-height: 100vh;
+  font-feature-settings: "ss01", "cv01";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* 32px micro-grid; very subtle, drawn across the whole page. */
+  background-image:
+    linear-gradient(rgba(255,255,255,0.018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.018) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: var(--fg); }
+
+code { font-family: var(--mono); color: var(--fg); }
+
+/* ──────────────────────────── NAV ──────────────────────────── */
+/* Sticky: the front page and the editor tour are long, and the way back used
+ * to be a scroll to the top. Translucent over the page grid rather than solid,
+ * with a plain --bg fallback for browsers without backdrop-filter. */
+nav.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 22px var(--gutter);
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+}
+/* Compact once the page scrolls (nav.js sets is-compact): the same bar,
+   shorter, with a soft shadow so it reads as above the page. */
+nav.site-nav {
+  transition: padding 200ms ease, box-shadow 200ms ease, background-color 200ms ease;
+}
+nav.site-nav.is-compact {
+  padding-top: 10px;
+  padding-bottom: 10px;
+  box-shadow: 0 10px 30px -14px rgba(0, 0, 0, 0.75);
+}
+nav.site-nav.is-compact .brand-mark { width: 36px; height: 36px; }
+nav.site-nav.is-compact .brand-wordmark { height: 25px; }
+
+/* Where the keyboard is, in every part of the bar. */
+.site-nav a:focus-visible,
+.site-nav summary:focus-visible,
+.site-nav button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* A thin Deki-blue glow along the bottom edge, strongest in the middle. */
+nav.site-nav::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: -1px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--accent) 55%, transparent) 50%, transparent);
+  pointer-events: none;
+}
+@supports (backdrop-filter: blur(1px)) {
+  nav.site-nav {
+    background: color-mix(in oklab, var(--bg) 72%, transparent);
+    backdrop-filter: blur(18px) saturate(1.4);
+  }
+}
+
+/* The bar is sticky, so an anchor would otherwise land under it. */
+[id] { scroll-margin-top: 104px; }
+
+.nav-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.site-nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.site-nav-brand .brand-mark { transition: transform 180ms ease, width 200ms ease, height 200ms ease; }
+.site-nav-brand .brand-wordmark { transition: height 200ms ease; }
+.site-nav-brand:hover .brand-mark { transform: translateY(-2px) rotate(-4deg); }
+
+/* The Deki icon and the DEKI wordmark, inline in layouts/partials/deki-logo.html.
+   The icon blinks and looks to the sides; the rules are here rather than in the
+   SVG so the store's developer page allows no inline style. */
+.brand-mark {
+  display: block;
+  width: 48px; height: 48px;
+  flex-shrink: 0;
+}
+.brand-wordmark {
+  display: block;
+  height: 33px; width: auto;
+  aspect-ratio: 298 / 78.9;
+}
+@keyframes deki-blink { 0%, 90%, 100% { transform: scaleY(1); } 94% { transform: scaleY(.12); } }
+@keyframes deki-look {
+  0%, 30% { transform: translateX(0); }
+  36%, 52% { transform: translateX(-6px); }
+  58%, 74% { transform: translateX(6px); }
+  80%, 100% { transform: translateX(0); }
+}
+.deki-icon .deki-look { animation: deki-look 7s steps(1, end) infinite; }
+.deki-icon .deki-blink { transform-box: fill-box; transform-origin: center; animation: deki-blink 3.5s infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .deki-icon .deki-look, .deki-icon .deki-blink { animation: none; }
+  nav.site-nav, .site-nav-brand .brand-mark, .site-nav-brand .brand-wordmark { transition: none; }
+  .site-nav-brand:hover .brand-mark { transform: none; }
+}
+
+.site-nav-right {
+  display: flex;
+  align-items: center;
+  gap: 8px 28px;
+  /* Wraps at every width, not just the phone breakpoint: the link set grows
+   * as the site does, and an unwrapped row silently widens the page instead
+   * of reflowing. */
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.site-nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+  list-style: none;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  align-items: center;
+}
+
+/* The labels are the menu, so they read at full strength: uppercase, tracked,
+ * in the body colour. They used to be 12px of --dim behind a "// " prefix -
+ * the prefix was the brightest part of a nav item that was itself dimmer than
+ * the paragraph text under it. The accent rule underneath carries hover and
+ * current state instead. */
+.site-nav-links a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  /* Padding, not bare text: it gives the hover state something to fill and
+   * makes each link a real target instead of an 11px word. */
+  padding: 11px 14px;
+  color: var(--fg);
+  text-decoration: none;
+  transition: color 120ms linear, background-color 120ms linear;
+}
+.nav-label {
+  font-size: 13.5px;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+/* Drawn from the left on hover, held while you are on the page. */
+.site-nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 6px;
+  height: 1.5px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 180ms ease;
+}
+.site-nav-links a:hover { background: var(--bg2); }
+.site-nav-links a:hover::after { transform: scaleX(1); }
+
+/* Where you are now. The site had no current-page state at all. */
+.site-nav-links a.is-current { color: var(--accent); }
+.site-nav-links a.is-current::after { transform: scaleX(1); }
+
+.nav-ext { margin-left: -3px; color: var(--dim); font-size: 10px; }
+.site-nav-links a:hover .nav-ext { color: var(--accent); }
+
+/* The language menu: the current language, opening onto the others. */
+.nav-lang { position: relative; }
+.nav-lang summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 14px;
+  color: var(--fg);
+  cursor: pointer;
+  list-style: none;
+  transition: background-color 120ms linear;
+}
+.nav-lang summary::-webkit-details-marker { display: none; }
+.nav-lang summary:hover,
+.nav-lang details[open] summary { background: var(--bg2); }
+.nav-lang ul {
+  position: absolute;
+  right: 0;
+  top: 100%;
+  z-index: 20;
+  min-width: 100%;
+  list-style: none;
+  margin: 0;
+  padding: 4px 0;
+  background: var(--bg2);
+  border: 1px solid var(--line2);
+}
+.nav-lang ul a {
+  display: block;
+  padding: 8px 14px;
+  white-space: nowrap;
+  letter-spacing: 0.04em;
+}
+.nav-lang ul a::after { display: none; }
+.nav-lang ul a:hover { background: var(--bg3); color: var(--accent); }
+
+/* GitHub and Discord: the two ways off this site that people actually look
+ * for. As words in the link row they were the seventh and eighth identical
+ * item; as marked chips they read at a glance. */
+.nav-social {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-left: 22px;
+  margin-left: -4px;
+  border-left: 1px solid var(--line);
+}
+
+.nav-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: 1px solid var(--line2);
+  background: var(--bg2);
+  color: var(--fg);
+  font-size: 12.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: color 120ms linear, background-color 120ms linear, border-color 120ms linear;
+}
+.nav-chip svg { flex-shrink: 0; }
+.nav-chip:hover {
+  color: var(--fg);
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.nav-chip-accent {
+  border-color: var(--accent-dim);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.nav-chip-accent:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg);
+}
+
+/* A mark with no word beside it. The word is in the markup, for screen
+ * readers and for the phone panel, which shows it. */
+.nav-chip-icon { padding: 10px 11px; }
+.nav-chip-icon span { display: none; }
+
+.nav-chip-donate svg { fill: none; stroke: currentColor; }
+.nav-chip-donate.is-current { border-color: var(--accent); color: var(--accent); }
+
+/* The download chip: the one solid thing in the bar, so the row has an obvious
+ * first place to look. Still Deki blue, because the site has one accent and
+ * a second colour for one link would be a new rule for nothing. */
+.nav-chip-solid {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--bg);
+  font-weight: 600;
+}
+.nav-chip-solid svg { fill: none; stroke: currentColor; }
+.nav-chip-solid:hover,
+.nav-chip-solid.is-current {
+  background: transparent;
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* The copy that rides in the bar beside the menu button. Hidden here, shown
+ * under 900px, where its twin inside the panel is hidden instead. */
+.nav-donate-compact { display: none; }
+
+/* Phone menu button. Revealed by nav.js; three rules and no icon font. */
+.nav-burger {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 1px solid var(--line2);
+  background: var(--bg2);
+  color: var(--fg);
+  cursor: pointer;
+}
+.nav-burger:hover { border-color: var(--accent); }
+.burger-box { position: relative; width: 18px; height: 12px; }
+.burger-lines,
+.burger-lines::before,
+.burger-lines::after {
+  position: absolute;
+  left: 0;
+  width: 18px;
+  height: 1.5px;
+  background: currentColor;
+  transition: transform 180ms ease, opacity 120ms linear;
+}
+.burger-lines { top: 5.25px; }
+.burger-lines::before { content: ""; top: -5.25px; }
+.burger-lines::after { content: ""; top: 5.25px; }
+
+/* Open: the middle line goes, the outer two cross. */
+[data-nav="open"] .burger-lines { background: transparent; }
+[data-nav="open"] .burger-lines::before { transform: translateY(5.25px) rotate(45deg); }
+[data-nav="open"] .burger-lines::after { transform: translateY(-5.25px) rotate(-45deg); }
+
+/* ──────────────────────────── REUSABLE: stamp ──────────────────────────── */
+.stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: var(--dim);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.stamp .idx {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px; height: 18px;
+  border: 1px solid var(--line2);
+  color: var(--accent);
+  border-radius: 2px;
+  font-size: 9.5px;
+}
+
+
+/* ──────────────────────────── HERO ──────────────────────────── */
+.hero {
+  padding: 88px var(--gutter) 80px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 64px;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+}
+
+.hero-head {
+  display: flex;
+  gap: 24px;
+  margin-bottom: 36px;
+}
+
+.hero-title {
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: clamp(56px, 7vw, 96px);
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+  color: var(--fg);
+  margin: 0;
+}
+.hero-title .accent {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.hero-lede {
+  margin-top: 28px;
+  max-width: 30em;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--prose);
+  font-family: var(--display);
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 12px;
+  margin-top: 36px;
+  flex-wrap: wrap;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--bg);
+  padding: 12px 18px;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 500;
+  border: 1px solid var(--accent);
+  transition: filter 0.15s;
+}
+.btn-primary:hover { filter: brightness(1.08); color: var(--bg); }
+
+.btn-secondary {
+  border: 1px solid var(--line2);
+  color: var(--fg);
+  padding: 12px 18px;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: transparent;
+  transition: border-color 0.15s, color 0.15s;
+}
+.btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+
+/* ──────────────────────────── SHOTS (screenshots) ──────────────────────────
+ * Every image on this site is a real capture of the editor, framed the same
+ * way: hairline border, accent crosshairs at the corners, mono caption below.
+ */
+/* Never draw a UI capture above its own pixel width. Past that it stops
+ * reading as a screenshot and starts reading as a blurry mockup - which is
+ * exactly what happened to the 384px inspector panel in the single-column
+ * layout, where it was being stretched to the full content width.
+ *
+ * --nat is the capture's native width, set inline next to the img's width
+ * attribute so the two cannot drift apart. Scaling DOWN is still allowed;
+ * that is only ever a wide shot on a narrow screen. */
+/* No image may be wider than what holds it. Scoped rules covered the two
+   places images were used (.shot, .content-body) and a third was added
+   without one, which on a phone is a 1920px screenshot and a page that
+   scrolls sideways. This is the floor; the scoped rules still do the rest. */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+.shot {
+  position: relative;
+  border: 1px solid var(--line2);
+  background: var(--bg3);
+  display: block;
+  max-width: min(100%, var(--nat, 100%));
+}
+.shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.shot::before,
+.shot::after,
+.shot > .ch::before,
+.shot > .ch::after {
+  content: "";
+  position: absolute;
+  width: 8px; height: 8px;
+  pointer-events: none;
+}
+.shot::before { top: -4px; left: -4px;  border-top: 1px solid var(--accent); border-left: 1px solid var(--accent); }
+.shot::after  { top: -4px; right: -4px; border-top: 1px solid var(--accent); border-right: 1px solid var(--accent); }
+.shot > .ch::before { bottom: -4px; left: -4px;  border-bottom: 1px solid var(--accent); border-left: 1px solid var(--accent); }
+.shot > .ch::after  { bottom: -4px; right: -4px; border-bottom: 1px solid var(--accent); border-right: 1px solid var(--accent); }
+
+figure.shot-figure { margin: 0; }
+
+/* Screenshots carry their explanation ABOVE the image, not as a caption under
+ * it. A mono one-liner underneath is easy to skip, and a reader who skips it
+ * has no idea what they are looking at. Title first, then the image as the
+ * evidence for it.
+ *
+ * A figcaption is allowed to be the figure's first child, so this is still a
+ * real caption and still announced as one. */
+.shot-head {
+  margin-bottom: 20px;
+  max-width: 64ch;
+}
+.shot-head .shot-id {
+  display: block;
+  margin-bottom: 8px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+  color: var(--accent);
+}
+.shot-head h3 {
+  margin: 0 0 8px;
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: 21px;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--fg);
+}
+.shot-head p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: var(--dim);
+}
+.shot-head code {
+  color: var(--fg);
+  background: var(--bg-code);
+  border: 1px solid var(--line);
+  padding: 0 4px;
+  font-size: 0.95em;
+}
+
+/* Used where the head introduces a whole row rather than one figure, so it is
+ * a plain div and cannot inherit the figure's spacing. */
+.shot-head-wide { margin-bottom: 28px; }
+
+/* The one caption that still sits underneath: a label, not an explanation. */
+/* The link under the editor screenshot. It had no rule at all, so it sat
+ * hard against the figure's caption - on a phone, where both run the full
+ * width, the two read as one overlapping block. */
+.editor-more { margin-top: 30px; }
+
+.shot-meta {
+  margin-top: 12px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--dim);
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+.shot-meta .mark { color: var(--accent); }
+
+/* The 320x240 device screen, played from sprite sheets - a GIF without
+ * the 256-colour palette.
+ *
+ * This is a <canvas> and js/device.js blits the frames, which looks like
+ * overkill for an animation CSS can express in six lines. It is not. Animating
+ * background-position across the sheet means the browser re-rasterises a
+ * fractionally-scaled image on every frame, and at any display scale that is
+ * not a whole number the nearest-neighbour sampling ties resolve differently
+ * each time. Measured on this strip at 150% scaling: 128 rows of the sky
+ * flipping between adjacent gradient bands, frame to frame, for a picture whose
+ * sky is byte-identical in all 36 frames. It reads as the whole scene
+ * shimmering by half a pixel.
+ *
+ * Neither transform nor any image-rendering value fixed it; both re-rasterise
+ * too. Drawing into a backing store at the frame's own 320x240 does, because
+ * the blit is then 1:1 and every frame hands the compositor identical sky
+ * pixels, leaving only its fixed DPR transform, which cannot vary. Verified:
+ * 0 differing sky pixels across phases at 125% and 150%.
+ *
+ * So do NOT set the canvas width/height attributes from devicePixelRatio, and
+ * do not reintroduce a CSS animation here.
+ *
+ * The background-image is the no-JS fallback: frame 0, the top-left cell of
+ * a sheet holding only that frame, offset past its 2px gutter. Canvas frames are opaque and cover it once drawing starts. */
+.device {
+  display: block;          /* canvas is inline by default; that adds a baseline gap */
+  width: 320px;            /* the panel's real resolution, 1:1 */
+  height: 240px;
+  max-width: 100%;
+  background-image: url("/img/farm-sheet-still.png");
+  background-repeat: no-repeat;
+  background-size: 2592px 2928px;  /* a sheet: 8x12 frames on a 324x244 pitch */
+  background-position: -2px -2px;
+  image-rendering: pixelated;
+}
+
+
+/* ──────────────────────────── EDITOR + CODE ──────────────────────────── */
+.editor-section {
+  padding: 72px var(--gutter);
+  border-bottom: 1px solid var(--line);
+}
+
+/* Heading beside its lede, same shape as the platforms header. */
+.editor-head {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  margin-bottom: 36px;
+}
+.editor-head .lede {
+  align-self: end;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--dim);
+  max-width: 520px;
+}
+.editor-head .lede code {
+  color: var(--fg);
+  background: var(--bg-code);
+  border: 1px solid var(--line);
+  padding: 0 4px;
+  font-size: 0.95em;
+}
+
+.editor-lead { margin-bottom: 64px; }
+
+/* Source on the left, the inspector it produces on the right.
+ * Panel captures are pinned to their native pixel width - upscaling a
+ * screenshot of a UI makes it look like a mockup. The wide full-window shot
+ * is the only one that scales, and it only ever scales down. */
+.editor-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 384px;
+  gap: 48px;
+  align-items: start;
+  margin-bottom: 64px;
+}
+
+/* Header above implementation. Stacked rather than side by side so neither
+ * panel has to wrap its lines, and so the pair reads in the order you write
+ * them. Two panels also roughly match the height of the tall inspector
+ * capture beside them. */
+.code-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+/* .code-panel carries align-self:start so a lone panel does not stretch to a
+ * tall neighbour. Inside the stack that would size each panel to its own
+ * longest line, leaving the two ragged against each other. */
+.code-stack > .code-panel { align-self: stretch; }
+
+/* Two figures side by side, each with its own head. The columns are sized to
+ * the panels' native widths so neither capture is upscaled.
+ *
+ * The rows are subgrid so both heads occupy one shared row and both images
+ * start on the same line. Without it a two-line head next to a three-line one
+ * pushes its image down and the pair looks misaligned - which is most of what
+ * made this section feel untidy. Browsers without subgrid fall back to each
+ * figure sizing itself, i.e. exactly the old behaviour. */
+.shot-row {
+  display: grid;
+  grid-template-columns: 383px minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  gap: 24px 48px;
+  align-items: start;
+  margin-bottom: 40px;
+}
+.shot-row > .shot-figure {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+}
+.shot-row > .shot-figure > .shot-head { margin-bottom: 0; }
+/* The image row is as tall as the taller capture. Without this the shorter
+ * one's frame stretches to fill it and you get a slab of empty panel
+ * background below the screenshot, inside the border. */
+.shot-row > .shot-figure > .shot { align-self: start; }
+
+/* The hero shows the panel 1:1 - 320x240, the resolution the caption claims
+ * and the resolution the hardware runs. No scaling means no scaled pitch to
+ * keep whole, so the sampling window can never drift off a frame boundary.
+ *
+ * If this ever wants to be bigger, use a WHOLE multiple: 2 gives a 488px
+ * pitch, which stays integral at 125% and 150% display scaling. A fractional
+ * multiple (1.4 was the original) puts the step on a sub-pixel boundary and
+ * the neighbouring frame's terrain row bleeds in along the top edge. */
+.device-figure .shot { display: inline-block; }
+
+.section-title {
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: clamp(36px, 4.5vw, 56px);
+  line-height: 1;
+  letter-spacing: -0.025em;
+  margin: 0;
+  color: var(--fg);
+}
+.section-title .accent {
+  color: var(--accent);
+  font-style: italic;
+  font-weight: 400;
+}
+
+.section-lede {
+  margin-top: 28px;
+  max-width: 480px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--dim);
+  font-family: var(--mono);
+}
+
+.section-link {
+  display: inline-block;
+  margin-top: 32px;
+  color: var(--accent);
+  font-size: 12.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--accent-dim);
+  padding-bottom: 4px;
+}
+.section-link:hover { color: var(--fg); border-bottom-color: var(--fg); }
+
+/* Code panel - schematic chrome. */
+.code-panel {
+  border: 1px solid var(--line2);
+  background: var(--bg-code);
+  align-self: start;
+}
+
+.code-panel-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+  font-size: 11px;
+  color: var(--dim);
+  letter-spacing: 0.1em;
+}
+.code-panel-bar::before {
+  content: "";
+  width: 6px; height: 6px;
+  background: var(--accent);
+}
+.code-panel-bar .file { color: var(--fg); }
+.code-panel-bar .note { margin-left: auto; }
+
+.code-panel pre {
+  margin: 0;
+  padding: 20px 22px;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  line-height: 1.85;
+  color: var(--fg);
+  white-space: pre;
+  overflow-x: auto;
+}
+
+.code-panel-footer {
+  padding: 12px 16px;
+  border-top: 1px solid var(--line);
+  font-size: 10.5px;
+  color: var(--dim);
+  letter-spacing: 0.1em;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Code syntax classes (used in <pre>). */
+.code-panel .kw  { color: var(--accent); }
+.code-panel .fn  { color: var(--accent); }
+.code-panel .str { color: var(--str); }
+.code-panel .cm  { color: var(--dim); }
+.code-panel .num { color: var(--num); }
+
+/* ──────────────────────────── FEATURES ──────────────────────────── */
+/* ──────────────────────────── WHAT IT IS ──────────────────────────── */
+/* Three plain answers, wider and airier than the feature grid below it: this
+ * is the one block a first-time visitor is expected to actually read, so it
+ * gets reading-width cells and no icons competing with the text. */
+.primer-section {
+  padding: 96px var(--gutter);
+  border-bottom: 1px solid var(--line);
+}
+
+/* Single column, unlike the other section heads: the title is a plain
+ * definition and reads better across the full width than broken into a
+ * narrow half-column, where "screens" was left stranded on its own line. */
+.primer-head { margin-bottom: 56px; }
+/* Explicit <br> in the markup sets the line break; this only stops a very
+ * wide viewport from pulling the two lines back together. */
+.primer-head .section-title { max-width: 34ch; }
+.primer-head .lede {
+  margin-top: 28px;
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--dim);
+  max-width: 62ch;
+}
+
+.primer-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--line);
+}
+.primer-cell {
+  padding: 32px 32px 0 0;
+  border-right: 1px solid var(--line);
+}
+.primer-cell:last-child { border-right: none; }
+.primer-cell:not(:first-child) { padding-left: 32px; }
+
+.primer-cell .id {
+  display: block;
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--accent);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+.primer-cell h3 {
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: 24px;
+  letter-spacing: -0.015em;
+  color: var(--fg);
+  line-height: 1.15;
+}
+.primer-cell p {
+  margin-top: 14px;
+  font-size: 13px;
+  line-height: 1.75;
+  color: var(--dim);
+  font-family: var(--mono);
+}
+.primer-cell code {
+  color: var(--fg);
+  background: var(--bg-code);
+  border: 1px solid var(--line);
+  padding: 0 4px;
+  font-size: 0.95em;
+}
+
+.features-section {
+  padding: 72px var(--gutter);
+  border-bottom: 1px solid var(--line);
+}
+
+.features-head {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: end;
+  margin-bottom: 32px;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+
+/* Two up. There are four cells: in three columns the last one sat alone
+ * beside two empty ones. */
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  border: 1px solid var(--line);
+}
+
+.feature-cell {
+  padding: 28px;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  position: relative;
+}
+/* Last column has no right border, last row has no bottom border. */
+.feature-cell:nth-child(2n) { border-right: none; }
+.feature-cell:nth-last-child(-n+2) { border-bottom: none; }
+
+.feature-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 10.5px;
+  color: var(--dim);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 22px;
+}
+.feature-row .icon { color: var(--accent); display: inline-flex; }
+.feature-row .icon svg { display: block; }
+
+.feature-cell h3 {
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: 22px;
+  letter-spacing: -0.01em;
+  color: var(--fg);
+  line-height: 1.15;
+}
+.feature-cell p {
+  margin-top: 14px;
+  font-size: 14.5px;
+  line-height: 1.68;
+  color: var(--prose);
+  font-family: var(--display);
+}
+.feature-cell code {
+  color: var(--fg);
+  background: var(--bg-code);
+  border: 1px solid var(--line);
+  padding: 0 4px;
+  font-size: 0.95em;
+}
+
+/* ──────────────────────────── PLATFORMS ──────────────────────────── */
+.platforms-section {
+  padding: 72px var(--gutter);
+  border-bottom: 1px solid var(--line);
+}
+
+.platforms-head {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  margin-bottom: 36px;
+}
+.platforms-head .lede {
+  align-self: end;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--dim);
+  max-width: 480px;
+}
+
+.platforms-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.platform-card {
+  padding: 36px 32px;
+  border-left: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.platform-card:first-child { border-left: none; }
+
+.platform-status {
+  display: flex;
+  justify-content: flex-end;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+.platform-status.shipping     { color: var(--accent); }
+.platform-status.experimental { color: var(--fg); }
+.platform-status.open         { color: var(--dim); }
+
+.platform-card h3 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 26px;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  color: var(--fg);
+}
+.platform-card p {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 14.5px;
+  line-height: 1.68;
+  color: var(--prose);
+}
+
+.platforms-note {
+  margin-top: 40px;
+  padding: 22px;
+  border: 1px dashed var(--line2);
+  font-size: 12.5px;
+  color: var(--dim);
+  line-height: 1.7;
+  display: flex;
+  gap: 18px;
+}
+.platforms-note .marker {
+  font-size: 10.5px;
+  color: var(--accent);
+  letter-spacing: 0.16em;
+  flex-shrink: 0;
+}
+
+/* ──────────────────────────── CTA + FOOTER ──────────────────────────── */
+.cta-section {
+  padding: 88px var(--gutter) 64px;
+}
+
+.cta-title {
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: clamp(56px, 8vw, 88px);
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  margin: 0 0 28px;
+  color: var(--fg);
+}
+
+.cta-lede {
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--dim);
+  max-width: 520px;
+}
+
+.donate-now {
+  margin-top: 36px;
+  padding: 22px 24px;
+  border: 1px solid var(--line2);
+  background: var(--bg2);
+}
+.donate-figure {
+  font-family: var(--display);
+  font-size: 34px;
+  letter-spacing: -0.02em;
+  color: var(--fg);
+}
+.donate-figure .per {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--dim);
+  margin-left: 8px;
+}
+.donate-count {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.now-head {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+}
+.goal-track {
+  display: block;
+  height: 6px;
+  margin-top: 20px;
+  border: 1px solid var(--line2);
+  background: var(--bg2);
+}
+.goal-fill {
+  display: block;
+  height: 100%;
+  min-width: 2px;
+  background: var(--accent);
+}
+.goal-label {
+  margin-top: 12px;
+  font-family: var(--display);
+  font-size: 14px;
+  color: var(--prose);
+}
+
+.donate-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+  margin-top: 40px;
+}
+.donate-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 26px 24px;
+  border: 1px solid var(--line2);
+  background: var(--bg2);
+  color: var(--fg);
+  transition: border-color 120ms linear, background-color 120ms linear;
+}
+.donate-card:hover { border-color: var(--accent); background: var(--accent-soft); }
+.donate-where {
+  font-family: var(--display);
+  font-size: 21px;
+  letter-spacing: -0.01em;
+}
+.donate-note {
+  font-family: var(--display);
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--prose);
+}
+.donate-go {
+  margin-top: 6px;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.closing-section {
+  padding: 72px var(--gutter) 88px;
+  border-bottom: 1px solid var(--line);
+}
+.closing-lede {
+  font-family: var(--display);
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--prose);
+  max-width: 34em;
+}
+.closing-section .cta-buttons { margin-top: 28px; }
+.editor-more { display: flex; gap: 12px; flex-wrap: wrap; }
+
+.about-section .cta-buttons { margin-top: 44px; }
+
+.cta-buttons {
+  display: flex;
+  gap: 12px;
+  margin-top: 36px;
+  flex-wrap: wrap;
+}
+.cta-buttons .btn-primary,
+.cta-buttons .btn-secondary {
+  padding: 14px 22px;
+}
+
+footer.site-footer {
+  margin: 0 var(--gutter) 0;
+  padding: 28px 0 64px;
+  border-top: 1px solid var(--line);
+  font-size: 11px;
+  color: var(--dim);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  margin-bottom: 20px;
+}
+.footer-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+footer.site-footer a { color: inherit; border-bottom: 1px dashed var(--line2); }
+footer.site-footer a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+/* ──────────────────────────── THANKS PAGE ──────────────────────────── */
+/* One row per sponsor, friend or person: the mark (or the name) in a column
+ * of its own, the line about them beside it. The marks get the footer's
+ * equal box, a size up, so the page and the footer read as the same list. */
+.thanks-list {
+  border-top: 1px solid var(--line);
+  margin: 24px 0 8px;
+}
+.thanks-entry {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 16px 40px;
+  align-items: center;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--line);
+}
+.thanks-entry p { margin: 0; }
+.thanks-entry-mark .thanks-logo {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 168px;
+  height: 44px;
+  opacity: 0.9;
+  transition: opacity 120ms linear;
+}
+.thanks-entry-mark .thanks-logo:hover { opacity: 1; }
+.thanks-entry-mark .thanks-logo img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  /* Not the framed look prose images get: a mark sits on the page bare. */
+  border: none;
+  background: none;
+}
+.thanks-entry-name {
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: 22px;
+  letter-spacing: -0.01em;
+  color: var(--fg);
+}
+.thanks-entry-mark a.thanks-entry-name { color: var(--fg); border-bottom: none; }
+.thanks-entry-mark a.thanks-entry-name:hover { color: var(--accent); }
+.content-body .thanks-plain { list-style: none; margin: 24px 0 8px; }
+.content-body .thanks-plain li { margin-bottom: 10px; max-width: 720px; }
+/* A word under the mark, such as "recommended": the site's accent, in the
+ * small caps the footer labels use. */
+.thanks-badge {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 2px 8px;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+/* On a phone the mark sits above its line instead of beside it. */
+@media (max-width: 640px) {
+  .thanks-entry { grid-template-columns: 1fr; }
+}
+
+/* ──────────────────────────── CONTENT PAGES (modules, editor) ──────────────────────────── */
+.content-page {
+  padding: 80px var(--gutter) 96px;
+  border-bottom: 1px solid var(--line);
+}
+
+.content-inner { max-width: 960px; }
+
+.content-title {
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: clamp(40px, 5vw, 72px);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  margin: 0;
+  color: var(--fg);
+}
+
+.content-lede {
+  margin-top: 20px;
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--dim);
+  max-width: 640px;
+  font-family: var(--mono);
+}
+
+/* Meta strip (repo / chip / bus / depends). Hugo single.html populates it. */
+.meta-strip {
+  margin-top: 40px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.meta-cell {
+  padding: 14px 16px;
+  border-left: 1px solid var(--line);
+}
+.meta-cell:first-child { border-left: none; }
+.meta-cell .key {
+  font-size: 9.5px;
+  color: var(--dim);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.meta-cell .val {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--fg);
+  margin-top: 4px;
+  word-break: break-word;
+}
+.meta-cell a.val { color: var(--accent); }
+.meta-cell a.val:hover { color: var(--fg); }
+
+/* Body prose. */
+.content-body { margin-top: 48px; color: var(--fg); font-family: var(--mono); font-size: 13.5px; line-height: 1.75; }
+
+.content-body h2 {
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: 26px;
+  letter-spacing: -0.02em;
+  color: var(--fg);
+  margin-top: 56px;
+  margin-bottom: 16px;
+}
+.content-body h2:first-child { margin-top: 0; }
+
+.content-body h3 {
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 12.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-top: 36px;
+  margin-bottom: 12px;
+}
+
+.content-body p { color: var(--dim); margin: 0 0 16px; max-width: 720px; }
+.content-body ul, .content-body ol { color: var(--dim); margin: 0 0 16px 1.4rem; }
+.content-body li { margin-bottom: 6px; }
+.content-body strong { color: var(--fg); font-weight: 600; }
+.content-body em { color: var(--fg); font-style: normal; border-bottom: 1px dashed var(--line2); }
+
+.content-body code {
+  background: var(--bg-code);
+  border: 1px solid var(--line);
+  padding: 1px 6px;
+  font-family: var(--mono);
+  font-size: 0.92em;
+  color: var(--accent);
+}
+.content-body pre {
+  background: var(--bg-code);
+  border: 1px solid var(--line2);
+  padding: 18px 20px;
+  margin: 16px 0 24px;
+  overflow-x: auto;
+  font-size: 12.5px;
+  line-height: 1.7;
+}
+.content-body pre code {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--fg);
+}
+
+/* Screenshots dropped into markdown get the same framing as the ones the home
+ * page builds by hand: hairline border, accent corners, never upscaled. */
+.content-body p:has(> img:only-child) {
+  margin: 32px 0 36px;
+  max-width: none;
+}
+.content-body img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--line2);
+  background: var(--bg3);
+}
+
+/* A YouTube Short in a post (layouts/shortcodes/youtube-short.html): upright,
+   at a phone's width at most, framed like a screenshot. */
+.content-body .short-video { margin: 24px 0 28px; max-width: 320px; }
+.content-body .short-video iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  border: 1px solid var(--line2);
+  background: var(--bg3);
+}
+.content-body .short-video figcaption { margin-top: 8px; color: var(--dim); font-size: 12px; }
+
+.content-body a {
+  color: var(--accent);
+  border-bottom: 1px dashed var(--accent-dim);
+}
+.content-body a:has(> img) { border-bottom: none; }
+.content-body a:hover { color: var(--fg); border-bottom-color: var(--fg); }
+
+.content-body table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0 24px;
+  font-size: 12.5px;
+  border: 1px solid var(--line);
+}
+.content-body th, .content-body td {
+  border-bottom: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+  padding: 10px 14px;
+  text-align: left;
+  vertical-align: top;
+  /* A package name in a table cell is one long unbreakable token; on a phone
+   * that sets the table's min-content width above the viewport and scrolls
+   * the page sideways. `break-word` still breaks such a word when it cannot
+   * fit, but unlike `anywhere` it does not offer every character as a break
+   * when the browser measures the column - which squeezed "Shipping" into
+   * "Shippin g". */
+  overflow-wrap: break-word;
+}
+.content-body th {
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  background: rgba(255,255,255,0.012);
+  font-weight: 500;
+}
+.content-body td { color: var(--dim); }
+.content-body td code { color: var(--fg); }
+.content-body th:last-child, .content-body td:last-child { border-right: none; }
+.content-body tr:last-child td { border-bottom: none; }
+
+/* ──────────────────────────── COMING SOON ──────────────────────────── */
+
+
+
+/* ──────────────────────────── CATALOG (modules list) ──────────────────────────── */
+.catalog-heading {
+  margin: 64px 0 16px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--dim);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.catalog-heading::before {
+  content: "";
+  width: 24px; height: 1px;
+  background: var(--accent);
+}
+
+/* Cards, each with its package's picture on top. They were cells of one
+ * ruled table, which read as a wall of text. */
+.catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.catalog-card {
+  border: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  color: var(--fg);
+  background: var(--bg2);
+  transition: border-color 0.15s;
+}
+.catalog-card:hover { border-color: var(--accent); }
+.catalog-card .card-cover {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-bottom: 1px solid var(--line);
+}
+.catalog-card .card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px 20px 20px;
+  flex: 1;
+}
+/* Three lines of summary at most; the package's page has the rest. */
+.catalog-card .card-summary {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+}
+.catalog-card .card-tag { margin-top: auto; }
+
+.catalog-card .card-title {
+  font-family: var(--mono);
+  font-size: 14px;
+  color: var(--accent);
+  letter-spacing: 0.02em;
+}
+.catalog-card .card-summary {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--dim);
+  line-height: 1.6;
+}
+.catalog-card .card-tag {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--dim);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* ──────────────────────────── BLOG ──────────────────────────── */
+/* Posts are a numbered log, not cards: date on the left like a changelog,
+   title and summary on the right. Same hairline rows as the rest of the site. */
+.post-list {
+  margin-top: 48px;
+  border-top: 1px solid var(--line);
+}
+
+/* A thumbnail, then the date, title and summary beside it. The thumbnail is
+ * the front page's news cover at a smaller size: same frame, same crop. */
+.post-row {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 28px;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--line);
+  align-items: start;
+  color: var(--fg);
+  transition: background 0.15s;
+}
+.post-row:hover { background: rgba(255,255,255,0.012); }
+
+.post-row .post-thumb {
+  display: block;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--line2);
+  background: var(--bg3);
+  overflow: hidden;
+  transition: border-color 120ms linear;
+}
+.post-row .post-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.post-row:hover .post-thumb { border-color: var(--accent); }
+
+.post-row .post-date {
+  display: block;
+  margin-bottom: 8px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--accent);
+  letter-spacing: 0.12em;
+}
+.post-row .post-title {
+  display: block;
+  font-family: var(--mono);
+  font-size: 14.5px;
+  color: var(--accent);
+  letter-spacing: 0.02em;
+}
+.post-row:hover .post-title { color: var(--fg); }
+.post-row .post-summary {
+  display: block;
+  margin-top: 8px;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: var(--dim);
+  line-height: 1.65;
+  max-width: 64ch;
+}
+
+/* ──────────────────────────── FRONT: NEWS + ABOUT ──────────────────────────── */
+.news-section,
+.about-section {
+  padding: 72px var(--gutter);
+  border-bottom: 1px solid var(--line);
+}
+
+/* The top of the front page: the title, the pitch and the button, then a
+ * game and an app as two cards of the same shape. */
+.top-showcase { padding: 80px var(--gutter) 72px; border-bottom: 1px solid var(--line); }
+.top-showcase .hero-lede { max-width: 640px; font-size: 18px; line-height: 1.55; }
+.top-showcase .hero-buttons { margin-top: 28px; }
+.run-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 56px; }
+.run-card { display: flex; flex-direction: column; border: 1px solid var(--line); background: var(--bg2); }
+.run-card .play-game { margin: 0; }
+.run-card .play-game-screen { border: 0; border-bottom: 1px solid var(--line); }
+.run-card-shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: center; aspect-ratio: 16 / 9; padding: 0 24px; background: #0a0b0d; border-bottom: 1px solid var(--line); }
+.run-card-shots img { display: block; width: 100%; height: auto; border: 1px solid var(--line2); }
+.run-card-body { display: flex; flex-direction: column; gap: 10px; padding: 24px 26px 26px; flex: 1; }
+.run-card-title { font-family: var(--display); font-weight: 500; font-size: 26px; letter-spacing: -0.01em; margin: 0; color: var(--fg); }
+.run-card-body p { font-family: var(--display); font-size: 16px; line-height: 1.55; color: var(--prose); margin: 0; }
+.run-card-body p.run-art { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dim); }
+.run-art a { color: var(--dim); border-bottom: 1px dashed var(--line2); }
+.run-art a:hover { color: var(--accent); }
+.run-card-link { align-self: flex-start; margin-top: auto; padding-top: 10px; font-family: var(--mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+.run-card-link:hover { color: var(--fg); }
+@media (max-width: 900px) {
+  .top-showcase { padding: 48px var(--gutter) 52px; }
+  .run-grid { grid-template-columns: 1fr; margin-top: 40px; }
+}
+
+.news-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+.news-head .section-link { margin-top: 0; }
+
+.news-grid {
+  display: grid;
+  /* auto-fill, not auto-fit: with one post the card keeps a card's width
+   * instead of stretching across the whole page. */
+  grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+  gap: 34px 32px;
+  margin-top: 28px;
+}
+.news-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  color: var(--fg);
+}
+.news-cover {
+  display: block;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--line2);
+  background: var(--bg3);
+  overflow: hidden;
+  transition: border-color 120ms linear;
+}
+.news-cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.news-card:hover .news-cover { border-color: var(--accent); }
+.news-card .news-date {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+}
+.news-card .news-title {
+  font-family: var(--display);
+  font-size: 19px;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--fg);
+  text-wrap: balance;
+}
+.news-card:hover .news-title { color: var(--accent); }
+.news-card .news-summary {
+  font-family: var(--display);
+  font-size: 14px;
+  line-height: 1.6;
+  color: #9b9994;
+}
+
+.about-head {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  margin-bottom: 36px;
+  align-items: end;
+}
+/* One lede treatment for every section head. They were mono on Platforms and
+ * the editor, sans here, which is the sort of thing that makes a page feel
+ * unsorted without anyone being able to say why. */
+.about-head .lede,
+.platforms-head .lede,
+.features-head .lede,
+.editor-head .lede {
+  font-family: var(--display);
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--prose);
+  max-width: 34em;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.about-cell {
+  padding: 36px 32px;
+  border-left: 1px solid var(--line);
+}
+.about-cell:first-child { border-left: none; }
+.about-cell h3 {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 14px;
+}
+.about-cell p {
+  font-family: var(--display);
+  font-size: 14.5px;
+  line-height: 1.68;
+  color: var(--prose);
+}
+
+/* ──────────────────────────── BLOG: READING ──────────────────────────── */
+/* A post is read start to finish, which the site's default prose is not built
+ * for: body copy sat at --dim (#7a7a76 on #0a0b0d is about 4.4:1, under the
+ * 4.5:1 AA floor for text this size), set in mono at 13.5px, running to an
+ * 88-character measure. Those three together are what made a post hard work.
+ *
+ * So, for posts only: the body colour comes up to a real reading contrast,
+ * prose takes Space Grotesk - the face the headings already use, so no new
+ * typeface - and the column narrows to around 68 characters, the range where
+ * the eye finds the next line without hunting. Code, keys and anything
+ * quoted from a terminal stay mono; they are read a token at a time, and the
+ * fixed width is the point. */
+/* A post is one column to read down, so it sits in the middle of a wide
+ * screen. Other content pages keep the left edge they share with the nav. */
+.post .content-inner { margin: 0 auto; }
+
+.post .content-lede {
+  font-family: var(--display);
+  font-size: 19px;
+  line-height: 1.55;
+  color: #a6a49f;
+  max-width: 30em;
+  letter-spacing: -0.01em;
+}
+
+.page-cover {
+  margin: 32px 0 0;
+  width: 100%;
+  max-width: 340px;
+  border: 1px solid var(--line2);
+  background: var(--bg3);
+  line-height: 0;
+}
+.page-cover img { display: block; width: 100%; height: auto; }
+
+.post-cover {
+  margin: 36px 0 0;
+  border: 1px solid var(--line2);
+  background: var(--bg3);
+  line-height: 0;
+}
+.post-cover img { display: block; width: 100%; height: auto; }
+/* Who made what a picture shows, on a strip joined to the picture's bottom
+ * edge, inside the same frame and as wide as the picture: under the cover
+ * (coverCredit), a picture in a post ({{< shot >}}) and a playable game
+ * ({{< play-game credit=... >}}). In the look of the front page's device
+ * caption (.shot-meta). */
+.post-credit {
+  margin: 0;
+  padding: 7px 12px;
+  background: var(--bg2);
+  border-top: 1px solid var(--line2);
+  font-family: var(--mono);
+  font-size: 10.5px;
+  line-height: 1.6;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--dim);
+  text-align: left;
+}
+.post-credit::before { content: "\25A0"; color: var(--accent); margin-right: 10px; }
+.post-credit p { margin: 0; display: inline; }
+.post-credit a { color: var(--accent); border-bottom: 1px solid var(--accent-dim); text-decoration: none; }
+.post-credit a:hover { border-bottom-color: var(--accent); }
+
+/* A picture in a post with its strip: the frame shrinks to the picture. */
+.post .content-body .post-shot {
+  display: table;
+  margin: 0 0 28px;
+  border: 1px solid var(--line2);
+  background: var(--bg3);
+}
+.post-shot img { display: block; max-width: 100%; height: auto; }
+.post-shot .post-credit { display: table-caption; caption-side: bottom; border: 1px solid var(--line2); border-top: 0; margin: 0 -1px -1px; }
+.play-game .post-credit { border: 1px solid var(--line, #2a2d33); border-top: 0; }
+
+.post .content-body {
+  font-family: var(--display);
+  font-size: 16.5px;
+  line-height: 1.72;
+  color: var(--prose);
+}
+
+.post .content-body p,
+.post .content-body ul,
+.post .content-body ol,
+.post .content-body blockquote {
+  color: var(--prose);
+  /* ~75 characters. Not set in `ch`: that unit is the width of "0", and in a
+   * proportional face the average character is a good deal narrower, so 68ch
+   * measured out at 88 characters on the page. */
+  max-width: 36em;
+  /* Keeps a line from ending on a single short word. Ignored where
+   * unsupported, which costs nothing. */
+  text-wrap: pretty;
+}
+
+.post .content-body p { margin: 0 0 22px; }
+.post .content-body ul,
+.post .content-body ol { margin: 0 0 22px 1.3em; }
+.post .content-body li { margin-bottom: 10px; padding-left: 4px; }
+.post .content-body li::marker { color: var(--dim2); }
+
+/* An aside in a post, set off by a rule rather than a box. */
+.post .content-body blockquote {
+  margin: 28px 0;
+  padding-left: 22px;
+  border-left: 2px solid var(--accent-dim);
+  color: #b4b2ad;
+}
+.post .content-body blockquote p:last-child { margin-bottom: 0; }
+
+.post .content-body h2 {
+  font-size: 29px;
+  margin-top: 52px;
+  margin-bottom: 14px;
+  text-wrap: balance;
+}
+.post .content-body h3 {
+  font-size: 12.5px;
+  margin-top: 40px;
+  margin-bottom: 10px;
+}
+
+/* Links carry an underline in running text - colour alone is a weak signal
+ * mid-sentence, and the dashed rule the rest of the site uses reads as an
+ * annotation rather than a link at this size. */
+.post .content-body a {
+  color: var(--accent);
+  border-bottom: none;
+  text-decoration: underline;
+  text-decoration-color: var(--accent-dim);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.post .content-body a:hover {
+  color: var(--fg);
+  text-decoration-color: var(--fg);
+}
+.post .content-body a:has(> img) { text-decoration: none; }
+
+.post .content-body strong { color: var(--fg); font-weight: 600; }
+/* Mono, at the size it takes to sit on a 16.5px sans line without shouting. */
+.post .content-body code { font-size: 0.85em; padding: 2px 6px; }
+.post .content-body pre { font-size: 13px; max-width: 78ch; }
+.post .content-body pre code { font-size: 1em; }
+
+/* Captions: an image's own paragraph, when the author writes one in italics. */
+.post .content-body p > em:only-child {
+  display: block;
+  margin-top: -14px;
+  font-size: 12.5px;
+  color: var(--dim);
+  border-bottom: none;
+}
+
+/* The index reads as a list of things to click, so the title carries the
+ * weight and the summary stops being a dim mono block. */
+.post-row .post-title {
+  font-family: var(--display);
+  font-size: 19px;
+  letter-spacing: -0.01em;
+  color: var(--fg);
+}
+.post-row:hover .post-title { color: var(--accent); }
+.post-row .post-summary {
+  font-family: var(--display);
+  font-size: 14.5px;
+  color: #9b9994;
+  line-height: 1.6;
+  max-width: 62ch;
+}
+
+/* ──────────────────────────── RESPONSIVE ──────────────────────────── */
+@media (max-width: 1100px) {
+  :root { --gutter: 40px; }
+  .hero,
+  .editor-head,
+  .editor-split,
+  .platforms-head { grid-template-columns: 1fr; gap: 48px; }
+  .primer-grid { grid-template-columns: 1fr; }
+  .primer-cell { border-right: none; border-bottom: 1px solid var(--line); padding: 28px 0; }
+  .primer-cell:not(:first-child) { padding-left: 0; }
+  .primer-cell:last-child { border-bottom: none; }
+
+  /* Single column: each figure goes back to stacking its own head above its
+   * own image, so the shared subgrid rows are no longer wanted. */
+  .shot-row { grid-template-columns: 1fr; grid-template-rows: auto; gap: 48px; }
+  .shot-row > .shot-figure { display: block; grid-row: auto; }
+  .shot-row > .shot-figure > .shot-head { margin-bottom: 20px; }
+  .platforms-head .lede,
+  .editor-head .lede { align-self: start; }
+  .feature-cell:nth-last-child(-n+2) { border-bottom: none; }
+  .platforms-grid { grid-template-columns: 1fr; }
+  .platform-card { border-left: none; border-top: 1px solid var(--line); }
+  .platform-card:first-child { border-top: none; }
+  .catalog-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 1250px) {
+  /* Between here and the 900px collapse the row is tight. The gaps tighten
+   * rather than letting the chips drop onto a second line. */
+  .site-nav-right { gap: 8px 16px; }
+  .nav-social { padding-left: 14px; }
+  .site-nav-links a { padding-left: 9px; padding-right: 9px; }
+  .nav-chip { padding-left: 11px; padding-right: 11px; }
+}
+
+@media (max-width: 1080px) {
+  /* The nav collapses earlier than the rest of the layout. It used to hold
+   * out to 900, but that was before the row carried a donate chip: at 1000
+   * the links wrapped above the brand, which looks like a mistake. One
+   * button is better than a two-row nav. */
+  /* The nav was one unwrapped flex row: six links at ~70px each plus gaps
+   * measured wider than a phone viewport, and since nothing clipped it the
+   * whole PAGE scrolled sideways. Wrapping fixed the overflow but left a pile
+   * of eight 11px words in two rows, all the same weight, none of them a
+   * comfortable target. Now the brand and a button hold the bar, and the links
+   * are full-width rows in a panel behind it. */
+  nav.site-nav {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 14px var(--gutter);
+    gap: 0;
+  }
+  .site-nav-brand { gap: 10px; }
+  .brand-mark { width: 40px; height: 40px; }
+  .brand-wordmark { height: 27px; }
+  nav.site-nav.is-compact { padding-top: 8px; padding-bottom: 8px; }
+  nav.site-nav.is-compact .brand-mark { width: 34px; height: 34px; }
+  nav.site-nav.is-compact .brand-wordmark { height: 23px; }
+  .nav-burger { display: inline-flex; }
+
+  [data-nav] .site-nav-right { display: none; }
+  [data-nav="open"] .site-nav-right {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    margin-top: 10px;
+    padding-top: 6px;
+    border-top: 1px solid var(--line);
+    animation: nav-drop 160ms ease-out;
+  }
+  @keyframes nav-drop {
+    from { opacity: 0; transform: translateY(-6px); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  .site-nav-right .site-nav-links {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+  /* Full-width rows: the label at the left edge, a badge or the external mark
+   * at the right, and the whole row a target. Block-level flex, not the
+   * inline-flex of the desktop row - inline-flex is shrink-to-fit, which left
+   * each separator ending under its own word. */
+  .site-nav-links a {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 4px 15px 14px;
+    border-bottom: 1px solid var(--line);
+  }
+  .site-nav-links a .nav-label { font-size: 14px; }
+  .site-nav-links a:hover { background: none; }
+
+  /* The language menu is a row like the others, and opens in place. */
+  .nav-lang summary {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 4px 15px 14px;
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-lang summary .nav-label { font-size: 14px; }
+  .nav-lang ul {
+    position: static;
+    border: 0;
+    padding: 0 0 0 14px;
+    background: none;
+  }
+  .nav-lang ul a { padding: 13px 4px 13px 14px; }
+
+  /* The sliding underline is a pointer affordance; on a phone the current row
+   * gets a bar down its left edge instead. */
+  .site-nav-links a::after {
+    left: 0;
+    right: auto;
+    top: 8px;
+    bottom: 8px;
+    width: 2px;
+    height: auto;
+    transform: scaleY(0);
+  }
+  .site-nav-links a:hover::after { transform: scaleY(0); }
+  .site-nav-links a.is-current::after { transform: scaleY(1); }
+
+  /* Two big targets at the bottom of the panel, where a thumb already is. */
+  .nav-social {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    padding: 14px 0 4px;
+    margin-left: 0;
+    border-left: none;
+  }
+  .nav-chip {
+    justify-content: center;
+    padding: 13px 10px;
+    font-size: 12px;
+  }
+
+  /* Donate stays in the bar rather than behind the button. */
+  .nav-donate-compact {
+    display: inline-flex;
+    margin-left: auto;
+    margin-right: 10px;
+    padding: 9px 13px;
+    font-size: 11px;
+  }
+  .site-nav-right .nav-chip-solid { display: none; }
+  .nav-chip-icon span { display: inline; }
+  .site-nav-right .nav-chip-donate { display: none; }
+}
+
+@media (max-width: 700px) {
+  :root { --gutter: 20px; }
+  body { background-size: 24px 24px; }
+
+  .hero { padding: 56px var(--gutter); }
+  .editor-section,
+  .features-section,
+  .primer-section,
+  .platforms-section { padding: 64px var(--gutter); }
+  .cta-section { padding: 80px var(--gutter) 48px; }
+  .features-grid { grid-template-columns: 1fr; }
+  .feature-cell { border-right: none; border-bottom: 1px solid var(--line); }
+  .feature-cell:last-child { border-bottom: none; }
+  .catalog-grid { grid-template-columns: 1fr; }
+  /* On a phone the three meta cells stack into a 180px-tall block between
+   * the standfirst and the first sentence. One wrapped line instead. */
+  .post .meta-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 18px;
+    padding: 12px 0;
+  }
+  .post .meta-cell {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    border-left: none;
+    padding: 0;
+  }
+  .post .meta-cell .val { margin-top: 0; font-size: 12px; }
+
+  .news-section,
+  .about-section { padding: 64px var(--gutter); }
+  .about-head { grid-template-columns: 1fr; gap: 24px; }
+  .about-grid { grid-template-columns: 1fr; }
+  .about-cell { border-left: none; border-top: 1px solid var(--line); padding: 28px 0; }
+  .about-cell:first-child { border-top: none; }
+
+  .post-row { grid-template-columns: 1fr; gap: 14px; }
+  .post-row .post-date { margin-bottom: 6px; }
+  footer.site-footer { margin: 0 var(--gutter) 0; padding-bottom: 32px; }
+}
+
+/* The milestone bar where the front page does its asking. Same track as
+ * /donate/, laid out flat so it reads as a line rather than a card. */
+.closing-goal {
+  display: block;
+  max-width: 560px;
+  margin: 26px 0 30px;
+  text-decoration: none;
+}
+.closing-goal .goal-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 10px;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.closing-goal .goal-now { color: var(--accent); }
+.closing-goal .goal-of { color: var(--dim); }
+.closing-goal:hover .goal-of { color: var(--fg); }
+.closing-goal .goal-track { display: block; }
+
+/* The homepage tour: a poster with a play button that becomes the player. */
+.video-shot { cursor: pointer; aspect-ratio: 16 / 9; overflow: visible; }
+.video-shot img { aspect-ratio: 16 / 9; object-fit: cover; }
+.video-shot .video-play {
+  position: absolute;
+  left: 50%; top: 50%;
+  transform: translate(-50%, -50%);
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 12px 20px 12px 16px;
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: var(--fg);
+  background: color-mix(in oklab, var(--bg) 82%, transparent);
+  border: 1px solid var(--accent);
+  backdrop-filter: blur(6px);
+  transition: background 0.15s, color 0.15s;
+}
+.video-shot .video-play svg { color: var(--accent); transition: color 0.15s; }
+.video-shot:hover .video-play,
+.video-shot:focus-visible .video-play { background: var(--accent); color: var(--bg); }
+.video-shot:hover .video-play svg,
+.video-shot:focus-visible .video-play svg { color: var(--bg); }
+.video-shot.is-playing { cursor: auto; }
+.video-shot .video-frame { display: block; width: 100%; height: 100%; border: 0; }
+
+/* ── Editor page ─────────────────────────────────────────────────────────── */
+.editor-hero { padding: 112px var(--gutter) 96px; }
+.editor-title {
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: clamp(52px, 8vw, 104px);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  margin: 0;
+  color: var(--fg);
+}
+.editor-lede { font-family: var(--display); font-size: clamp(20px, 2.2vw, 27px); line-height: 1.4; color: var(--prose); max-width: 780px; margin: 32px 0 48px; }
+.dl-buttons { display: flex; flex-wrap: wrap; gap: 14px; }
+.dl-btn {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-content: center;
+  align-items: baseline;
+  gap: 14px;
+  padding: 20px 30px;
+  border: 1px solid var(--line);
+  font-family: var(--display);
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--fg);
+}
+.dl-btn:hover { border-color: var(--accent); color: var(--accent); }
+.dl-btn-size { font-family: var(--mono); font-size: 13px; opacity: 0.7; }
+.dl-btn.is-primary { background: var(--accent); border-color: var(--accent); color: var(--bg); font-size: 21px; padding: 24px 40px; }
+.dl-btn.is-primary:hover { background: transparent; color: var(--accent); }
+.editor-meta { font-family: var(--mono); font-size: 13.5px; line-height: 1.8; color: var(--dim); margin: 28px 0 0; }
+.editor-note { font-size: 15px; line-height: 1.7; color: var(--dim); max-width: 780px; margin: 12px 0 0; }
+.editor-note code { font-size: 0.92em; }
+.editor-shot { display: block; width: 100%; height: auto; margin-top: 88px; border: 1px solid var(--line); }
+.editor-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: 88px;
+  align-items: center;
+  padding: 96px var(--gutter);
+  border-top: 1px solid var(--line);
+}
+.editor-feature.is-flipped .editor-feature-text { order: 2; }
+.editor-feature h2 { font-family: var(--display); font-weight: 500; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.08; letter-spacing: -0.02em; margin: 0 0 22px; color: var(--fg); }
+.editor-feature p { font-size: 18px; line-height: 1.65; color: var(--prose); margin: 0; }
+.editor-feature img { display: block; width: 100%; max-height: 520px; object-fit: contain; border: 1px solid var(--line); background: var(--bg); }
+/* The sponsors, at the end of every page: a big mark each, in equal tiles,
+ * with the device they sent under it. A tile is a little dim until it is
+ * pointed at, so the row reads as one thing and each mark still gets its turn. */
+.sponsors-band { margin-top: -1px; padding: 72px var(--gutter) 64px; border-top: 1px solid var(--line); }
+.sponsors-head { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+.sponsors-lede { font-size: 16px; line-height: 1.6; color: var(--prose); max-width: 640px; margin: 14px 0 36px; }
+.sponsors-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.sponsor-card { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; min-height: 190px; padding: 32px 24px 26px; border: 1px solid var(--line); background: var(--bg2); color: var(--dim); text-align: center; transition: border-color 0.15s, color 0.15s, transform 0.15s; }
+.sponsor-card:hover { border-color: var(--accent); color: var(--fg); transform: translateY(-3px); }
+.sponsor-mark { display: flex; align-items: center; justify-content: center; width: 100%; height: 64px; opacity: 0.85; transition: opacity 0.15s; }
+.sponsor-card:hover .sponsor-mark { opacity: 1; }
+.sponsor-mark img { display: block; max-width: min(100%, 230px); max-height: 100%; width: auto; height: auto; object-fit: contain; }
+.sponsor-device { font-family: var(--mono); font-size: 11.5px; line-height: 1.6; letter-spacing: 0.06em; }
+.sponsor-invite { border-style: dashed; background: transparent; }
+.sponsor-invite-title { font-family: var(--display); font-size: 20px; letter-spacing: -0.01em; color: var(--accent); }
+.friends-head { display: flex; align-items: baseline; gap: 12px 24px; flex-wrap: wrap; margin: 48px 0 20px; }
+.friends-title { font-family: var(--display); font-weight: 500; font-size: 24px; letter-spacing: -0.01em; color: var(--fg); margin: 0; }
+.friends-lede { font-size: 15px; color: var(--prose); margin: 0; }
+.sponsor-card { position: relative; }
+.sponsor-badge { position: absolute; top: 12px; left: 12px; font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); border: 1px solid var(--accent-dim); padding: 3px 7px; }
+@media (max-width: 1100px) { .sponsors-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) {
+  .sponsors-band { padding: 56px var(--gutter) 48px; }
+  .sponsors-row { grid-template-columns: 1fr; }
+  .sponsor-card { min-height: 150px; }
+}
+
+/* A sponsor's own page: their mark large, then a card per device. */
+.sponsor-page { padding: 64px var(--gutter) 96px; }
+.sponsor-back { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dim); }
+.sponsor-back:hover { color: var(--accent); }
+.sponsor-hero { display: flex; flex-direction: column; align-items: flex-start; gap: 28px; margin: 48px 0 80px; }
+.sponsor-hero-mark { display: flex; align-items: center; height: 96px; }
+.sponsor-hero-mark img { display: block; max-height: 100%; max-width: min(100%, 420px); width: auto; height: auto; object-fit: contain; }
+.sponsor-hero-lede { font-family: var(--display); font-size: clamp(20px, 2.2vw, 27px); line-height: 1.4; color: var(--prose); max-width: 780px; margin: 0; }
+.sponsor-devices-title { font-family: var(--display); font-weight: 500; font-size: clamp(28px, 3vw, 38px); letter-spacing: -0.02em; margin: 0 0 32px; color: var(--fg); }
+.device-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.device-card { display: flex; flex-direction: column; border: 1px solid var(--line); background: var(--bg2); }
+.device-shot { display: flex; align-items: center; justify-content: center; height: 320px; box-sizing: border-box; padding: 24px; background: var(--bg); border-bottom: 1px solid var(--line); }
+.device-shot img { display: block; max-width: 100%; max-height: 272px; width: auto; height: auto; object-fit: contain; }
+.device-shot-empty { font-family: var(--mono); font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--dim); }
+.device-body { display: flex; flex-direction: column; gap: 12px; padding: 22px 24px 24px; flex: 1; }
+.device-status { align-self: flex-start; font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--dim); border: 1px solid var(--line2); padding: 3px 8px; }
+.device-status.is-works { color: var(--accent); border-color: var(--accent-dim); }
+.device-card h3 { font-family: var(--display); font-weight: 500; font-size: 24px; letter-spacing: -0.01em; margin: 0; color: var(--fg); }
+.device-card p { font-size: 15px; line-height: 1.6; color: var(--prose); margin: 0; }
+.device-refs { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; font-size: 14px; }
+.device-refs a { color: var(--prose); border-bottom: 1px dashed var(--line2); }
+.device-refs a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+.device-links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; margin-top: auto; padding-top: 10px; font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; }
+.device-links a { color: var(--dim); border-bottom: 1px dashed var(--line2); }
+.device-links a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+.device-links a.device-buy { color: var(--bg); background: var(--accent); border: 1px solid var(--accent); padding: 8px 14px; font-weight: 600; }
+.device-links a.device-buy:hover { background: transparent; color: var(--accent); }
+.sponsor-note { font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; color: var(--dim); margin: 40px 0 0; }
+@media (max-width: 1100px) { .device-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) {
+  .sponsor-page { padding: 40px var(--gutter) 64px; }
+  .sponsor-hero { margin: 36px 0 56px; }
+  .sponsor-hero-mark { height: 64px; }
+  .device-grid { grid-template-columns: 1fr; }
+}
+
+/* Two pages that belong together, as a row of tabs above the title. */
+.page-tabs { display: flex; width: fit-content; flex-wrap: wrap; border: 1px solid var(--line2); margin-bottom: 48px; }
+.page-tabs a { padding: 13px 22px; font-family: var(--mono); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--dim); border-right: 1px solid var(--line2); }
+.page-tabs a:last-child { border-right: none; }
+.page-tabs a:hover { color: var(--accent); }
+.page-tabs a.is-current { background: var(--accent); color: var(--bg); font-weight: 600; }
+/* A list of areas, each with a line on what is in it. */
+.area-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 24px 0 28px; }
+.area-card { border: 1px solid var(--line); background: var(--bg2); padding: 18px 20px 20px; }
+.content-body .area-card h3 { margin: 0 0 10px; }
+.content-body .area-card p { margin: 0; font-size: 14px; line-height: 1.6; }
+@media (max-width: 700px) {
+  .area-cards { grid-template-columns: 1fr; }
+  .page-tabs { display: flex; }
+  .page-tabs a { flex: 1 1 100%; border-right: none; border-bottom: 1px solid var(--line2); }
+  .page-tabs a:last-child { border-bottom: none; }
+}
+
+/* The statements at the top of a page: cards, one beside the other. */
+.page-points { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 48px 0 16px; }
+.page-point { border: 1px solid var(--line); background: var(--bg2); padding: 22px 22px 24px; }
+.page-point:first-child { border-color: var(--accent-dim); }
+.page-point h2 { font-family: var(--display); font-weight: 500; font-size: 20px; line-height: 1.25; letter-spacing: -0.01em; margin: 0 0 12px; color: var(--fg); }
+.page-point p { font-size: 14.5px; line-height: 1.6; color: var(--prose); margin: 0; }
+@media (max-width: 900px) { .page-points { grid-template-columns: 1fr; } }
+
+/* The menu of a page's sections, beside the text and staying in view. */
+.with-toc { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 56px; align-items: start; margin-top: 56px; }
+.with-toc .content-body { margin-top: 0; }
+.page-toc { position: sticky; top: 104px; font-family: var(--mono); font-size: 12px; line-height: 1.5; }
+.page-toc .toc-label { display: block; font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--dim); margin-bottom: 14px; }
+.page-toc ul { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--line); }
+.page-toc li a { display: block; padding: 7px 0 7px 14px; margin-left: -1px; border-left: 1px solid transparent; color: var(--dim); }
+.page-toc li a:hover { color: var(--accent); border-left-color: var(--accent); }
+@media (max-width: 900px) {
+  .with-toc { grid-template-columns: 1fr; gap: 32px; margin-top: 40px; }
+  .page-toc { position: static; border: 1px solid var(--line); background: var(--bg2); padding: 18px 20px; }
+}
+
+/* What you can make with it: three cards under the download. */
+.engine-makes { padding: 96px var(--gutter); border-top: 1px solid var(--line); }
+.engine-makes h2 { font-family: var(--display); font-weight: 500; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.08; letter-spacing: -0.02em; margin: 0 0 48px; color: var(--fg); }
+.makes-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.make-card { border: 1px solid var(--line); background: var(--bg2); }
+.make-card img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-bottom: 1px solid var(--line); background: var(--bg); }
+.make-card h3 { font-family: var(--display); font-weight: 500; font-size: 24px; letter-spacing: -0.01em; margin: 24px 24px 10px; color: var(--fg); }
+.make-card p { font-size: 16px; line-height: 1.6; color: var(--prose); margin: 0 24px 26px; }
+/* Made with Deki: four cards, each a link to the thing itself. */
+.examples-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.example-card { display: flex; flex-direction: column; color: inherit; text-decoration: none; }
+.example-card:hover { border-color: var(--accent); }
+.example-card img { object-fit: contain; }
+.example-card h3 { font-size: 21px; margin: 20px 20px 8px; }
+.example-card p { font-size: 15px; margin: 0 20px 18px; }
+.example-link { margin: auto 20px 22px; font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+@media (max-width: 1200px) { .examples-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .examples-grid { grid-template-columns: 1fr; } }
+.engine-runs { padding: 96px var(--gutter); border-top: 1px solid var(--line); }
+.engine-runs .content-body { max-width: 980px; }
+.engine-runs .content-body h2 { font-family: var(--display); font-weight: 500; font-size: clamp(30px, 3.4vw, 44px); line-height: 1.08; letter-spacing: -0.02em; margin: 0 0 22px; color: var(--fg); }
+@media (max-width: 900px) {
+  .makes-grid { grid-template-columns: 1fr; }
+  .engine-makes, .engine-runs { padding: 64px var(--gutter); }
+}
+.editor-cta { padding: 120px var(--gutter) 144px; border-top: 1px solid var(--line); }
+.editor-cta h2 { font-family: var(--display); font-weight: 500; font-size: clamp(38px, 5vw, 68px); letter-spacing: -0.03em; margin: 0 0 40px; color: var(--fg); }
+@media (max-width: 860px) {
+  .editor-hero { padding-top: 64px; padding-bottom: 64px; }
+  .editor-shot { margin-top: 56px; }
+  .editor-feature { grid-template-columns: 1fr; gap: 36px; padding: 64px var(--gutter); }
+  .editor-feature.is-flipped .editor-feature-text { order: 0; }
+  .dl-btn, .dl-btn.is-primary { width: 100%; justify-content: center; box-sizing: border-box; }
+  .dl-btn.is-primary { font-size: 19px; padding: 22px 20px; }
+}
+
+/* ──────────────────────────── STORE ────────────────────────────
+ * /store/ is the store's front: a bar to search and filter, the featured
+ * app beside the Deki Store app, and a shelf of cards. An app's page is laid
+ * out as a store lays one out: name and price with one way to get it, a row
+ * of screenshots, what it is, its files and details, and more apps. Both use
+ * the whole page width, where the text pages keep to a column. */
+
+/* The store's own app on the home page: a banner across the top, a link. */
+.store-banner {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin: 28px var(--gutter) 0;
+  padding: 12px 16px;
+  border: 1px solid var(--accent-dim);
+  border-left: 3px solid var(--accent);
+  background: var(--accent-soft);
+  color: var(--fg);
+  transition: border-color 0.15s;
+}
+.store-banner:hover { border-color: var(--accent); color: var(--fg); }
+.store-banner-tag { flex: none; font-family: var(--display); font-weight: 500; font-size: 15px; color: var(--fg); }
+.store-banner-text { flex: 1; min-width: 0; font-size: 14.5px; line-height: 1.5; color: var(--prose); }
+.store-banner-go { flex: none; font-size: 12.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+.store-banner:hover .store-banner-go { color: var(--fg); }
+
+/* Shared by both pages. */
+.shop-heading { font-family: var(--display); font-weight: 500; font-size: 22px; letter-spacing: -0.01em; color: var(--fg); margin: 0; }
+/* The price: a square tag with a soft glow, square like every button on
+ * the site. Free glows blue, an amount glows faintly white. */
+.shop-price, .shop-app-price {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1;
+  padding: 6px 12px;
+  color: var(--accent);
+  text-transform: capitalize;
+  border: 1px solid color-mix(in oklab, var(--accent) 60%, transparent);
+  background: color-mix(in oklab, var(--accent) 8%, transparent);
+  box-shadow: 0 0 14px color-mix(in oklab, var(--accent) 30%, transparent), inset 0 0 8px color-mix(in oklab, var(--accent) 12%, transparent);
+}
+.shop-price.is-paid, .shop-app-price:not(.is-free) {
+  color: var(--fg);
+  border-color: rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: 0 0 14px rgba(255, 255, 255, 0.14);
+}
+.shop-label { font-size: 11.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); }
+.store-letter {
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: 88px;
+  line-height: 1;
+  color: var(--accent-dim);
+  text-transform: uppercase;
+}
+/* A device's screen is drawn with hard pixels, as the device draws it. */
+img.is-pixel { image-rendering: pixelated; }
+
+/* ── The front page ── */
+.shop-top { padding: 64px var(--gutter) 28px; }
+.shop-title { font-family: var(--display); font-weight: 500; font-size: clamp(40px, 5vw, 64px); line-height: 1; letter-spacing: -0.03em; color: var(--fg); margin: 0; }
+
+/* The bar: search, games or apps, the device, the price and the order. */
+.shop-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 16px var(--gutter);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: var(--bg2);
+}
+.shop-bar[hidden] { display: none; }
+.shop-search {
+  flex: 1 1 360px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid var(--line2);
+  background: var(--bg);
+  padding: 0 16px;
+  color: var(--dim);
+  transition: border-color 0.15s;
+}
+.shop-search:focus-within { border-color: var(--accent); }
+.shop-search input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--fg);
+  font-family: var(--mono);
+  font-size: 15px;
+  padding: 13px 0;
+}
+.shop-search input::placeholder { color: var(--dim); }
+.shop-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.shop-tabs { display: inline-flex; border: 1px solid var(--line2); background: var(--bg); }
+.shop-tabs button {
+  border: none;
+  background: transparent;
+  color: var(--prose);
+  font-family: var(--mono);
+  font-size: 14px;
+  padding: 12px 16px;
+  cursor: pointer;
+  transition: color 0.15s, background 0.15s;
+}
+.shop-tabs button + button { border-left: 1px solid var(--line2); }
+.shop-tabs button:hover { color: var(--fg); }
+.shop-tabs button.is-on { color: var(--fg); background: var(--bg3); box-shadow: inset 0 -2px 0 var(--accent); }
+.shop-bar select {
+  appearance: none;
+  border: 1px solid var(--line2);
+  background: var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%237a7a76' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 12px center / 10px;
+  color: var(--fg);
+  font-family: var(--mono);
+  font-size: 14px;
+  padding: 12px 34px 12px 14px;
+  cursor: pointer;
+}
+.shop-bar select:hover, .shop-bar select:focus-visible { border-color: var(--accent); outline: none; }
+
+/* The front: the featured app, and the Deki Store app beside it. */
+.shop-front { padding: 8px var(--gutter) 48px; display: grid; grid-template-columns: minmax(0, 2.4fr) minmax(0, 1fr); gap: 20px; }
+.shop-front.is-single { grid-template-columns: minmax(0, 1fr); }
+.shop-front[hidden] { display: none; }
+/* The featured app: its screenshot fills the banner and the name sits over
+ * it, so it never reads as one more card. */
+.shop-feature {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 420px;
+  overflow: hidden;
+  background: var(--bg-code);
+  color: var(--fg);
+}
+.shop-feature:hover { color: var(--fg); }
+.shop-feature-pic { position: absolute; inset: 0; }
+.shop-feature-pic img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+.shop-feature:hover .shop-feature-pic img { transform: scale(1.02); }
+.shop-feature-pic::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(8, 9, 11, 0.94) 0%, rgba(8, 9, 11, 0.78) 38%, rgba(8, 9, 11, 0.1) 72%);
+}
+.shop-feature-text { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 32px; max-width: 460px; min-width: 0; }
+.shop-feature .shop-label { align-self: flex-start; color: var(--bg); background: var(--accent); padding: 4px 8px; }
+.shop-feature-name { margin-top: 12px; font-family: var(--display); font-weight: 500; font-size: 52px; line-height: 1.05; letter-spacing: -0.03em; overflow-wrap: anywhere; }
+.shop-feature-by { font-size: 15px; color: var(--prose); }
+.shop-feature-foot { margin-top: 24px; display: flex; align-items: center; gap: 22px; }
+.shop-feature-foot .shop-price { font-size: 16px; padding: 9px 16px; }
+.shop-feature-go { display: inline-flex; align-items: center; gap: 10px; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--fg); }
+.shop-feature-arrow { font-size: 16px; letter-spacing: 0; transition: transform 0.2s; }
+.shop-feature:hover .shop-feature-arrow { transform: translateX(5px); }
+
+.shop-storeapp {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 28px;
+  border: 1px solid color-mix(in oklab, var(--accent) 22%, transparent);
+  background:
+    radial-gradient(120% 80% at 100% 0%, color-mix(in oklab, var(--accent) 16%, transparent), transparent 65%),
+    var(--bg2);
+}
+.shop-storeapp-title { font-family: var(--display); font-weight: 500; font-size: 24px; letter-spacing: -0.01em; color: var(--fg); margin: 2px 0 0; }
+.shop-storeapp-lede { margin: 6px 0 0; font-size: 14.5px; line-height: 1.65; color: var(--prose); }
+/* What it runs on fills the middle: a photo per maker, its name under it. */
+.shop-storeapp-runs { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 14px; padding: 18px 0; }
+.shop-storeapp-runs-label { font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--dim); }
+/* What it runs on: a strip of devices sliding slowly past, the list twice
+ * over so it loops without a jump. It stops while pointed at. */
+.shop-marquee {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+.shop-marquee-track { display: flex; width: max-content; animation: shop-marquee var(--marquee-time, 20s) linear infinite; }
+.shop-marquee:hover .shop-marquee-track { animation-play-state: paused; }
+.shop-marquee-group { list-style: none; margin: 0; padding: 0; display: flex; flex: none; }
+/* Every device the same height: the photo, its brand over its model,
+ * then the system tag, so names and tags line up and the strip never
+ * changes height. */
+.shop-marquee-group li { flex: none; width: 128px; height: 140px; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 6px; text-align: center; padding: 4px 6px; }
+.shop-marquee-group .shop-storeapp-maker { height: 40px; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; font-family: var(--display); font-weight: 500; font-size: 15px; line-height: 1.2; color: var(--fg); }
+.shop-marquee-group .shop-storeapp-maker small { font-family: var(--mono); font-weight: 400; font-size: 11.5px; line-height: 1.4; color: var(--dim); }
+.shop-marquee-group li > * { flex-shrink: 0; }
+@keyframes shop-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .shop-marquee { -webkit-mask-image: none; mask-image: none; }
+  .shop-marquee-track { animation: none; width: auto; }
+  .shop-marquee-group { flex-wrap: wrap; }
+  .shop-marquee-group[aria-hidden] { display: none; }
+}
+.shop-storeapp-pic { width: 72px; height: 56px; display: grid; place-items: center; }
+.shop-storeapp-pic img { width: 72px; height: 56px; object-fit: contain; }
+.shop-storeapp-maker { font-size: 13px; line-height: 1.4; color: var(--prose); }
+.shop-storeapp-btn { margin-top: auto; display: block; text-align: center; }
+.shop-storeapp-btn.btn-secondary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-color: color-mix(in oklab, var(--accent) 40%, transparent);
+  color: var(--accent);
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.shop-storeapp-btn.btn-secondary::after { content: "\2192"; font-size: 14px; letter-spacing: 0; }
+.shop-storeapp-btn.btn-secondary:hover { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.shop-front.is-single .shop-storeapp-btn { align-self: flex-start; }
+
+/* Your device: tiles to pick it from, a box to search them, and once one
+ * is picked, one line with it. */
+/* Inside the bar, under its first row, after a thin line. */
+.shop-mine { flex: 1 1 100%; margin-top: 4px; padding-top: 16px; border-top: 1px solid var(--line); }
+.shop-mine .shop-heading { font-size: 17px; }
+.shop-mine .shop-mine-head { margin-bottom: 12px; }
+.shop-mine .shop-mine-tile, .shop-mine .shop-mine-search, .shop-mine .shop-mine-brand { background-color: var(--bg); }
+.shop-mine[hidden], .shop-mine [hidden] { display: none !important; }
+.shop-mine-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; margin-bottom: 16px; }
+.shop-mine-tools { flex: 0 1 560px; display: flex; flex-wrap: wrap; gap: 10px; }
+.shop-mine-brand {
+  appearance: none;
+  border: 1px solid var(--line2);
+  background: var(--bg2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%237a7a76' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 12px center / 10px;
+  color: var(--fg);
+  font-family: var(--mono);
+  font-size: 14px;
+  padding: 11px 36px 11px 14px;
+  cursor: pointer;
+}
+.shop-mine-brand:hover, .shop-mine-brand:focus-visible { border-color: var(--accent); outline: none; }
+.shop-mine-search { flex: 1 1 240px; display: flex; align-items: center; gap: 10px; border: 1px solid var(--line2); background: var(--bg2); padding: 0 14px; color: var(--dim); transition: border-color 0.15s; }
+.shop-mine-search:focus-within { border-color: var(--accent); }
+.shop-mine-search input { flex: 1; min-width: 0; border: none; outline: none; background: transparent; color: var(--fg); font-family: var(--mono); font-size: 14px; padding: 11px 0; }
+.shop-mine-search input::placeholder { color: var(--dim); }
+/* The tiles in one row that scrolls sideways and never grows. */
+.shop-mine-strip { position: relative; }
+.shop-mine-grid { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; overscroll-behavior-x: contain; }
+.shop-mine-grid::-webkit-scrollbar { display: none; }
+.shop-mine-tile { flex: 0 0 150px; scroll-snap-align: start; }
+.shop-mine-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line2);
+  background: var(--bg);
+  color: var(--fg);
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s, opacity 0.15s;
+}
+.shop-mine-arrow.is-prev { left: -20px; }
+.shop-mine-arrow.is-next { right: -20px; }
+.shop-mine-arrow:hover { border-color: var(--accent); color: var(--accent); }
+.shop-mine-arrow:disabled { opacity: 0; pointer-events: none; }
+.shop-mine-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 16px 10px 14px;
+  border: 1px solid var(--line2);
+  background: var(--bg2);
+  color: var(--fg);
+  font-family: var(--mono);
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+.shop-mine-tile:hover { border-color: var(--accent); }
+.shop-mine-tile.is-on { border-color: var(--accent); background: color-mix(in oklab, var(--accent) 10%, var(--bg2)); }
+.shop-mine-pic { height: 64px; display: grid; place-items: center; margin-bottom: 6px; }
+.shop-mine-pic img { height: 64px; width: auto; max-width: 96px; object-fit: contain; }
+.shop-mine-maker { font-size: 12px; color: var(--dim); }
+.shop-mine-model { font-family: var(--display); font-weight: 500; font-size: 16px; }
+.shop-mine-tile .shop-system-tag { margin-top: 6px; }
+.shop-mine-picked { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; padding: 12px 16px; border: 1px solid color-mix(in oklab, var(--accent) 45%, transparent); background: color-mix(in oklab, var(--accent) 8%, var(--bg2)); }
+.shop-mine-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.shop-mine-chip { display: inline-flex; align-items: center; gap: 8px; padding: 4px 4px 4px 8px; border: 1px solid var(--line2); background: var(--bg); font-family: var(--display); font-weight: 500; font-size: 15px; color: var(--fg); }
+.shop-mine-chip img { height: 30px; width: auto; max-width: 44px; object-fit: contain; }
+.shop-mine-chip-x { width: 28px; height: 28px; display: grid; place-items: center; border: none; background: transparent; color: var(--dim); font-size: 18px; line-height: 1; cursor: pointer; }
+.shop-mine-chip-x:hover { color: var(--accent); }
+.shop-mine-change { margin-left: auto; border: 1px solid var(--line2); background: transparent; color: var(--fg); font-family: var(--mono); font-size: 13px; padding: 8px 14px; cursor: pointer; }
+.shop-mine-change:hover { border-color: var(--accent); color: var(--accent); }
+.shop-mine-clear { display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid var(--line2); background: transparent; color: var(--dim); cursor: pointer; }
+.shop-mine-clear:hover { border-color: var(--accent); color: var(--accent); }
+
+/* The shelf. */
+.shop-shelf { padding: 44px var(--gutter) 96px; }
+.shop-shelf-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+.shop-found { font-size: 14px; color: var(--dim); white-space: nowrap; }
+.shop-none { margin: 0; padding: 40px 0; font-size: 15px; color: var(--dim); }
+.shop-none[hidden] { display: none; }
+/* A card is its cover in a thin frame, with the text under it on the page
+ * itself: no box around the whole. Pointed at, the frame turns blue and
+ * the picture comes a little closer. */
+.shop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(232px, 1fr)); gap: 32px 24px; }
+.shop-card { display: flex; flex-direction: column; color: var(--fg); }
+.shop-card:hover { color: var(--fg); }
+.shop-card[hidden] { display: none; }
+.shop-card-cover {
+  aspect-ratio: 4 / 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--bg-code);
+  border: 1px solid var(--line2);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.shop-card:hover .shop-card-cover, .shop-card:focus-visible .shop-card-cover {
+  border-color: var(--accent);
+  box-shadow: 0 0 22px color-mix(in oklab, var(--accent) 22%, transparent);
+}
+.shop-card-cover img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.35s ease; }
+.shop-card:hover .shop-card-cover img { transform: scale(1.04); }
+.shop-card-body { display: flex; flex-direction: column; gap: 6px; padding: 14px 2px 0; min-width: 0; }
+.shop-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.shop-card-name { font-family: var(--display); font-weight: 500; font-size: 19px; line-height: 1.25; letter-spacing: -0.01em; overflow-wrap: anywhere; transition: color 0.15s; }
+.shop-card:hover .shop-card-name { color: var(--accent); }
+.shop-card-by { font-size: 13.5px; color: var(--prose); }
+/* Once a device is picked: whether the app runs on it. */
+.shop-yours { margin-top: 8px; min-height: 26px; display: flex; align-items: center; gap: 8px; font-size: 13.5px; color: var(--accent); }
+.shop-yours[hidden] { display: none; }
+
+/* What the store does for someone who takes an app from it. */
+.store-how { padding: 72px var(--gutter) 96px; border-top: 1px solid var(--line); }
+.store-how-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
+.store-how-n { font-size: 12px; letter-spacing: 0.16em; color: var(--accent); }
+.store-how-item h2 { font-family: var(--display); font-weight: 500; font-size: 24px; letter-spacing: -0.01em; margin: 10px 0; color: var(--fg); }
+.store-how-item p { font-size: 15px; line-height: 1.7; color: var(--prose); max-width: 340px; }
+
+/* ── An app's page ── */
+.shop-app { padding: 32px var(--gutter) 96px; }
+.shop-crumbs { display: flex; flex-wrap: wrap; gap: 10px; font-size: 14px; color: var(--dim); }
+.shop-crumbs a { color: var(--dim); }
+.shop-crumbs a:hover { color: var(--accent); }
+.shop-crumbs span:last-child { color: var(--prose); }
+
+/* Two columns: the app on the left, the box on the right beside all of
+ * it and kept in view. On a phone the box comes after the name. */
+.shop-app-layout {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  grid-template-areas: "head side" "body side";
+  column-gap: 56px;
+  align-items: start;
+}
+.shop-app-head { grid-area: head; }
+.shop-app-side { grid-area: side; position: sticky; top: 96px; }
+.shop-app-body { grid-area: body; min-width: 0; }
+.shop-app-name { margin: 0; font-family: var(--display); font-weight: 500; font-size: clamp(32px, 4vw, 48px); line-height: 1.05; letter-spacing: -0.03em; color: var(--fg); overflow-wrap: anywhere; }
+.shop-app-by { margin: 10px 0 0; font-size: 16px; color: var(--dim); }
+/* What the app is, as the developer says it, right under its name. */
+.shop-app-summary { margin: 22px 0 0; max-width: 720px; font-family: var(--display); font-size: 21px; line-height: 1.5; letter-spacing: -0.01em; color: var(--fg); }
+
+/* The one panel of the page: the price, the way to get the app, and its
+ * details. */
+.shop-buy { display: flex; flex-direction: column; gap: 14px; padding: 24px; border: 1px solid var(--line2); background: var(--bg2); }
+.shop-app-price { align-self: flex-start; font-size: 16px; padding: 8px 14px; }
+.shop-app-btn { display: block; text-align: center; padding-top: 15px; padding-bottom: 15px; }
+.shop-buy-facts { margin: 8px 0 0; padding-top: 18px; border-top: 1px solid var(--line2); display: grid; gap: 12px; }
+.shop-buy-facts div { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 12px; font-size: 14px; line-height: 1.55; }
+.shop-buy-facts dt { color: var(--dim); }
+.shop-buy-facts dd { margin: 0; color: var(--prose); overflow-wrap: anywhere; }
+
+/* How to get the app: each way under its own small heading. */
+.shop-way + .shop-way { margin-top: 26px; }
+.shop-way-title { margin: 0 0 10px; font-family: var(--display); font-weight: 500; font-size: 17px; color: var(--fg); }
+.shop-way-text { margin: 0; font-size: 15.5px; line-height: 1.7; color: var(--prose); }
+.shop-way-small { margin: 6px 0 0; font-size: 14px; color: var(--dim); }
+
+/* The screenshots, in a row that scrolls sideways. */
+.shop-shots { position: relative; margin-top: 36px; }
+.shop-app-body > .shop-heading { margin: 48px 0 16px; }
+.shop-shots-track { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; overscroll-behavior-x: contain; }
+.shop-shots-track::-webkit-scrollbar { display: none; }
+.shop-shot { flex: none; height: 300px; scroll-snap-align: start; overflow: hidden; border: 1px solid var(--line2); background: var(--bg-code); cursor: zoom-in; transition: border-color 0.15s; }
+.shop-shot:hover { border-color: var(--accent); }
+.shop-shot img { display: block; height: 100%; width: auto; }
+.shop-strip-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line2);
+  background: var(--bg);
+  color: var(--fg);
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s, opacity 0.15s;
+}
+.shop-strip-arrow.is-prev { left: -20px; }
+.shop-strip-arrow.is-next { right: -20px; }
+.shop-strip-arrow:hover { border-color: var(--accent); color: var(--accent); }
+.shop-strip-arrow:disabled { opacity: 0; pointer-events: none; }
+.shop-strip-arrow[hidden] { display: none; }
+
+
+/* The files, one row per device, with a picture of it. */
+.store-files { display: grid; gap: 8px; }
+.store-file {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 16px 10px 10px;
+  border: 1px solid var(--line2);
+  background: var(--bg2);
+  color: var(--fg);
+  transition: border-color 0.15s;
+}
+a.store-file:hover { border-color: var(--accent); color: var(--fg); }
+.store-file-pic { width: 56px; height: 56px; display: grid; place-items: center; color: var(--dim); }
+.store-file-pic img { width: 56px; height: 56px; object-fit: contain; }
+.store-file-name { min-width: 0; font-size: 15.5px; overflow-wrap: anywhere; }
+.store-file-name small { display: block; margin-top: 2px; font-size: 13px; color: var(--dim); }
+/* What a board must have for the file, and where it was tried. */
+.store-mark { display: inline-block; margin-left: 6px; padding: 0 6px; border: 1px solid var(--line2); font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--dim); vertical-align: 1px; }
+.store-mark.is-tested { border-color: var(--accent-dim); color: var(--accent); }
+.store-mark.is-verified { border-color: var(--accent); background: var(--accent); color: var(--bg); }
+.store-marks-note { margin: 12px 0 0; color: var(--dim); font-size: 12.5px; line-height: 1.6; }
+.store-file-title { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+/* The tag of the system a device runs apps through, such as Tactility. */
+.shop-system-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 8px 3px 6px;
+  border: 1px solid var(--line2);
+  background: rgba(255, 255, 255, 0.04);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  line-height: 1.2;
+  color: var(--prose);
+  white-space: nowrap;
+}
+.shop-system-tag img { width: 14px; height: 14px; object-fit: contain; }
+.store-file-get { font-size: 12.5px; letter-spacing: 0.1em; text-transform: uppercase; white-space: nowrap; color: var(--accent); }
+.store-file.is-closed .store-file-get { color: var(--dim); }
+
+/* How to check a download. */
+.store-note { color: var(--dim); font-size: 14px; line-height: 1.7; max-width: 640px; margin: 0; }
+.store-hashes-fold summary { margin-top: 14px; cursor: pointer; color: var(--accent); font-size: 13.5px; letter-spacing: 0.04em; }
+.store-hashes-fold summary:hover { color: var(--fg); }
+.store-hashes { margin-top: 18px; display: grid; gap: 14px; }
+.store-hashes dt { font-size: 13.5px; color: var(--fg); }
+.store-hashes dd { margin: 4px 0 0; }
+.store-hashes code { font-size: 12.5px; color: var(--prose); word-break: break-all; }
+
+.shop-related { margin-top: 72px; padding-top: 40px; border-top: 1px solid var(--line); }
+.shop-related .shop-heading { margin-bottom: 18px; }
+
+/* The viewer: one screenshot, large, over the page. */
+.shop-viewer { width: 100vw; height: 100vh; max-width: none; max-height: none; margin: 0; padding: 0; border: none; background: transparent; }
+.shop-viewer[open] { display: grid; place-items: center; }
+.shop-viewer::backdrop { background: rgba(5, 6, 8, 0.92); }
+.shop-viewer img { width: min(90vw, 1200px); height: 84vh; object-fit: contain; }
+.shop-viewer-close, .shop-viewer-arrow {
+  position: fixed;
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line2);
+  background: var(--bg);
+  color: var(--fg);
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s;
+}
+.shop-viewer-close:hover, .shop-viewer-arrow:hover { border-color: var(--accent); color: var(--accent); }
+.shop-viewer-close { top: 20px; right: 20px; }
+.shop-viewer-arrow { top: 50%; transform: translateY(-50%); }
+.shop-viewer-arrow.is-prev { left: 20px; }
+.shop-viewer-arrow.is-next { right: 20px; }
+.shop-viewer-count { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%); font-size: 14px; color: var(--prose); }
+
+@media (max-width: 1100px) {
+  .shop-front { grid-template-columns: minmax(0, 1fr); }
+  .shop-front .shop-storeapp-btn { align-self: flex-start; }
+}
+@media (max-width: 980px) {
+  .shop-app-layout { grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "side" "body"; }
+  .shop-app-side { position: static; margin-top: 28px; }
+  .store-how-grid { grid-template-columns: 1fr; gap: 36px; }
+}
+@media (max-width: 760px) {
+  .store-banner { flex-wrap: wrap; gap: 6px 14px; }
+  .store-banner-text { flex-basis: 100%; }
+  .shop-top { padding-top: 40px; }
+  .shop-search { flex-basis: 100%; }
+  .shop-filters { width: 100%; }
+  .shop-tabs { flex: 1 1 100%; }
+  .shop-tabs button { flex: 1; }
+  .shop-bar select { flex: 1 1 140px; min-width: 0; }
+  .shop-feature { min-height: 320px; }
+  .shop-feature-pic::after { background: linear-gradient(0deg, rgba(8, 9, 11, 0.95) 0%, rgba(8, 9, 11, 0.7) 45%, rgba(8, 9, 11, 0.05) 85%); }
+  .shop-feature-text { padding: 20px; }
+  .shop-feature-name { font-size: 28px; }
+  .shop-front .shop-storeapp-btn { align-self: stretch; }
+  .shop-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 14px; }
+  .shop-card-body { padding: 10px 0 0; }
+  .shop-card-head { flex-direction: column; gap: 6px; }
+  .shop-card-name { font-size: 17px; }
+  .shop-mine-tools { flex-basis: 100%; }
+  .shop-mine-brand { flex: 1 1 100%; }
+  .shop-mine-tile { flex-basis: 132px; }
+  .shop-mine-arrow { display: none !important; }
+  .shop-shot { height: 200px; }
+  .shop-app-summary { font-size: 18px; }
+  .shop-strip-arrow { display: none; }
+  .shop-viewer-arrow { top: auto; bottom: 14px; transform: none; }
+  .shop-viewer-count { bottom: 28px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shop-card-cover, .shop-card-cover img, .shop-card-name { transition: none; }
+  .shop-card:hover .shop-card-cover img { transform: none; }
+}
+
+/* ───────────────────────── STORE: the developer page ─────────────────────────
+ * /store/developer/: sign in, the terms, the upload form and the developer's
+ * uploads. One step shows at a time (store-developer.js sets `hidden`).
+ */
+.dev [hidden] { display: none !important; }
+.dev-top { padding-bottom: 12px; }
+.dev-back { display: inline-block; margin-bottom: 18px; font-family: var(--mono); font-size: 12.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--dim); }
+.dev-back:hover { color: var(--accent); }
+.dev-lede { margin: 18px 0 0; max-width: 680px; font-size: 18px; line-height: 1.55; color: var(--prose); }
+.dev { padding: 16px var(--gutter) 96px; max-width: calc(960px + 2 * var(--gutter)); font-family: var(--mono); font-size: 13.5px; line-height: 1.7; color: var(--fg); }
+.dev-note { color: var(--dim); margin: 12px 0; }
+.dev-msg { margin: 0 0 20px; padding: 12px 16px; border: 1px solid var(--accent-dim); background: var(--accent-soft); color: var(--fg); }
+.dev-msg.is-error { border-color: #b4574f; background: color-mix(in oklab, #b4574f 14%, transparent); }
+.dev-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.dev-panel { border: 1px solid var(--line2); background: var(--bg2); padding: 28px; }
+.dev-h2 { margin: 0 0 12px; font-family: var(--display); font-weight: 500; font-size: 24px; letter-spacing: -0.01em; color: var(--fg); }
+.dev-text { margin: 0 0 22px; color: var(--prose); }
+.dev-github { display: inline-block; }
+.dev-steps { margin: 0; padding-left: 20px; color: var(--prose); }
+.dev-steps li + li { margin-top: 8px; }
+.dev-who { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-bottom: 20px; padding: 10px 0; border-bottom: 1px solid var(--line); color: var(--dim); }
+.dev-who b { color: var(--fg); font-weight: 500; }
+.dev-link { padding: 0; border: none; background: none; font: inherit; color: var(--accent); cursor: pointer; }
+.dev-link:hover { text-decoration: underline; }
+.dev-link.is-danger { color: #e08a80; }
+.dev-link:disabled { color: var(--dim); cursor: default; text-decoration: none; }
+.dev-terms .dev-steps { margin-bottom: 24px; }
+.dev-terms .btn-primary { margin-top: 16px; display: block; }
+.dev-check { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
+.dev-check input { accent-color: var(--accent); width: 16px; height: 16px; margin: 0; }
+.btn-primary:disabled { opacity: 0.45; cursor: default; filter: none; }
+
+/* The submission: the app files, then what the store shows, then send. */
+.dev-form { scroll-margin-top: 96px; }
+.dev-form > .dev-h2 { margin-bottom: 20px; }
+.dev-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 18px; min-width: 0; }
+.dev-label { color: var(--fg); font-weight: 500; }
+.dev-help { color: var(--dim); font-size: 12.5px; line-height: 1.55; }
+.dev-field input:not([type="checkbox"]):not([type="radio"]), .dev-field select, .dev-field textarea {
+  width: 100%; box-sizing: border-box; padding: 10px 12px; border: 1px solid var(--line2); background: var(--bg); color: var(--fg);
+  font-family: var(--mono); font-size: 14px; border-radius: 0;
+}
+.dev-field select:disabled { color: var(--fg); opacity: 1; background: var(--bg3); }
+.dev-field input[readonly] { background: var(--bg3); color: var(--dim); }
+.dev-field textarea { resize: vertical; min-height: 60px; }
+.dev-field input:focus-visible, .dev-field select:focus-visible, .dev-field textarea:focus-visible { outline: none; border-color: var(--accent); }
+.dev-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; }
+.dev-pair-3 { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr); }
+
+/* A choice of a few, side by side: game or app, tested or not. */
+.dev-seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--line2); width: max-content; max-width: 100%; }
+.dev-seg label { position: relative; cursor: pointer; }
+.dev-seg input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.dev-seg span { display: block; padding: 9px 14px; color: var(--dim); white-space: nowrap; }
+.dev-seg label + label span { border-left: 1px solid var(--line2); }
+.dev-seg input:checked + span { background: var(--accent-soft); color: var(--fg); box-shadow: inset 0 -2px 0 var(--accent); }
+.dev-seg input:focus-visible + span { outline: 1px solid var(--accent); outline-offset: -1px; }
+
+/* Pills: what a device needs, the boards it was tested on. */
+.dev-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.dev-chip { position: relative; cursor: pointer; }
+.dev-chip input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.dev-chip span { display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px; border: 1px solid var(--line2); color: var(--dim); }
+.dev-chip span::before { content: ""; width: 9px; height: 9px; border: 1px solid currentColor; }
+.dev-chip:hover span { color: var(--fg); }
+.dev-chip input:checked + span { border-color: var(--accent-dim); color: var(--fg); background: var(--accent-soft); }
+.dev-chip input:checked + span::before { background: var(--accent); border-color: var(--accent); }
+.dev-chip input:focus-visible + span { outline: 1px solid var(--accent); }
+
+/* Where files are dropped. The input covers the zone, so a tap or click
+   opens the picker and a screen reader finds a plain file input. */
+.dev-drop { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; margin-bottom: 18px; padding: 26px 16px; border: 1px dashed var(--line2); background: var(--bg); text-align: center; cursor: pointer; transition: border-color .15s, background .15s; }
+.dev-drop:hover, .dev-drop.is-over { border-color: var(--accent); background: var(--accent-soft); }
+.dev-drop-small { padding: 18px 16px; }
+.dev-drop-input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.dev-drop-input:focus-visible + .dev-drop-title { outline: 1px solid var(--accent); outline-offset: 4px; }
+.dev-drop-title { color: var(--fg); }
+.dev-drop-help { color: var(--dim); font-size: 12.5px; }
+
+/* One file, one system: a line, with what a device needs folded under it. */
+.dev-builds:not(:empty) { display: flex; flex-direction: column; gap: 10px; margin-bottom: 10px; }
+.dev-build { position: relative; border: 1px solid var(--line2); background: var(--bg); }
+.dev-build.is-bad { border-color: #b4574f; }
+.dev-build-line { display: flex; align-items: center; gap: 14px; padding: 8px 8px 8px 16px; min-height: 30px; }
+.dev-build-system { color: var(--fg); font-weight: 500; white-space: nowrap; }
+.dev-build-pick { padding: 6px 10px; border: 1px solid var(--accent-dim); background: var(--bg); color: var(--fg); font-family: var(--mono); font-size: 13px; border-radius: 0; }
+.dev-build-what { flex: 1; min-width: 0; color: var(--dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dev-build-size { color: var(--dim); font-size: 12.5px; white-space: nowrap; }
+.dev-build-track { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; }
+.dev-build-bar { display: block; width: 0; height: 100%; background: var(--accent); transition: width .2s; }
+.dev-build-note { margin: 0; padding: 0 16px 12px; color: var(--dim); font-size: 12.5px; overflow-wrap: anywhere; }
+.dev-build-note.is-bad { color: #e08a80; }
+.dev-more { border-top: 1px solid var(--line2); }
+.dev-more summary { padding: 8px 16px; color: var(--dim); font-size: 12.5px; cursor: pointer; list-style: none; }
+.dev-more summary::-webkit-details-marker { display: none; }
+.dev-more summary::before { content: "+"; display: inline-block; width: 16px; color: var(--accent); }
+.dev-more[open] summary::before { content: "-"; }
+.dev-more summary:hover { color: var(--fg); }
+.dev-more-asks { color: var(--fg); }
+.dev-more > :not(summary) { margin-left: 16px; margin-right: 16px; }
+.dev-more > .dev-help { margin-top: 0; margin-bottom: 14px; }
+.dev-x { display: inline-grid; place-items: center; width: 30px; height: 30px; padding: 0; border: 1px solid transparent; background: none; color: var(--dim); font: inherit; font-size: 18px; line-height: 1; cursor: pointer; }
+.dev-x:hover { border-color: var(--line2); color: var(--fg); }
+
+.dev-shots:not(:empty) { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 14px; }
+.dev-shot { position: relative; margin: 0; }
+.dev-shot img { display: block; height: 110px; width: auto; max-width: 100%; border: 1px solid var(--line2); image-rendering: pixelated; }
+.dev-shot:first-child img { border-color: var(--accent-dim); }
+.dev-shot .dev-x { position: absolute; top: 4px; right: 4px; width: 26px; height: 26px; background: var(--bg); border-color: var(--line2); font-size: 15px; }
+
+.dev-turnstile { margin: 4px 0 14px; min-height: 65px; }
+.dev-send { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+.dev-progress { color: var(--dim); }
+.dev-form.is-busy .dev-drop, .dev-form.is-busy .dev-x { pointer-events: none; opacity: .5; }
+
+/* A build in the store: where it is offered, changed without a new upload. */
+.dev-change { margin-top: 12px; padding: 14px 16px 16px; background: var(--bg2); border: 1px solid var(--line2); }
+.dev-change .dev-place > .dev-field:last-child { margin-bottom: 0; }
+.dev-change .dev-send { margin-top: 14px; }
+
+.dev-mine { margin-top: 48px; }
+.dev-uploads { list-style: none; margin: 0; padding: 0; }
+.dev-upload { padding: 16px 0; border-top: 1px solid var(--line2); }
+.dev-upload:last-child { border-bottom: 1px solid var(--line2); }
+.dev-upload-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
+.dev-upload-name { font-family: var(--display); font-size: 18px; color: var(--fg); overflow-wrap: anywhere; }
+.dev-upload-version { color: var(--dim); }
+.dev-status { margin-left: auto; padding: 2px 8px; border: 1px solid var(--line2); font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--dim); }
+.dev-status.is-pending, .dev-status.is-approved { border-color: var(--accent-dim); color: var(--accent); }
+.dev-status.is-published { border-color: var(--accent); background: var(--accent); color: var(--bg); }
+.dev-status.is-rejected, .dev-status.is-failed { border-color: #b4574f; color: #e08a80; }
+.dev-upload-meta { margin-top: 4px; color: var(--dim); font-size: 12.5px; overflow-wrap: anywhere; }
+.dev-upload-note { margin: 10px 0 0; padding: 10px 12px; background: var(--bg2); color: var(--prose); overflow-wrap: anywhere; white-space: pre-wrap; }
+.dev-upload-note b { color: var(--fg); font-weight: 500; }
+.dev-upload-actions { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 10px; }
+.dev-upload-meta .dev-link { font-size: inherit; }
+.dev-upload-builds { list-style: none; margin: 12px 0 0; padding: 0; }
+.dev-upload-build { padding: 10px 0 10px 14px; border-left: 2px solid var(--line2); }
+.dev-upload-build + .dev-upload-build { margin-top: 6px; }
+.dev-upload-build-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; }
+.dev-upload-system { color: var(--fg); }
+.dev-upload-size { color: var(--dim); font-size: 12.5px; }
+.dev-upload-build .dev-upload-actions { margin-top: 6px; }
+
+.shop-dev-link { display: inline-block; margin-top: 14px; font-family: var(--mono); font-size: 12.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--dim); }
+.shop-dev-link:hover { color: var(--accent); }
+
+@media (max-width: 760px) {
+  .dev-columns, .dev-pair, .dev-pair-3 { grid-template-columns: minmax(0, 1fr); }
+  .dev-panel { padding: 20px; }
+  .dev-build-line { flex-wrap: wrap; gap: 4px 12px; }
+  .dev-build-what { flex-basis: 100%; order: 3; white-space: normal; }
+  .dev-build-size { margin-left: auto; }
+  .dev-status { margin-left: 0; }
+}

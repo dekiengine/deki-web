@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="{{ site.Language.Lang }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  {{/* Title and description are built once and reused by the social tags
+       below, so a page cannot say one thing in a tab and another in a link
+       preview. Real "·" rather than &middot;: these strings go through
+       attribute escaping, which would turn the entity into literal text. */}}
+  {{ $title := cond .IsHome (printf "%s · %s" .Site.Title (T "home_title_suffix")) (printf "%s | %s" .Title .Site.Title) }}
+  {{ $desc := "" }}
+  {{ if .IsHome }}
+    {{ $desc = .Params.description }}
+  {{ else }}
+    {{ $desc = or .Params.summary .Summary }}
+  {{ end }}
+
+  <title>{{ $title }}</title>
+  <meta name="description" content="{{ $desc }}">
+
+  {{/* Link previews. WhatsApp, Slack, Discord, iMessage, Telegram and X all
+       read these, none of them run JavaScript, and every URL has to be
+       absolute, and a relative og:image is simply dropped. Without this block
+       a shared link renders as bare text, which is what it was doing. */}}
+  {{/* Every page has a card of its own (partials/og-card.html); the home
+       page keeps the site's card, and ogImage in front matter overrides. */}}
+  {{/* The version makes sites that keep old previews fetch it again. */}}
+  {{ $ogImage := absURL "/img/og-card.png?v=4" }}
+  {{ $ogType := "image/png" }}
+  {{ with .Params.ogImage }}
+    {{ $ogImage = absURL . }}
+  {{ else }}
+    {{ if not .IsHome }}
+      {{ $ogImage = partial "og-card.html" . }}
+      {{ $ogType = "image/jpeg" }}
+    {{ end }}
+  {{ end }}
+  <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
+  <meta property="og:site_name" content="{{ .Site.Title }}">
+  <meta property="og:locale" content="{{ replace site.Language.Locale "-" "_" }}">
+  {{ range .Translations }}<meta property="og:locale:alternate" content="{{ replace .Language.Locale "-" "_" }}">{{ end }}
+  <meta property="og:title" content="{{ $title }}">
+  <meta property="og:description" content="{{ $desc }}">
+  <meta property="og:url" content="{{ .Permalink }}">
+  <meta property="og:image" content="{{ $ogImage }}">
+  <meta property="og:image:type" content="{{ $ogType }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{ T "og_image_alt" }}">
+  {{ if and .IsPage (not .Date.IsZero) }}<meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ end }}
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ $title }}">
+  <meta name="twitter:description" content="{{ $desc }}">
+  <meta name="twitter:image" content="{{ $ogImage }}">
+
+  {{/* The Deki icon, from deki-brand/favicon. The SVG first, the .ico for browsers that
+       ignore it, the touch icon for a phone's home screen, the manifest for Android's.
+       Browsers keep a favicon in a cache of their own, apart from the page's: the ?v makes
+       them fetch it again. Raise it whenever the icon changes. */}}
+  <link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico?v=3" sizes="16x16 32x32 48x48">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3">
+  <link rel="manifest" href="/site.webmanifest?v=3">
+
+  <link rel="canonical" href="{{ .Permalink }}">
+  {{/* The same page in the other languages, for search engines. */}}
+  {{ if .IsTranslated }}
+    <link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}">
+    {{ range .Translations }}<link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}">{{ end }}
+    {{/* The English page for any other language. */}}
+    {{ range (.AllTranslations.ByLanguage | first 1) }}<link rel="alternate" hreflang="x-default" href="{{ .Permalink }}">{{ end }}
+  {{ end }}
+  {{ partial "structured-data.html" . }}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap">
+  {{/* Japanese, Chinese and Korean pages also load their Noto Sans, which
+       the font stacks in main.css name after the Latin faces. Google serves
+       it in slices by character range, so a page downloads only the glyphs it
+       uses. */}}
+  {{ with index (dict "ja" "Noto+Sans+JP" "zh" "Noto+Sans+SC" "ko" "Noto+Sans+KR") site.Language.Lang }}<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family={{ . }}:wght@400;500;700&display=swap">{{ end }}
+  <link rel="stylesheet" href="/css/main.css">
+  {{ block "head" . }}{{ end }}
+</head>
+<body>
+
+{{ partial "nav.html" . }}
+
+<main>
+  {{ block "main" . }}{{ end }}
+</main>
+
+{{/* Not on the thanks page, which is the long form of the same thing, nor
+     on /brands/, which is this section as a page. */}}
+{{ if not (or (eq .Layout "thanks") (and (eq .Section "brands") .IsSection)) }}{{ partial "sponsors.html" . }}{{ end }}
+
+<footer class="site-footer">
+  {{/* Where to go next, then who made it. The two used to share one row,
+       which read as five unrelated things. */}}
+  <nav class="footer-links" aria-label="Footer">
+    <a href="{{ "embedded-game-engine/" | relLangURL }}">{{ T "footer_about" }}</a>
+    <a href="{{ "donate/" | relLangURL }}">{{ T "footer_donate" }}</a>
+    {{ with .Site.Params.discord }}<a href="{{ "discord/" | relLangURL }}">DISCORD</a>{{ end }}
+    <a href="https://github.com/orgs/dekiengine/repositories" rel="noopener">GITHUB</a>
+  </nav>
+
+  <div class="footer-meta">
+    <span>&copy; {{ now.Year }} &middot; DEKI ENGINE</span>
+    {{/* Who is behind the project, so partners can check it. The name and
+         address are the same in every language; only "Made by" is translated. */}}
+    <span>{{ T "footer_made_by" }} Jai &middot; <a href="mailto:devkirbyrawr@gmail.com">devkirbyrawr@gmail.com</a></span>
+    <span>{{ T "footer_built_with" | safeHTML }}</span>
+  </div>
+</footer>
+
+{{/* Reveals the phone menu button and wires it. Deferred, and the menu is open
+     markup until it runs, so a failed or blocked load leaves every link in
+     place rather than behind a button that does nothing. */}}
+<script src="/js/nav.js" defer></script>
+
+{{/* Plays the hero device screen. Deferred: without it the canvas still shows
+     frame 0 via its CSS background, so nothing is missing, just still. */}}
+{{ if .IsHome }}<script src="/js/device.js" defer></script>{{ end }}
+
+{{/* Swaps the tour's poster for the YouTube player when it is clicked. */}}
+{{ if .IsHome }}<script src="/js/video.js" defer></script>{{ end }}
+
+{{/* Moves the milestone bar to the live figure. The page is built with the
+     last known one, so this only ever corrects it. */}}
+{{ if or .IsHome (eq .Layout "donate") }}<script src="/js/goal.js" defer></script>{{ end }}
+
+</body>
+</html>

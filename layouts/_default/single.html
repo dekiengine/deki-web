@@ -1,0 +1,88 @@
+{{ define "main" }}
+<section class="content-page post">
+  <div class="content-inner">
+    {{/* The AI pages are two tabs: how Deki is made, and using an agent with
+         the editor. Each is a page of its own, and this row moves between them. */}}
+    {{ if eq .Section "ai" }}
+    {{ with site.GetPage "/ai" }}
+    <nav class="page-tabs">
+      {{ range (slice . | append .RegularPages) }}
+      <a href="{{ .RelPermalink }}"{{ if eq .RelPermalink $.RelPermalink }} class="is-current" aria-current="page"{{ end }}>{{ .Params.tab | default .Title }}</a>
+      {{ end }}
+    </nav>
+    {{ end }}
+    {{ end }}
+    {{ if and .Params.summary (ne .Section "ai") }}
+      <span class="stamp"><span class="idx">{{ if eq .Section "packages" }}M{{ else }}E{{ end }}</span>{{ $category := .Params.category | default .Section }}<span>{{ or (T (printf "category_%s" $category)) $category }}</span></span>
+    {{ end }}
+    <h1 class="content-title">{{ .Title }}</h1>
+    {{ with .Params.summary }}<p class="content-lede">{{ . }}</p>{{ end }}
+
+    {{ if or .Params.repo .Params.chip .Params.bus .Params.depends .Params.status }}
+    <div class="meta-strip">
+      {{ with .Params.repo }}
+      <div class="meta-cell"><div class="key">{{ T "meta_repo" }}</div><a class="val" href="{{ . }}">{{ replace . "https://" "" }}</a></div>
+      {{ end }}
+      {{ with .Params.chip }}
+      <div class="meta-cell"><div class="key">{{ T "meta_chip" }}</div><div class="val">{{ . }}</div></div>
+      {{ end }}
+      {{ with .Params.bus }}
+      <div class="meta-cell"><div class="key">{{ T "meta_bus" }}</div><div class="val">{{ . }}</div></div>
+      {{ end }}
+      {{ with .Params.status }}
+      <div class="meta-cell"><div class="key">{{ T "meta_status" }}</div><div class="val">{{ . }}</div></div>
+      {{ end }}
+      {{ with .Params.depends }}
+      <div class="meta-cell"><div class="key">{{ T "meta_depends" }}</div><div class="val">{{ delimit . ", " }}</div></div>
+      {{ end }}
+    </div>
+    {{ end }}
+
+    {{/* A small drawing: what kind of thing this is (a bus, a peripheral, a
+         platform) before a word of it is read. Small on purpose. It was a
+         full-width banner, which is a lot of furniture for a picture that
+         says one word, and the page below it is what anyone came for. */}}
+    {{ with .Params.cover }}
+      <figure class="page-cover">
+        <img src="{{ . }}" alt="" width="720" height="480" loading="lazy">
+      </figure>
+    {{ end }}
+
+    {{/* A few statements a reader should have before the detail (`points`,
+         each a `title` and a `text`), as cards under the summary. */}}
+    {{ with .Params.points }}
+    <div class="page-points">
+      {{ range . }}
+      <div class="page-point">
+        <h2>{{ .title }}</h2>
+        <p>{{ .text | markdownify }}</p>
+      </div>
+      {{ end }}
+    </div>
+    {{ end }}
+
+    {{/* A long page can ask for a menu of its sections (`toc: true`): beside
+         the text on a wide screen and staying in view, above it on a phone. */}}
+    {{ if .Params.toc }}
+    <div class="with-toc">
+    <aside class="page-toc">
+      <span class="toc-label">{{ T "toc_title" }}</span>
+      {{ .TableOfContents }}
+    </aside>
+    {{ end }}
+    <div class="content-body">
+      {{ .Content }}
+      {{/* Questions in the front matter (`faq`, each a `q` and an `a`), shown
+           here and given to search engines by structured-data.html. */}}
+      {{ with .Params.faq }}
+        <h2 id="faq">{{ T "faq_title" }}</h2>
+        {{ range . }}
+          <h3>{{ .q }}</h3>
+          <p>{{ .a | markdownify }}</p>
+        {{ end }}
+      {{ end }}
+    </div>
+    {{ if .Params.toc }}</div>{{ end }}
+  </div>
+</section>
+{{ end }}

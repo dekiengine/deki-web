@@ -1,0 +1,76 @@
+{{/* What the page is, for search engines and AI assistants (schema.org as
+     JSON-LD). They read it to tell what Deki is and who makes it, so a
+     question like "a game engine for a microcontroller" can be matched to it.
+
+     - Every page: the site and the organisation behind it.
+     - The front page and the editor page: the editor as an application, with
+       what it runs on and what it costs (nothing).
+     - A blog post: an article, with its date and author.
+     - A page with `faq` in its front matter: its questions and answers, which
+       single.html also shows on the page. */}}
+{{ $site := dict
+  "@type" "WebSite"
+  "@id" (printf "%s#website" site.Home.Permalink)
+  "name" site.Title
+  "url" site.Home.Permalink
+  "inLanguage" site.Language.Lang
+  "publisher" (dict "@id" "https://dekiengine.com/#organization")
+}}
+{{ $org := dict
+  "@type" "Organization"
+  "@id" "https://dekiengine.com/#organization"
+  "name" "Deki Engine"
+  "url" "https://dekiengine.com/"
+  "logo" "https://dekiengine.com/apple-touch-icon.png"
+  "sameAs" (slice "https://github.com/dekiengine" "https://dekiengine.github.io/docs/" "https://www.reddit.com/r/dekiengine/")
+}}
+{{ $graph := slice $site $org }}
+
+{{ if or .IsHome (eq .Section "editor") (eq .Params.schemaApp true) }}
+  {{ $app := dict
+    "@type" "SoftwareApplication"
+    "@id" "https://dekiengine.com/#editor"
+    "name" "Deki Engine"
+    "alternateName" (slice "Deki" "Deki Editor")
+    "description" "A modular C++ engine and visual editor for 2D and 3D. Every feature and every platform is a package, so it builds anything from games and interfaces to services with no screen. Made first for embedded devices, and runs on the desktop too: today the ESP32 family, the Tactility OS, the Miyoo Mini and Anbernic RG40XX H handhelds, Windows, Linux and web browsers."
+    "applicationCategory" "DeveloperApplication"
+    "applicationSubCategory" "Engine"
+    "operatingSystem" "Windows, Linux"
+    "url" "https://dekiengine.com/"
+    "downloadUrl" "https://dekiengine.com/engine/#download"
+    "softwareVersion" "0.50.1"
+    "license" "https://www.apache.org/licenses/LICENSE-2.0"
+    "isAccessibleForFree" true
+    "offers" (dict "@type" "Offer" "price" "0" "priceCurrency" "EUR")
+    "programmingLanguage" "C++"
+    "keywords" "game engine, embedded, microcontroller, embedded graphics, visual editor, C++, modular, ESP32, ESP32-S3, Tactility, LilyGO, T-Deck, Miyoo Mini, Onion OS, Anbernic, RG40XX H, handheld, retro handheld, Linux, LCD, AMOLED, 2D, 3D, software rasteriser, lighting, 2D physics, Tiled, UI, desktop, web, WebAssembly"
+    "publisher" (dict "@id" "https://dekiengine.com/#organization")
+  }}
+  {{ $graph = $graph | append $app }}
+{{ end }}
+
+{{ if and .IsPage (eq .Section "blog") }}
+  {{ $post := dict
+    "@type" "BlogPosting"
+    "headline" .Title
+    "description" (or .Params.summary .Summary)
+    "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00")
+    "dateModified" ((partial "lastmod.html" .).Format "2006-01-02T15:04:05Z07:00")
+    "url" .Permalink
+    "inLanguage" site.Language.Lang
+    "author" (dict "@type" "Person" "name" (or .Params.author "Jai"))
+    "publisher" (dict "@id" "https://dekiengine.com/#organization")
+  }}
+  {{ with .Params.cover }}{{ $post = merge $post (dict "image" (absURL .)) }}{{ end }}
+  {{ $graph = $graph | append $post }}
+{{ end }}
+
+{{ with .Params.faq }}
+  {{ $qs := slice }}
+  {{ range . }}
+    {{ $qs = $qs | append (dict "@type" "Question" "name" .q "acceptedAnswer" (dict "@type" "Answer" "text" (.a | markdownify | plainify))) }}
+  {{ end }}
+  {{ $graph = $graph | append (dict "@type" "FAQPage" "mainEntity" $qs) }}
+{{ end }}
+
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" $graph | jsonify | safeJS }}</script>

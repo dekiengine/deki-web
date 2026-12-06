@@ -1,0 +1,91 @@
+{{/* A game built with Deki's Web platform, playable in the page. Used by
+     the play-game shortcode and by the front page. Takes id, src, poster,
+     title, play, credit (markdown), inner (markdown), width, height, and
+     smooth (true for an app whose text should not be scaled as pixel art). */}}
+{{ $id := .id }}
+<figure class="play-game{{ if .smooth }} is-smooth{{ end }}" id="{{ $id }}">
+  <div class="play-game-screen">
+    <img src="{{ .poster }}" alt="{{ .title }}" loading="lazy">
+    <button type="button" class="play-game-button" aria-label="{{ .play | default "Play" }} {{ .title }}">
+      <span class="play-game-triangle" aria-hidden="true"></span>
+      <span>{{ .play | default "Play" }}</span>
+    </button>
+  </div>
+  {{ with .credit }}<div class="post-credit">{{ . | markdownify }}</div>{{ end }}
+  {{ with .inner }}<figcaption>{{ . | markdownify }}</figcaption>{{ end }}
+</figure>
+<script>
+  (function () {
+    var root = document.getElementById("{{ $id }}");
+    var button = root.querySelector(".play-game-button");
+    button.addEventListener("click", function () {
+      var screen = root.querySelector(".play-game-screen");
+      var frame = document.createElement("iframe");
+      frame.src = "{{ .src }}";
+      frame.title = "{{ .title }}";
+      frame.allow = "fullscreen; gamepad";
+      frame.setAttribute("allowfullscreen", "");
+      frame.width = {{ .width | default 960 }};
+      frame.height = {{ .height | default 540 }};
+      screen.innerHTML = "";
+      screen.appendChild(frame);
+      var fit = function () { frame.style.transform = "scale(" + screen.clientWidth / frame.width + ")"; };
+      fit();
+      window.addEventListener("resize", fit);
+      frame.addEventListener("load", function () { frame.focus(); });
+    });
+  })();
+</script>
+<style>
+  .play-game { margin: 1.5em 0; }
+  .play-game-screen {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: #0a0b0d;
+    border: 1px solid var(--line, #2a2d33);
+  }
+  .play-game-screen { overflow: hidden; }
+  .play-game-screen img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    image-rendering: pixelated;
+  }
+  .play-game-screen iframe {
+    display: block;
+    border: 0;
+    transform-origin: 0 0;
+    image-rendering: pixelated;
+  }
+  /* An app with smooth text is scaled smoothly; pixel art keeps its pixels. */
+  .play-game.is-smooth img,
+  .play-game.is-smooth iframe { image-rendering: auto; }
+  .play-game-button {
+    position: absolute;
+    left: 50%;
+    bottom: 12%;
+    transform: translateX(-50%);   /* below the middle, where the game's camera keeps its character */
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 26px;
+    border: 0;
+    background: var(--accent, #38c0ff);
+    color: #0a0b0d;
+    font: 600 16px/1 "JetBrains Mono", monospace;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+  }
+  .play-game-button:hover,
+  .play-game-button:focus-visible { filter: brightness(1.1); }
+  .play-game-triangle {
+    width: 0;
+    height: 0;
+    border-left: 14px solid currentColor;
+    border-top: 9px solid transparent;
+    border-bottom: 9px solid transparent;
+  }
+  .play-game figcaption { margin-top: 8px; color: var(--dim); font-size: 13px; }
+</style>

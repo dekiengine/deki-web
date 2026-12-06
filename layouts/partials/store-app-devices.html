@@ -1,0 +1,14 @@
+{{/* Every device model an app runs on, each once, by name: the models of
+     all its files (store-devices.html). Called with the app's catalog
+     entry. */}}
+{{ $seen := slice }}
+{{ $out := slice }}
+{{ range .files }}
+  {{ range partial "store-devices.html" . }}
+    {{ if not (in $seen .id) }}
+      {{ $seen = $seen | append .id }}
+      {{ $out = $out | append . }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+{{ return sort $out "name" }}

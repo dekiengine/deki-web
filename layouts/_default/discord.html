@@ -1,0 +1,29 @@
+{{/* dekiengine.com/discord/ is the address to hand out anywhere off this site
+     (READMEs, the editor's Help menu, a talk slide). It forwards to the invite
+     in hugo.toml, so rotating the invite is one edit here instead of one per
+     place the link was ever pasted. A meta refresh rather than a worker
+     redirect so the invite stays in exactly one file; the visible link covers
+     the browsers and crawlers that ignore the refresh. */}}
+{{ define "head" }}
+  <meta name="robots" content="noindex">
+  {{ with .Site.Params.discord }}<meta http-equiv="refresh" content="0; url={{ . }}">{{ end }}
+{{ end }}
+
+{{ define "main" }}
+<section class="content-page">
+  <div class="content-inner">
+    <h1 class="content-title">{{ .Title }}</h1>
+    {{ with .Site.Params.discord }}
+    <p class="content-lede">{{ T "discord_taking" }}</p>
+    <div class="content-body">
+      <p>{{ T "discord_nothing" (dict "url" .) | safeHTML }}</p>
+    </div>
+    {{ else }}
+    <p class="content-lede">{{ T "discord_closed" }}</p>
+    <div class="content-body">
+      <p>{{ T "discord_closed_body" | safeHTML }}</p>
+    </div>
+    {{ end }}
+  </div>
+</section>
+{{ end }}

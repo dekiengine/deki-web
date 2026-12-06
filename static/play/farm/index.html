@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tiny Farm</title>
+<!-- Tiny Farm, the "Your first game" guide's game, built by Deki's Web
+     platform. The blog post loads this page in a 960x540 frame when Play is
+     pressed and scales the frame to fit; the game itself is never scaled
+     here, so clicks and taps land where they are aimed. -->
+<style>
+  html, body { margin: 0; height: 100%; background: #0a0b0d; overflow: hidden; }
+  body { display: flex; align-items: center; justify-content: center; }
+  #canvas {
+    display: block;
+    outline: 0;
+    width: 960px;
+    height: 540px;
+    touch-action: none;
+  }
+  #status { position: fixed; color: #8f8f8a; font: 14px monospace; }
+</style>
+</head>
+<body>
+<div id="status">Loading...</div>
+<canvas id="canvas" oncontextmenu="event.preventDefault()" tabindex="0"></canvas>
+<script>
+  var Module = {
+    canvas: document.getElementById("canvas"),
+    setStatus: function (text) {
+      var status = document.getElementById("status");
+      if (status) { status.textContent = text; }
+    },
+    onRuntimeInitialized: function () {
+      var status = document.getElementById("status");
+      if (status) { status.remove(); }
+      document.getElementById("canvas").focus();
+    }
+  };
+  // Keys go to the game once it has focus; a click or tap gives it focus.
+  document.getElementById("canvas").addEventListener("pointerdown", function () { this.focus(); });
+</script>
+<script async src="index.js"></script>
+</body>
+</html>

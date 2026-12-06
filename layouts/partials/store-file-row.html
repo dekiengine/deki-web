@@ -1,0 +1,15 @@
+{{/* The inside of one download row on an app's page: the device's photo,
+     its maker and model with the tag of the system it runs the app through
+     when there is one, the size of the file, and what the store knows about
+     how it runs there: verified, tested or unknown.
+     Called with a dict of device (a store-devices.html entry) and file. */}}
+{{ $device := .device }}
+<span class="store-file-pic">
+  {{ with $device.image }}<img src="{{ . }}" alt="" loading="lazy">{{ end }}
+</span>
+<span class="store-file-name"><span class="store-file-title">{{ $device.name }}{{ partial "store-system-tag.html" $device.system }}</span>
+  <small>
+    {{ partial "store-size.html" .file.sizeBytes }}
+    <span class="store-mark is-{{ $device.mark }}">{{ T (printf "store_%s_mark" $device.mark) }}</span>
+  </small>
+</span>

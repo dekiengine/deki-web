@@ -1,0 +1,153 @@
+{{ define "main" }}
+{{ $docs := "https://dekiengine.github.io/docs/" }}{{ if ne site.Language.Lang "en" }}{{ $docs = printf "%s%s/" $docs site.Language.Lang }}{{ end }}
+
+{{/* ============ APPS & GAMES ============ */}}
+{{/* The top of the page. First the title, the pitch and the one button,
+     stacked and left-aligned. Then two cards of the same shape, one of each
+     thing Deki makes: the picture on top at the same size, then a name, a
+     line of text and the guide that builds it. The photo of the game on two
+     devices is the cover of the news card below, so it is not here. */}}
+{{/* The Deki Store app, once the store's catalog has it: a banner across
+     the top that is a link to it. Its panel is on the store page. */}}
+{{ range where (where site.RegularPages "Section" "store") "Params.app.id" site.Params.store_app }}
+<a class="store-banner" href="{{ .RelPermalink }}">
+  <span class="store-banner-tag">{{ T "store_app_kicker" }}</span>
+  <span class="store-banner-text">{{ T "store_app_short" }}</span>
+  <span class="store-banner-go">{{ T "store_app_get" }} &#8594;</span>
+</a>
+{{ end }}
+
+<section id="run" class="top-showcase">
+  <h1 class="hero-title">{{ T "run_title" }}</h1>
+  <p class="hero-lede">{{ T "hero_lede" }}</p>
+  <div class="hero-buttons">
+    <a href="{{ "engine/" | relLangURL }}#download" class="btn-primary">&#8594; {{ T "hero_download" }}</a>
+    <a href="{{ "engine/" | relLangURL }}" class="btn-secondary">{{ T "about_engine" }}</a>
+  </div>
+
+  <div class="run-grid">
+    <div class="run-card">
+      {{ partial "play-game.html" (dict "id" "game-home" "src" "/play/farm/" "poster" "/img/news/farm-web.png" "title" "Tiny Farm" "play" (T "run_play")) }}
+      <div class="run-card-body">
+        <h2 class="run-card-title">{{ T "run_games_title" }}</h2>
+        <p>{{ T "run_games_lede" }}</p>
+        <p class="run-art">{{ T "device_art" | safeHTML }}</p>
+        <a href="{{ $docs }}guide-first-game.html" class="run-card-link">{{ T "hero_first" }} &#8594;</a>
+      </div>
+    </div>
+    <div class="run-card">
+      {{ partial "play-game.html" (dict "id" "app-home" "src" "/play/home-panel/" "poster" "/img/news/home-panel.png" "title" "Home Panel" "play" (T "run_app_play") "smooth" true) }}
+      <div class="run-card-body">
+        <h2 class="run-card-title">{{ T "run_apps_title" }}</h2>
+        <p>{{ T "run_apps_lede" }}</p>
+        <a href="{{ $docs }}guide-first-app.html" class="run-card-link">{{ T "hero_first_app" }} &#8594;</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{{/* ============ NEWS ============ */}}
+{{/* The blog, on the front page. Releases and board support land here first,
+     and until now the only way to find out was to go looking under /blog/.
+     Sourced from the posts themselves, so posting is still just a file in
+     content/blog; nothing here needs touching. Renders nothing at all until
+     there is a post. */}}
+{{ $posts := first 3 (where .Site.RegularPages "Section" "blog").ByDate.Reverse }}
+{{ with $posts }}
+<section id="news" class="news-section">
+  <div class="news-head">
+    <div>
+      <h2 class="section-title">{{ T "news_title" }}</h2>
+    </div>
+    <a href="{{ "blog/" | relLangURL }}" class="section-link">{{ T "all_posts" }} &#8594;</a>
+  </div>
+
+  {{/* A card carries a picture. A post that brings its own says so with
+       `cover` in its front matter; anything else gets the house placeholder,
+       so the row never has a hole in it. */}}
+  <div class="news-grid">
+    {{ range . }}
+      <a class="news-card" href="{{ .Permalink }}">
+        <span class="news-cover">
+          <img src="{{ .Params.cover | default "/img/news-default.png" }}" alt=""
+               width="1200" height="675" loading="lazy">
+        </span>
+        <span class="news-date">
+          <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006 &middot; 01 &middot; 02" | safeHTML }}</time>
+        </span>
+        <span class="news-title">{{ .Title }}</span>
+        <span class="news-summary">{{ .Params.summary | default .Summary }}</span>
+      </a>
+    {{ end }}
+  </div>
+</section>
+{{ end }}
+
+{{/* ============ EDITOR ============ */}}
+{{/* A teaser, not the tour. The walkthrough, the inspector detail and the
+     Bobber listing live on /engine/, which is a whole page for them; this
+     section used to repeat all three and was the longest thing on the
+     landing page. */}}
+<section id="editor" class="editor-section">
+  <div class="editor-head">
+    <div>
+      <h2 class="section-title">{{ T "editor_title" }}</h2>
+    </div>
+    <p class="lede">{{ T "editor_lede" | safeHTML }}</p>
+  </div>
+
+  {{/* The tour, in place of a still of the editor. A poster and a play
+       button until someone asks for it: the YouTube player (and its cookies,
+       on the no-cookie domain only once it plays) loads on click, not with
+       the page. Without JavaScript the poster is a plain link to the video. */}}
+  <figure class="shot-figure">
+    <a href="https://www.youtube.com/watch?v=g4cOAVp7dQQ" class="shot video-shot"
+       data-youtube="g4cOAVp7dQQ" data-title="{{ T "tour_title" }}" aria-label="{{ T "tour_aria" }}"><span class="ch"></span>
+      <img src="/img/editor-tour.jpg" width="1920" height="1080" loading="lazy"
+           alt="{{ T "tour_alt" }}">
+      <span class="video-play" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
+        <span>{{ T "tour_play" }} &middot; 1:09</span>
+      </span>
+    </a>
+    <figcaption class="shot-meta">
+      <span class="mark">&#9632;</span>
+      <span>{{ T "tour_caption" }} &middot;
+        <a href="https://www.youtube.com/watch?v=g4cOAVp7dQQ">{{ T "tour_youtube" }}</a></span>
+    </figcaption>
+  </figure>
+
+  <div class="editor-more">
+    <a href="{{ "engine/" | relLangURL }}" class="btn-secondary">{{ T "about_engine" }} &#8594;</a>
+  </div>
+</section>
+
+{{/* ============ CLOSING ============ */}}
+{{/* The bottom of the page used to repeat the hero: the waitlist again and
+     the docs again, three buttons of which two were already above. It ends
+     on the one ask the rest of the page does not make instead. */}}
+<section class="closing-section">
+  <p class="closing-lede">{{ T "closing_lede" }}</p>
+  {{/* The same bar as /donate/, on the page that does the asking. A number
+       and a bar make the ask concrete; two buttons on their own do not. */}}
+  {{ $goal := float (.Site.Params.goal_eur | default 0) }}
+  {{ $data := hugo.Data.sponsors | default dict }}
+  {{ $now := div (float ($data.monthly_cents | default 0)) 100 }}
+  {{ if gt $goal 0.0 }}
+    {{ $pct := math.Min 100 (mul (div $now $goal) 100) }}
+    <a class="closing-goal" href="{{ "donate/" | relLangURL }}" data-goal-cents="{{ printf "%.0f" (mul $goal 100) }}">
+      <span class="goal-head">
+        <span class="goal-now"><span data-goal-now>{{ printf "%.0f" $now }}</span> &euro; {{ T "per_month" }}</span>
+        <span class="goal-of">{{ T "goal_of" (dict "goal" (printf "%.0f" $goal)) }}{{ with .Site.Params.goal_label }}: {{ . }}{{ end }}</span>
+      </span>
+      <span class="goal-track"><span class="goal-fill" style="width: {{ printf "%.1f" $pct }}%"></span></span>
+    </a>
+  {{ end }}
+
+  <div class="cta-buttons">
+    <a href="{{ "donate/" | relLangURL }}" class="btn-primary">&#8594; {{ T "cta_donate" }}</a>
+    <a href="{{ "packages/" | relLangURL }}" class="btn-secondary">{{ T "cta_packages" }}</a>
+  </div>
+</section>
+
+{{ end }}

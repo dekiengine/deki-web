@@ -1,0 +1,57 @@
+# Deki Engine
+
+> Deki is a free, open-source (Apache 2.0), modular C++ engine with a visual editor, for 2D and 3D. Every feature and every platform is a package, so it can build anything: games, interfaces, tools, services with no screen at all. It is made first for embedded devices and runs on the desktop too. Platforms today: the ESP32 family, the Tactility OS, the Miyoo Mini and Anbernic RG40XX H handhelds (Linux on ARM), Windows, Linux and web browsers; a new chip or operating system is a new platform package, not a new engine. The editor builds the game for the device and flashes or installs it. The current version is 0.40.1.
+
+Deki is made first for embedded devices (handhelds, badges, dashboards, gadgets, sensors), with or without a screen, and the same project runs on the desktop. You build scenes in the editor (sprites, text, buttons and other UI, Tiled maps, particles, tweens, state machines, 3D meshes and lights), write behaviour as C++ components, and press Build to get firmware or an app for the device. 2D scenes draw at 60 frames a second on the T-Deck Plus and T-Display S3, tear-free, and redraw only what changed when the screen is mostly still.
+
+Every feature is a package you can leave out: rendering, 2D, 3D, input, audio, Wi-Fi, BLE, HTTP, GPS, LoRa, SD card, I2C, SPI, GPIO and more. Deki drives screens itself (ILI9341, ILI9488, ST7735, ST7789, ST7796, GC9A01, SSD1351 and two AMOLED controllers over SPI, quad SPI or parallel buses) and reads common touch controllers.
+
+2D physics (the deki-physics-2d package, since 0.40) has rigid bodies, box, circle, capsule and polygon colliders, triggers, raycasts, hinges and ropes, on a fixed step solved in sub-steps, so a stack that stands on a desktop stands on an ESP32-S3 too; 30 moving boxes cost 1.6 ms a step on a T-Deck. Tiled maps come in as drawn, isometric, hexagonal and staggered included. The Web platform (since 0.40) builds the same project into a web page with Emscripten. The "Your first game" guide builds a small farm game step by step, which runs at 60 frames a second on a T-Deck and on an Anbernic RG40XX H.
+
+3D (the deki-3d package, experimental since 0.30) draws meshes from .obj files in the same frame as the 2D. On a microcontroller or a handheld without a GPU it is a software rasteriser that draws in tiles, so its depth buffer is 2 KB: a 2,000-triangle textured corridor runs at 20 frames a second on a T-Deck, and a 6,000-triangle lit scene holds 60 on a Miyoo Mini. On the desktop it draws with OpenGL, with shadows and HLSL shaders. One Light component (ambient, directional, point or spot) lights both 3D meshes and 2D sprites, on the CPU on a board and on the GPU on the desktop.
+
+Ready to use today:
+
+- LilyGO T-Deck, T-Deck Plus and T-Display S3 AMOLED (ESP32-S3), through the deki-lilygo-boards package.
+- Miyoo Mini (v1), through the deki-miyoo-boards package: the editor builds a Linux app with Arm's cross compiler and installs it on the SD card, for the stock firmware or Onion OS (tested on Onion). Sound, battery and brightness are not done yet.
+- Anbernic RG40XX H, through the deki-anbernic-boards package (since 0.40): the editor builds a Linux app for the stock firmware and installs it on the SD card or over Wi-Fi; both sticks and every button reach the game. Sound, battery and brightness are not done yet.
+- Windows and Linux, as the Desktop target, and web browsers, as the Web target.
+
+ESP32 builds also target the ESP32, ESP32-S2, ESP32-C3, ESP32-C6 and ESP32-H2 for a board you describe yourself (its screen, pins and buses); of the ESP32 family, only the S3 has been run on hardware so far. Deki leans on floating point, so a chip with a hardware FPU runs it best.
+
+## Start here
+
+- [A modular engine, made for embedded first](https://dekiengine.com/embedded-game-engine/): what Deki is, what it runs on, and how it compares with Arduino display libraries and desktop engines
+- [Download the editor](https://dekiengine.com/engine/#download): Windows, Linux and macOS
+- [The engine and its editor](https://dekiengine.com/engine/): what you can make, scenes, inspector, hot reload, build and flash, and the platforms it runs on
+- [Packages](https://dekiengine.com/packages/): every package and what it does
+- [deki-miyoo-boards](https://dekiengine.com/packages/miyoo-boards/): the Miyoo Mini as a build target
+- [deki-anbernic-boards](https://dekiengine.com/packages/anbernic-boards/): the Anbernic RG40XX H as a build target
+- [deki-physics-2d](https://dekiengine.com/packages/physics-2d/): rigid bodies, colliders, joints and ropes
+- [deki-3d](https://dekiengine.com/packages/3d/): meshes, a perspective camera, .obj and glTF import
+- [AI](https://dekiengine.com/ai/): Deki is developed with the help of an AI agent; nothing you make with it has AI in it
+- [Use an agent with the editor](https://dekiengine.com/ai/agents/): driving the editor with an AI agent over MCP or from the command line
+
+## Documentation
+
+- [Docs](https://dekiengine.github.io/docs/): guides and API reference
+- [Your first game](https://dekiengine.github.io/docs/guide-first-game.html): a small farm game, built step by step
+- [Making it fast](https://dekiengine.github.io/docs/guide-performance.html): how Deki reaches 60 fps on a microcontroller
+
+## News
+
+- [Deki 0.40: the Anbernic RG40XX H, the browser, physics and a farm](https://dekiengine.com/blog/deki-0-40-farm-physics/)
+- [Deki 0.30: 3D, lights and the Miyoo Mini](https://dekiengine.com/blog/deki-0-30-lights-miyoo/)
+- [Deki 0.22: widgets and a Memory panel](https://dekiengine.com/blog/deki-0-22-widgets/)
+- [Deki 0.21: draw only what changed](https://dekiengine.com/blog/deki-0-21-only-what-changed/)
+- [Deki 0.20: faster, smoother, and more screens](https://dekiengine.com/blog/deki-0-20-smooth-screens/)
+- [60 fps on an ESP32-S3, in software](https://dekiengine.com/blog/esp32-s3-60fps/)
+- [News](https://dekiengine.com/blog/)
+
+## Code and community
+
+- [Deki Editor on GitHub](https://github.com/dekiengine/deki-editor): the editor, its docs and its releases
+- [Deki Engine on GitHub](https://github.com/dekiengine/deki-engine): the runtime
+- [Deki demo on GitHub](https://github.com/dekiengine/deki-demo): one project with scenes for every board
+- [All Deki repositories](https://github.com/dekiengine): every package, the package registry and the docs
+- [Discord](https://dekiengine.com/discord/)

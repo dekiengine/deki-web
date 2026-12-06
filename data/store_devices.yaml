@@ -1,0 +1,71 @@
+# The device models the store says apps run on, kept by the store owner.
+#
+# Only models listed here are shown. A build for one device (Anbernic RG40XX
+# H) runs on that model; a build for a system that runs on many boards
+# (Tactility) is offered only on the boards listed here, and only on those
+# that have what the app needs. A board that is not in this list is never
+# promised anything.
+#
+# One entry per model:
+#   id      the model's own name, for the device filter
+#   family  the boards that are the same machine for an app: same build
+#           (target), same screen, same controls. Tested, verified and "does
+#           not run" are said of a family, so a developer who ran an app on
+#           one member never has to tick the others; what the app needs is
+#           still checked board by board. Left out, the model is a family of
+#           its own, named by its id. Never group by name: T-Display and
+#           T-Display S3 are different machines. The site will not build if a
+#           family mixes targets or screens.
+#   maker   and model, as people know the device
+#   target  the build it takes: a file's target in the signed catalog
+#   system  the system it runs, when its build is for a system and not for
+#           this model alone
+#   image   its photo: the maker's own, cut out, with a blank screen
+#   screen  width x height in pixels
+#   has     what it has, by the names a platform package provides them
+#           under: input, radios, storage and the parts inside
+devices:
+  - id: anbernic-rg40xxh
+    maker: Anbernic
+    model: RG40XX H
+    target: anbernic-rg40xxh
+    image: /img/devices/thumb/rg40xx-h.png
+    screen: 640x480
+    has: [buttons, wifi, bluetooth, external-storage, filesystem, threads]
+
+  - id: miyoo-mini
+    maker: Miyoo
+    model: Mini
+    target: miyoo-mini
+    image: /img/devices/thumb/miyoo-mini.png
+    screen: 640x480
+    has: [buttons, external-storage, filesystem, threads]
+
+  - id: lilygo-t-deck
+    maker: LilyGO
+    model: T-Deck
+    target: tactility-esp32s3
+    system: Tactility
+    image: /img/devices/thumb/t-deck.png
+    screen: 320x240
+    has: [keyboard, trackball, touch, wifi, bluetooth, lora, external-storage, psram, spi, i2c, filesystem, threads]
+
+  - id: lilygo-t-deck-plus
+    family: lilygo-t-deck
+    maker: LilyGO
+    model: T-Deck Plus
+    target: tactility-esp32s3
+    system: Tactility
+    image: /img/devices/thumb/t-deck-plus.png
+    screen: 320x240
+    has: [keyboard, trackball, touch, wifi, bluetooth, lora, gps, external-storage, psram, spi, i2c, filesystem, threads]
+
+# The name each family with more than one model is shown by. A family of
+# one model is shown by that model's name.
+families:
+  lilygo-t-deck: LilyGO T-Deck
+
+# The systems a build can run through, with the mark their tag shows.
+systems:
+  Tactility:
+    mark: /img/devices/tactility-mark.png

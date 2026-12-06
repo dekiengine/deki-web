@@ -1,0 +1,118 @@
+{{ define "main" }}
+{{/* The engine and its editor on one page: they are one thing to someone
+     arriving, and two pages said half of it each.
+     The page people come to for the download, so the download comes first.
+     The text is in each language's front matter. The files are the latest
+     GitHub release, fetched at build time, with the copy in data/ as the
+     fallback so GitHub being down cannot fail a deploy. */}}
+{{ $release := hugo.Data.editor_release }}
+{{ $url := "https://api.github.com/repos/dekiengine/deki-editor/releases/latest" }}
+{{ $fetched := try (resources.GetRemote $url) }}
+{{ with $fetched.Err }}
+  {{ warnf "editor: cannot reach GitHub (%s), using the bundled release" . }}
+{{ else }}
+  {{ $parsed := try (transform.Unmarshal $fetched.Value) }}
+  {{ with $parsed.Err }}
+    {{ warnf "editor: the release did not parse (%s), using the bundled copy" . }}
+  {{ else }}
+    {{ $release = $parsed.Value }}
+  {{ end }}
+{{ end }}
+
+{{ $files := slice }}
+{{ range $os := slice "windows" "linux" "macos" }}
+  {{ range $release.assets }}
+    {{ if and (strings.Contains .name $os) (not (strings.HasSuffix .name ".sha256")) }}
+      {{ $files = $files | append (dict "os" $os "url" .browser_download_url "size" .size) }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+{{ $names := dict "windows" "Windows" "linux" "Linux" "macos" "macOS" }}
+{{ $docs := "https://dekiengine.github.io/docs/" }}{{ if ne site.Language.Lang "en" }}{{ $docs = printf "%s%s/" $docs site.Language.Lang }}{{ end }}
+{{ $p := .Params }}
+
+<section class="editor-hero" id="download">
+  <h1 class="editor-title">{{ .Title }}</h1>
+  <p class="editor-lede">{{ $p.lede }}</p>
+  {{ partial "editor-download.html" (dict "files" $files "names" $names "label" $p.download_label) }}
+  <p class="editor-meta">
+    {{ replace $p.meta "{version}" $release.tag_name }} &middot;
+    <a href="https://github.com/dekiengine/deki-editor/releases/latest">{{ $p.all_downloads }}</a> &middot;
+    <a href="{{ $docs }}guide-getting-started.html">{{ $p.getting_started }}</a> &middot;
+    <a href="{{ $docs }}guide-first-game.html">{{ $p.first_game }}</a> &middot;
+    <a href="{{ $docs }}guide-first-app.html">{{ $p.first_app }}</a>
+  </p>
+  <p class="editor-note">{{ $p.windows_note | markdownify }}</p>
+  <img class="editor-shot" src="/img/editor-full.png" alt="{{ $p.shot_alt }}" width="1600" height="900">
+</section>
+
+{{/* What it is for, before how it works: a game, an app, or no screen at all. */}}
+<section class="engine-makes">
+  <h2>{{ $p.makes_title }}</h2>
+  <div class="makes-grid">
+    {{ range $p.makes }}
+    <div class="make-card">
+      <img src="{{ .image }}" alt="{{ .alt }}" loading="lazy">
+      <h3>{{ .title }}</h3>
+      <p>{{ .text | markdownify }}</p>
+    </div>
+    {{ end }}
+  </div>
+</section>
+
+{{/* Made with it: each card is a real thing and opens it. A url that starts
+     with docs: is a page of the docs in this language; one with a scheme or
+     a leading slash is used as it is; anything else is a page of this site. */}}
+<section class="engine-makes engine-examples">
+  <h2>{{ $p.examples_title }}</h2>
+  <div class="examples-grid">
+    {{ range $p.examples }}
+    {{ $href := .url }}
+    {{ if strings.HasPrefix .url "docs:" }}{{ $href = printf "%s%s" $docs (strings.TrimPrefix "docs:" .url) }}
+    {{ else if not (or (strings.HasPrefix .url "http") (strings.HasPrefix .url "/")) }}{{ $href = .url | relLangURL }}{{ end }}
+    <a class="make-card example-card" href="{{ $href }}">
+      <img src="{{ .image }}" alt="{{ .alt }}" loading="lazy">
+      <h3>{{ .title }}</h3>
+      <p>{{ .text | markdownify }}</p>
+      <span class="example-link">{{ .link }} &#8594;</span>
+    </a>
+    {{ end }}
+  </div>
+</section>
+
+{{ range $i, $f := $p.features }}
+<section class="editor-feature{{ if modBool $i 2 }}{{ else }} is-flipped{{ end }}">
+  <div class="editor-feature-text">
+    <h2>{{ $f.title }}</h2>
+    <p>{{ $f.text | markdownify }}</p>
+  </div>
+  <img src="{{ $f.image }}" alt="{{ $f.alt }}" loading="lazy">
+</section>
+{{ end }}
+
+{{/* Where it runs: the platforms table, written in the page itself. */}}
+<section class="engine-runs">
+  <div class="content-body">{{ .Content }}</div>
+</section>
+
+<section class="editor-cta">
+  <h2>{{ $p.cta_title }}</h2>
+  {{ partial "editor-download.html" (dict "files" $files "names" $names "label" $p.download_label) }}
+  <p class="editor-meta"><a href="{{ $docs }}guide-getting-started.html">{{ $p.getting_started }}</a> &middot; <a href="https://github.com/dekiengine/deki-editor">{{ $p.source }}</a> &middot; <a href="{{ "ai/agents/" | relLangURL }}">{{ $p.ai }}</a></p>
+</section>
+
+<script>
+(function () {
+  var u = navigator.userAgent;
+  var os = /Windows/.test(u) ? 'windows' : /Mac/.test(u) ? 'macos' : (/Linux/.test(u) && !/Android/.test(u)) ? 'linux' : '';
+  if (!os) { return; }
+  document.querySelectorAll('.dl-buttons').forEach(function (row) {
+    var mine = row.querySelector('.dl-btn[data-os="' + os + '"]');
+    if (!mine) { return; }
+    row.querySelectorAll('.dl-btn').forEach(function (b) { b.classList.remove('is-primary'); });
+    mine.classList.add('is-primary');
+    row.insertBefore(mine, row.firstChild);
+  });
+})();
+</script>
+{{ end }}

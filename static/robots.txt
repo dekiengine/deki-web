@@ -1,0 +1,7 @@
+# Search engines and AI assistants are welcome to read this site, show it in
+# search results and use it to answer questions, with a link back.
+User-agent: *
+Content-Signal: search=yes, ai-input=yes
+Allow: /
+
+Sitemap: https://dekiengine.com/sitemap.xml

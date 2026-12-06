@@ -1,0 +1,65 @@
+{{/* The donate page. The platform links come from hugo.toml. */}}
+{{ define "main" }}
+<section class="content-page post">
+  <div class="content-inner">
+    <h1 class="content-title">{{ .Title }}</h1>
+    {{ with .Params.summary }}<p class="content-lede">{{ . }}</p>{{ end }}
+
+    {{/* What comes in now, and the milestone it is heading for. The page is
+         built with data/sponsors.json, the figure with JavaScript off, and
+         static/js/goal.js moves it to the live one from /api/donations
+         (DONATIONS.md). The goal is editorial and lives in hugo.toml.
+
+         Always on screen, at zero if that is where it is. It used to wait for
+         a sponsors listing to exist, which meant the one thing a donor wants
+         to see move was invisible until after someone else had already
+         moved it. */}}
+    {{ $goal := float (.Site.Params.goal_eur | default 0) }}
+    {{ $data := hugo.Data.sponsors | default dict }}
+    {{ $now := div (float ($data.monthly_cents | default 0)) 100 }}
+    {{ $count := $data.count | default 0 }}
+    {{ if gt $goal 0.0 }}
+      {{ $pct := math.Min 100 (mul (div $now $goal) 100) }}
+      <div class="donate-now" data-goal-cents="{{ printf "%.0f" (mul $goal 100) }}">
+        <div class="now-head">
+          <span class="donate-figure"><span data-goal-now>{{ printf "%.0f" $now }}</span> &euro;<span class="per">{{ T "per_month" }}</span></span>
+          <span class="donate-count" data-goal-count data-one="{{ T "donate_supporter" 1 }}" data-other="{{ T "donate_supporter" 2 }}"{{ if eq $count 0 }} hidden{{ end }}>{{ T "donate_supporter" $count }}</span>
+        </div>
+
+        <div class="goal-track"><span class="goal-fill" style="width: {{ printf "%.1f" $pct }}%"></span></div>
+        <p class="goal-label">
+          <span data-goal-pct>{{ printf "%.0f" $pct }}</span>{{ T "donate_goal" (dict "goal" (printf "%.0f" $goal)) }}{{ with $.Site.Params.goal_label }}: {{ . }}{{ end }}
+        </p>
+      </div>
+    {{ end }}
+
+    {{/* Every place to give, in the order they are worth offering. A card
+         appears as soon as its link is in hugo.toml, so opening another
+         account is one line here and nothing else. */}}
+    {{ $p := .Site.Params }}
+    {{ $places := slice }}
+    {{ with $p.sponsors }}
+      {{ $places = $places | append (dict "url" . "name" "GitHub Sponsors" "verb" (T "sponsors_verb") "note" (T "sponsors_note")) }}
+    {{ end }}
+    {{ with $p.kofi }}
+      {{ $places = $places | append (dict "url" . "name" "Ko-fi" "verb" (T "kofi_verb") "note" (T "kofi_note")) }}
+    {{ end }}
+
+    {{ if $places }}
+      <div class="donate-options">
+        {{ range $places }}
+        <a class="donate-card" href="{{ .url }}" rel="noopener">
+          <span class="donate-where">{{ .name }}</span>
+          <span class="donate-note">{{ .note }}</span>
+          <span class="donate-go">{{ .verb }} &#8594;</span>
+        </a>
+        {{ end }}
+      </div>
+    {{ end }}
+
+    <div class="content-body">
+      {{ .Content }}
+    </div>
+  </div>
+</section>
+{{ end }}

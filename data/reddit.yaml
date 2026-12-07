@@ -9,8 +9,46 @@
 #   url    the post's address
 #   date   the day it was posted, YYYY-MM-DD
 #
-# anbernic:
-#   - sub: r/ANBERNIC
-#     title: "..."
-#     url: https://www.reddit.com/r/ANBERNIC/comments/.../
-#     date: 2026-11-14
+# Leave out posts a subreddit's moderators removed: their page says so.
+
+anbernic:
+  - sub: r/ANBERNIC
+    title: "Anbernic RG 40XX H (3D Demo) - Deki Engine"
+    url: https://www.reddit.com/r/ANBERNIC/comments/1ydrk1u/anbernic_rg_40xx_h_3d_demo_deki_engine/
+    date: 2026-12-05
+  - sub: r/ANBERNIC
+    title: "Deki 0.40 is out and the RG40XX H works out of the box"
+    url: https://www.reddit.com/r/ANBERNIC/comments/1xw58gc/deki_040_is_out_and_the_rg40xx_h_works_out_of_the/
+    date: 2026-11-14
+
+elecrow:
+  - sub: r/dekiengine
+    title: "Deki Engine on the ESP32-P4, home IoT demo at 55 FPS single core, 60 FPS multicore (9 inches CrowPanel)"
+    url: https://www.reddit.com/r/dekiengine/comments/1y0xfg5/deki_engine_on_the_esp32p4_home_iot_demo_at_55/
+    date: 2026-11-20
+
+lilygo:
+  - sub: r/LilyGO
+    title: "Deki 0.40: make games for the T-Deck, T-Deck Plus and T-Display S3, farm runs at 60fps"
+    url: https://www.reddit.com/r/LilyGO/comments/1xw5ui1/deki_040_make_games_for_the_tdeck_tdeck_plus_and/
+    date: 2026-11-14
+  - sub: r/esp32
+    title: "Deki 0.40: farm game at 60fps on an ESP32-S3 T-Deck, plus 2D physics"
+    url: https://www.reddit.com/r/esp32/comments/1xw5s2z/deki_040_farm_game_at_60fps_on_an_esp32s3_tdeck/
+    date: 2026-11-14
+  - sub: r/LilyGO
+    title: "3D on the LilyGO T-Deck with Deki Engine"
+    url: https://www.reddit.com/r/LilyGO/comments/1xpamf7/3d_on_the_lilygo_tdeck_with_deki_engine/
+    date: 2026-11-06
+  - sub: r/LilyGO
+    title: "LilyGO TDisplay S3 - Deki Demo 60FPS (Deki Engine)"
+    url: https://www.reddit.com/r/LilyGO/comments/1xb4jqy/lilygo_tdisplay_s3_deki_demo_60fps_deki_engine/
+    date: 2026-10-20
+  - sub: r/LilyGO
+    title: "Deki: a C++ engine with a visual editor, now open source and running at 60 fps on the T-Deck Plus"
+    url: https://www.reddit.com/r/LilyGO/comments/1x3xcc4/deki_a_c_engine_with_a_visual_editor_now_open/
+    date: 2026-10-12
+  - sub: r/LilyGO
+    title: "Deki Engine"
+    url: https://www.reddit.com/r/LilyGO/comments/1wdmnbq/deki_engine/
+    date: 2026-09-11

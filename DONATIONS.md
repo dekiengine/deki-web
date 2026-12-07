@@ -52,8 +52,15 @@ That token is the whole lock on the endpoint. Without it set, `/api/kofi`
 answers 503 and records nothing, which is the right way round: better to miss a
 row than to let anyone move the bar.
 
+Even with the right token, the endpoint takes only what Ko-fi would send: a
+body of at most 16 KB, an amount above 0 and at most 10,000, a three-letter
+currency code (`EUR`, `USD`, ...) and a `type` of `Donation`, `Subscription`,
+`Commission` or `Shop Order`. Anything else gets a 400 (413 for a body that is
+too big) and no row.
+
 Ko-fi has a **Send test** button on the same page. Press it, then open
-`https://dekiengine.com/api/donations`: `kofi_cents` should be a number.
+`https://dekiengine.com/api/donations`: `kofi_cents` should be a number. The
+answer is cached for 60 seconds, so give it a minute.
 
 ### 3. GitHub Sponsors (optional)
 
@@ -83,7 +90,9 @@ Leave it unset and the bar simply counts Ko-fi.
 ## What the endpoint gives away
 
 `/api/donations` is public, and returns totals only: money per month, how many
-supporters, which currencies.
+supporters, which currencies. The worker keeps the whole answer in Cloudflare's
+cache for 60 seconds under one fixed key, so however it is asked (a query
+string on the end included), D1 is read at most about once a minute.
 
 Ko-fi's webhook also carries the donor's name, email and message. The worker
 keeps none of it: each row is Ko-fi's message id (so a retried webhook is not
@@ -102,6 +111,8 @@ in `deki-donations` was created without it.
   Cloudflare WARP (the 1.1.1.1 app) or any VPN.
 - **Ko-fi money is missing.** The bar counts the last 30 days, because Ko-fi
   donations are mostly one-offs and the bar is per month. Older ones drop off.
+  A single payment over 10,000, or a `type` the worker does not know, is
+  refused with a 400 and logged as `kofi: refused` in the worker's logs.
 - **A donation arrived twice.** It will not: rows are keyed on Ko-fi's message
   id, and a retry is ignored.
 - **A second currency shows up in `currencies`.** Everything is added at face

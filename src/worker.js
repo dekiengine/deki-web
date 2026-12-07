@@ -66,6 +66,21 @@ const DONATION_WINDOW_DAYS = 30;
 // stops sponsoring, and the API is rate limited.
 const GITHUB_CACHE_SECONDS = 900;
 
+// How long a whole /api/donations answer is kept. Short, because the point of
+// the endpoint is that it moves; long enough that a flood of requests (with or
+// without ?anything on the end) reads D1 once a minute, not once a request.
+const DONATIONS_CACHE_SECONDS = 60;
+const DONATIONS_CACHE_KEY = 'https://dekiengine.com/__cache/donations';
+
+// Bounds on what the Ko-fi webhook will take. Its form is a few hundred bytes,
+// and a single payment over the cap is not a figure the bar should show
+// without someone looking first.
+const KOFI_MAX_BODY_BYTES = 16 * 1024;
+const KOFI_MAX_AMOUNT = 10000;
+
+// The kinds of payment Ko-fi's webhook sends (its `type` field).
+const KOFI_TYPES = new Set(['Donation', 'Subscription', 'Commission', 'Shop Order']);
+
 // GitHub only shows the income to the account itself or an admin of the org.
 // Anyone else gets 0 rather than an error, which would read as "nobody
 // sponsors", so the query also asks whether this token is one of the people
@@ -102,11 +117,29 @@ async function handleKofiWebhook(request, env) {
     });
   }
 
+  // Anyone can post here, token or not, so the body is bounded before any of
+  // it is parsed. Ko-fi's form is well under 1 KB; the cap only has to be
+  // generous. content-length can be absent or lie, so what is read is capped
+  // as well.
+  const declared = Number(request.headers.get('content-length'));
+  if (declared > KOFI_MAX_BODY_BYTES) {
+    return new Response('Too large.', { status: 413 });
+  }
+
   let payload;
   try {
-    const form = await request.formData();
+    const bytes = await readCapped(request, KOFI_MAX_BODY_BYTES);
+    if (!bytes) {
+      return new Response('Too large.', { status: 413 });
+    }
+    const form = await new Response(bytes, {
+      headers: { 'content-type': request.headers.get('content-type') || '' },
+    }).formData();
     payload = JSON.parse(form.get('data') || '{}');
   } catch {
+    return new Response('Could not read that.', { status: 400 });
+  }
+  if (!payload || typeof payload !== 'object' || Array.isArray(payload)) {
     return new Response('Could not read that.', { status: 400 });
   }
 
@@ -116,7 +149,7 @@ async function handleKofiWebhook(request, env) {
     console.error('kofi: KOFI_VERIFICATION_TOKEN is not set - webhook refused');
     return new Response('Not configured.', { status: 503 });
   }
-  if (payload.verification_token !== env.KOFI_VERIFICATION_TOKEN) {
+  if (!(await tokensMatch(payload.verification_token, env.KOFI_VERIFICATION_TOKEN))) {
     return new Response('No.', { status: 401 });
   }
 
@@ -125,10 +158,21 @@ async function handleKofiWebhook(request, env) {
     return new Response('Not configured.', { status: 503 });
   }
 
+  // Even with the token, nothing outside what Ko-fi actually sends gets in:
+  // whoever holds it (it is on Ko-fi's dashboard) could otherwise put any
+  // figure on the bar.
   const id = String(payload.message_id || payload.kofi_transaction_id || '').slice(0, 128);
   const amount = Number.parseFloat(payload.amount);
+  const currency = payload.currency == null ? 'EUR' : String(payload.currency);
+  const kind = payload.type == null ? 'Donation' : String(payload.type);
   if (!id || !Number.isFinite(amount)) {
     return new Response('Nothing to record.', { status: 400 });
+  }
+  if (!(amount > 0 && amount <= KOFI_MAX_AMOUNT) || !/^[A-Z]{3}$/.test(currency) || !KOFI_TYPES.has(kind)) {
+    // It came with the right token, so it is worth knowing about. Nothing in
+    // this line is about the donor.
+    console.error('kofi: refused', JSON.stringify({ amount, currency, kind }).slice(0, 200));
+    return new Response('Not a payment Ko-fi would send.', { status: 400 });
   }
 
   try {
@@ -141,8 +185,8 @@ async function handleKofiWebhook(request, env) {
         id,
         new Date().toISOString(),
         amount,
-        String(payload.currency || 'EUR').slice(0, 8),
-        String(payload.type || 'Donation').slice(0, 32)
+        currency,
+        kind
       )
       .run();
   } catch (err) {
@@ -154,6 +198,56 @@ async function handleKofiWebhook(request, env) {
 }
 
 /**
+ * The request body, or null if it runs past `limit` bytes. Stops reading at
+ * the limit rather than taking the whole thing and measuring it afterwards.
+ */
+async function readCapped(request, limit) {
+  if (!request.body) {
+    return new Uint8Array(0);
+  }
+  const reader = request.body.getReader();
+  const chunks = [];
+  let size = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) {
+      break;
+    }
+    size += value.byteLength;
+    if (size > limit) {
+      await reader.cancel();
+      return null;
+    }
+    chunks.push(value);
+  }
+  const bytes = new Uint8Array(size);
+  let at = 0;
+  for (const chunk of chunks) {
+    bytes.set(chunk, at);
+    at += chunk.byteLength;
+  }
+  return bytes;
+}
+
+/**
+ * Compares the token Ko-fi sent with ours without the time taken giving away
+ * how much of it matched. Both sides are hashed first, so the comparison is
+ * always of two 32-byte digests and the length of the secret does not leak
+ * either.
+ */
+async function tokensMatch(sent, expected) {
+  if (typeof sent !== 'string') {
+    return false;
+  }
+  const encoder = new TextEncoder();
+  const [a, b] = await Promise.all([
+    crypto.subtle.digest('SHA-256', encoder.encode(sent)),
+    crypto.subtle.digest('SHA-256', encoder.encode(expected)),
+  ]);
+  return crypto.subtle.timingSafeEqual(a, b);
+}
+
+/**
  * What the bar reads: Ko-fi out of D1, GitHub out of its API, both in cents.
  *
  * A part that cannot be read comes back null rather than zero, so the page can
@@ -161,6 +255,17 @@ async function handleKofiWebhook(request, env) {
  * for the second one.
  */
 async function handleDonations(request, env, ctx) {
+  // The answer takes nothing from the request, so one fixed key serves every
+  // caller and a cache-busting query string still lands on it.
+  // cache-control on its own would not do this: Cloudflare does not cache what
+  // a Worker generates.
+  const cacheKey = new Request(DONATIONS_CACHE_KEY);
+  const cache = caches.default;
+  const hit = await cache.match(cacheKey);
+  if (hit) {
+    return hit;
+  }
+
   const [kofi, github] = await Promise.all([kofiTotal(env), githubTotal(env, ctx)]);
 
   const body = {
@@ -177,13 +282,17 @@ async function handleDonations(request, env, ctx) {
   body.monthly_cents = parts.length ? parts.reduce((a, b) => a + b, 0) : null;
   body.count = (body.kofi_count || 0) + (body.github_count || 0);
 
-  return new Response(JSON.stringify(body), {
+  const response = new Response(JSON.stringify(body), {
     headers: {
       'content-type': 'application/json; charset=utf-8',
       // Short, because the point of this endpoint is that it moves.
-      'cache-control': 'public, max-age=60',
+      'cache-control': 'public, max-age=' + DONATIONS_CACHE_SECONDS,
     },
   });
+  if (ctx) {
+    ctx.waitUntil(cache.put(cacheKey, response.clone()));
+  }
+  return response;
 }
 
 async function kofiTotal(env) {

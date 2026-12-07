@@ -6,7 +6,12 @@ resources/_gen/
 # Pinned Hugo, if the deploy command is ever run by hand
 /hugo
 /hugo.exe
+/hugo.tar.gz
 
 # Wrangler
 .wrangler/
 node_modules/
+
+# Local secrets (wrangler reads .dev.vars); never commit them
+.dev.vars*
+.env*

@@ -19,13 +19,20 @@
   // deploys is the HTML that was tested. Bump the version in all three places
   // on this line together.
   //
+  // The tarball is checked against its sha256 before anything in it is
+  // unpacked or run, so a tampered release asset fails the build instead of
+  // running in it. The hash is the line for
+  // hugo_extended_<version>_linux-amd64.tar.gz in hugo_<version>_checksums.txt
+  // on the same GitHub release; bump it with the version, and in
+  // .github/workflows/indexnow.yml too.
+  //
   // Before Hugo: the page dates come from git (enableGitInfo), which needs the
   // whole history, and a build checkout may be shallow. Fetch it, or build
   // without git dates if that fails rather than give every page today's date.
   // After Hugo: version.txt names the commit that is live, which the IndexNow
   // workflow (.github/workflows/indexnow.yml) waits for.
   "build": {
-    "command": "if ! git rev-parse --git-dir >/dev/null 2>&1 || { [ \"$(git rev-parse --is-shallow-repository)\" = true ] && ! GIT_TERMINAL_PROMPT=0 git fetch --quiet --unshallow; }; then echo 'No git history: building without git dates'; export HUGO_ENABLEGITINFO=false; fi; curl -sSfL https://github.com/gohugoio/hugo/releases/download/v0.165.0/hugo_extended_0.165.0_linux-amd64.tar.gz | tar -xz hugo && ./hugo --gc --minify && echo \"${WORKERS_CI_COMMIT_SHA:-unknown}\" > public/version.txt"
+    "command": "if ! git rev-parse --git-dir >/dev/null 2>&1 || { [ \"$(git rev-parse --is-shallow-repository)\" = true ] && ! GIT_TERMINAL_PROMPT=0 git fetch --quiet --unshallow; }; then echo 'No git history: building without git dates'; export HUGO_ENABLEGITINFO=false; fi; curl -sSfL -o hugo.tar.gz https://github.com/gohugoio/hugo/releases/download/v0.165.0/hugo_extended_0.165.0_linux-amd64.tar.gz && echo 'f43494894cdf4a8630a201d5c828051c77f523cc66bb3938b30806835470ac20  hugo.tar.gz' | sha256sum -c - && tar -xzf hugo.tar.gz hugo && rm hugo.tar.gz && ./hugo --gc --minify && echo \"${WORKERS_CI_COMMIT_SHA:-unknown}\" > public/version.txt"
   },
   "compatibility_flags": [
     "nodejs_compat"

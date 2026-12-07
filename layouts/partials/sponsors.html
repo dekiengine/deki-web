@@ -5,9 +5,14 @@
      added in one place. The last tile is the invitation. Friends follow, in
      tiles of the same size, from the thanks page.
 
+     Below a page it is part of the site, not of that page: a dark band
+     that runs into the footer, with a small label for a title. On
+     /brands/ it is the page itself, and keeps its large title.
+
      A mark goes here only with its owner's leave. */}}
+{{ $own := and (eq .Section "brands") .IsSection }}
 {{ with site.GetPage "/brands" }}
-<section id="sponsors" class="sponsors-band">
+<section id="sponsors" class="sponsors-band{{ if not $own }} is-chrome{{ end }}">
   <div class="sponsors-head">
     <h2 class="section-title">{{ .Title }}</h2>
     {{ with site.GetPage "/thanks" }}<a href="{{ .RelPermalink }}" class="section-link">{{ T "footer_thanks" }} &#8594;</a>{{ end }}

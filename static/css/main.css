@@ -1174,9 +1174,10 @@ figure.shot-figure { margin: 0; }
 }
 
 footer.site-footer {
-  margin: 0 var(--gutter) 0;
-  padding: 28px 0 64px;
+  margin: 0;
+  padding: 28px var(--gutter) 64px;
   border-top: 1px solid var(--line);
+  background: var(--bg-code);
   font-size: 11px;
   color: var(--dim);
   letter-spacing: 0.14em;
@@ -2086,7 +2087,7 @@ footer.site-footer a:hover { color: var(--accent); border-bottom-color: var(--ac
 
   .post-row { grid-template-columns: 1fr; gap: 14px; }
   .post-row .post-date { margin-bottom: 6px; }
-  footer.site-footer { margin: 0 var(--gutter) 0; padding-bottom: 32px; }
+  footer.site-footer { padding-bottom: 32px; }
 }
 
 /* The milestone bar where the front page does its asking. Same track as
@@ -2210,6 +2211,29 @@ footer.site-footer a:hover { color: var(--accent); border-bottom-color: var(--ac
   .sponsors-band { padding: 56px var(--gutter) 48px; }
   .sponsors-row { grid-template-columns: 1fr; }
   .sponsor-card { min-height: 150px; }
+}
+/* Below a page: the start of the footer, not one more section of the
+   page. Dark and solid over the page's grid, a small label, small tiles. */
+.sponsors-band.is-chrome { padding: 44px var(--gutter) 40px; border-top: 1px solid var(--line2); background: var(--bg-code); }
+.sponsors-band.is-chrome .section-title { font-family: var(--mono); font-weight: 400; font-size: 11.5px; line-height: 1.6; letter-spacing: 0.14em; text-transform: uppercase; color: var(--dim); }
+.sponsors-band.is-chrome .section-title::before { content: "\25A0"; color: var(--accent); margin-right: 10px; }
+.sponsors-band.is-chrome .section-link { font-size: 11px; }
+.sponsors-band.is-chrome .sponsors-lede { font-size: 13px; color: var(--dim); margin: 6px 0 22px; }
+.sponsors-band.is-chrome .sponsors-row { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
+.sponsors-band.is-chrome .sponsor-card { min-height: 118px; gap: 12px; padding: 20px 14px 14px; background: var(--bg); }
+.sponsors-band.is-chrome .sponsor-card:has(.sponsor-badge) { padding-top: 34px; }
+.sponsors-band.is-chrome .sponsor-badge { top: 8px; left: 8px; font-size: 8.5px; padding: 2px 5px; }
+.sponsors-band.is-chrome .sponsor-mark { height: 38px; }
+.sponsors-band.is-chrome .sponsor-mark img { max-width: min(100%, 150px); }
+.sponsors-band.is-chrome .sponsor-device { font-size: 10.5px; }
+.sponsors-band.is-chrome .sponsor-invite { background: transparent; }
+.sponsors-band.is-chrome .sponsor-invite-title { font-size: 15px; }
+.sponsors-band.is-chrome .friends-head { margin: 28px 0 12px; }
+.sponsors-band.is-chrome .friends-title { font-family: var(--mono); font-weight: 400; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--dim); }
+.sponsors-band.is-chrome .friends-lede { font-size: 12.5px; color: var(--dim); }
+@media (max-width: 640px) {
+  .sponsors-band.is-chrome .sponsors-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sponsors-band.is-chrome .sponsor-card { min-height: 104px; }
 }
 
 /* A sponsor's own page: their mark large, then a card per device. */

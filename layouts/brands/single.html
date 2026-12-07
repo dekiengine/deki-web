@@ -70,7 +70,7 @@
       </span>
       <span class="post-card-title">{{ .title }}</span>
       {{ with .text }}<span class="post-card-text">{{ . }}</span>{{ end }}
-      <span class="post-card-read">{{ T "sponsor_post_read" (dict "where" .where) }} &#8599;</span>
+      <span class="post-card-read">{{ T (cond (strings.Contains .url "youtube.com") "sponsor_post_view" "sponsor_post_read") (dict "where" .where) }} &#8599;</span>
     </a>
     {{ end }}
   </div>

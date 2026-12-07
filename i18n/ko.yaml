@@ -109,7 +109,7 @@ device_guide: "가이드"
 sponsor_visit: "{{ .name }} 사이트 방문"
 sponsor_devices_title: "Deki에서 쓸 수 있는 디바이스"
 sponsor_provided: "하드웨어 제공: {{ .name }}"
-sponsor_posts: "Reddit과 포럼 글"
+sponsor_posts: "언론 보도"
 sponsor_post_read: "{{ .where }}에서 읽기"
 sponsor_page: "소개 페이지"
 sponsor_devices:

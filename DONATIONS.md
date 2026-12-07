@@ -98,7 +98,7 @@ in `deki-donations` was created without it.
   exist yet, or the Ko-fi secret is not set.
 - **dekiengine.com will not load at all, from Spain.** ISPs there block
   Cloudflare addresses while LaLiga matches are on. The same worker answers at
-  `https://hugo-dekiengine.devkirbyrawr.workers.dev`, which is the way to test
+  `https://deki-web.devkirbyrawr.workers.dev`, which is the way to test
   it meanwhile.
 - **Ko-fi money is missing.** The bar counts the last 30 days, because Ko-fi
   donations are mostly one-offs and the bar is per month. Older ones drop off.

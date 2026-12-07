@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "hugo-dekiengine",
+  "name": "deki-web",
   "compatibility_date": "2026-04-03",
   "main": "src/worker.js",
   "observability": {

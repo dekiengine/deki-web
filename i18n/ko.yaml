@@ -111,7 +111,6 @@ sponsor_devices_title: "Deki에서 쓸 수 있는 디바이스"
 sponsor_provided: "하드웨어 제공: {{ .name }}"
 sponsor_posts: "언론 보도"
 sponsor_post_read: "{{ .where }}에서 읽기"
-sponsor_post_view: "{{ .where }}에서 보기"
 sponsor_page: "소개 페이지"
 sponsor_devices:
   one: "Deki 지원 디바이스 {{ .Count }}개"

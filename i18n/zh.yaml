@@ -111,7 +111,6 @@ sponsor_devices_title: "Deki 支持的设备"
 sponsor_provided: "硬件由 {{ .name }} 提供。"
 sponsor_posts: "媒体报道"
 sponsor_post_read: "在 {{ .where }} 阅读"
-sponsor_post_view: "在 {{ .where }} 观看"
 sponsor_page: "介绍页"
 sponsor_devices:
   one: "{{ .Count }} 款设备已接入 Deki"

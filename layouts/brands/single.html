@@ -63,7 +63,7 @@
     <a class="post-card" href="{{ .url }}" rel="noopener">
       <span class="post-card-head">
         <span class="post-card-where">
-          {{ if strings.Contains .url "reddit.com" }}{{ partial "icon-reddit.html" . }}{{ else }}<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H9l-5 4z"/></svg>{{ end }}
+          {{ if strings.Contains .url "reddit.com" }}{{ partial "icon-reddit.html" . }}{{ else if strings.Contains .url "youtube.com" }}<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.2 3.6-6.2 3.6Z"/></svg>{{ else }}<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H9l-5 4z"/></svg>{{ end }}
           {{ .where }}
         </span>
         <time datetime="{{ .date }}">{{ (time .date).Format "2006 &middot; 01 &middot; 02" | safeHTML }}</time>

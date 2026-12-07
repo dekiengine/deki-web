@@ -18,9 +18,4 @@ devices:
     store: "https://www.elecrow.com/crowpanel-advanced-9inch-esp32-p4-hmi-ai-display-1024x600-ips-touch-screen-wifi-6-support.html"
     package: "/zh/packages/elecrow-boards/"
     guide: "https://dekiengine.github.io/docs/zh/guide-device-elecrow-crowpanel-advanced-9-p4.html"
-    links:
-      - name: "Elecrow 的板子 Wiki"
-        url: "https://www.elecrow.com/wiki/CrowPanel_Advanced_9inch_ESP32-P4_HMI_AI_Display_1024x600_IPS.html"
-      - name: "Elecrow 的示例和原理图"
-        url: "https://github.com/Elecrow-RD/CrowPanel-Advanced-9inch-ESP32-P4-HMI-AI-Display-1024x600-IPS-Touch-Screen"
 ---

@@ -18,11 +18,4 @@ devices:
     store: "https://www.clockworkpi.com/picocalc"
     package: "/ko/packages/clockworkpi-boards/"
     guide: "https://dekiengine.github.io/docs/ko/guide-device-picocalc-pico.html"
-    links:
-      - name: "PicoCalc에서 실행되는 Pocket Dungeon (영상)"
-        url: "https://youtube.com/shorts/w57gz0kQU0Q"
-      - name: "ClockworkPi의 PicoCalc 위키"
-        url: "https://github.com/clockworkpi/PicoCalc/wiki"
-      - name: "펌웨어, 회로도, 조립 가이드"
-        url: "https://github.com/clockworkpi/PicoCalc"
 ---

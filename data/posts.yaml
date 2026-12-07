@@ -1,10 +1,10 @@
-# Posts about a sponsor's devices on Reddit and forums, shown on that
+# Posts and videos about a sponsor's devices, on Reddit, forums or YouTube, shown on that
 # sponsor's page (layouts/brands/single.html), newest first. A brand with
 # no posts here shows no such section.
 #
 # Keyed by the brand page's file name (content/brands/<name>.md). One entry
 # per post:
-#   where  the subreddit as r/name, or the forum's name
+#   where  the subreddit as r/name, the forum's name, or YouTube
 #   title  the post's own title, as it was posted
 #   url    the post's address
 #   text   a line or two from the post, in its own words
@@ -25,6 +25,11 @@ anbernic:
     date: 2026-11-14
 
 clockworkpi:
+  - where: YouTube
+    title: "Deki Engine on the ClockworkPi PicoCalc: Pocket Dungeon"
+    url: https://youtube.com/shorts/w57gz0kQU0Q
+    text: "Pocket Dungeon, a 3D dungeon crawler, on the PicoCalc's own Raspberry Pi Pico at 32 frames a second."
+    date: 2026-11-25
   - where: ClockworkPi forum
     title: "Deki Engine on the PicoCalc: Pocket Dungeon demo"
     url: https://forum.clockworkpi.com/t/deki-engine-on-the-picocalc-pocket-dungeon-demo/23961

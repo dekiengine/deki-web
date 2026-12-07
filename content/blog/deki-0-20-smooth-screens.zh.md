@@ -3,6 +3,7 @@ title: "Deki 0.20：更快、更流畅，支持更多屏幕"
 card: "更快的游戏，不再撕裂，支持更多屏幕。"
 slug: "deki-0-20-smooth-screens"
 date: 2026-10-24T17:00:00+02:00
+brands: ["lilygo"]
 author: "Jai"
 summary: "一次关于性能的发布：游戏绘制更快，画面不再撕裂，Deki 能驱动的屏幕多了很多，滚动手感对了，设置会自动选择。"
 cover: "/img/news/smooth-screens.png"

@@ -3,6 +3,7 @@ title: "LoRa, GPS, 그리고 TrackPoint 같은 손맛의 트랙볼"
 card: "무선으로 메시지, GPS로 위치, 트랙볼로 조작."
 slug: "lora-gps-input"
 date: 2026-10-12T09:40:00+02:00
+brands: ["lilygo"]
 author: "Jai"
 summary: "SX1262용 새 LoRa 패키지, 수신기의 속도를 스스로 알아내는 GPS 패키지, 그리고 작은 디바이스에 달려 나오는 트랙볼과 키보드를 위한 입력."
 cover: "/img/packages/lora.png"

@@ -1,0 +1,16 @@
+# Reddit posts about a sponsor's devices, shown on that sponsor's page
+# (layouts/brands/single.html), newest first. A brand with no posts here
+# shows no Reddit section.
+#
+# Keyed by the brand page's file name (content/brands/<name>.md). One entry
+# per post:
+#   sub    the subreddit, as r/name
+#   title  the post's own title, as it was posted
+#   url    the post's address
+#   date   the day it was posted, YYYY-MM-DD
+#
+# anbernic:
+#   - sub: r/ANBERNIC
+#     title: "..."
+#     url: https://www.reddit.com/r/ANBERNIC/comments/.../
+#     date: 2026-11-14

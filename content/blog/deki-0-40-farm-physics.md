@@ -3,6 +3,7 @@ title: "Deki 0.40: the Anbernic RG40XX H, the browser, physics and a farm"
 card: "A new handheld, games in the browser, and 2D physics."
 slug: "deki-0-40-farm-physics"
 date: 2026-11-14T13:05:00+01:00
+brands: ["anbernic", "lilygo"]
 author: "Jai"
 summary: "Games on the Anbernic RG40XX H, thanks to Anbernic. Play your project in a web browser, drop boxes with 2D physics, and make your first game with a step-by-step farm guide."
 cover: "/img/news/rg40xx-tdeck-photo.jpg"

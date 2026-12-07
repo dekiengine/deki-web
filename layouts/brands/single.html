@@ -44,6 +44,46 @@
     {{ end }}
   </div>
 
+  {{/* Posts about their devices: a post says which brands it is about with
+       `brands` in its front matter, by the brand page's file name. */}}
+  {{ $brand := .File.TranslationBaseName }}
+  {{ $news := slice }}
+  {{ range (where .Site.RegularPages "Section" "blog").ByDate.Reverse }}
+    {{ if in .Params.brands $brand }}{{ $news = $news | append . }}{{ end }}
+  {{ end }}
+  {{ with $news }}
+  <h2 class="sponsor-devices-title sponsor-section">{{ T "news_title" }}</h2>
+  <div class="news-grid">
+    {{ range . }}
+    <a class="news-card" href="{{ .RelPermalink }}">
+      <span class="news-cover">
+        <img src="{{ .Params.cover | default "/img/news-default.png" }}" alt=""
+             width="1200" height="675" loading="lazy">
+      </span>
+      <span class="news-date">
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006 &middot; 01 &middot; 02" | safeHTML }}</time>
+      </span>
+      <span class="news-title">{{ .Title }}</span>
+      <span class="news-summary">{{ .Params.summary | default .Summary }}</span>
+    </a>
+    {{ end }}
+  </div>
+  {{ end }}
+
+  {{/* Reddit posts about their devices, from data/reddit.yaml. A post keeps
+       its own title, in the language it was written in. */}}
+  {{ with hugo.Data.reddit }}{{ with index . $brand }}
+  <h2 class="sponsor-devices-title sponsor-section">{{ T "sponsor_reddit" }}</h2>
+  <ul class="sponsor-reddit">
+    {{ range sort . "date" "desc" }}
+    <li>
+      <span class="sponsor-reddit-meta">{{ .sub }} &middot; <time datetime="{{ .date }}">{{ (time .date).Format "2006 &middot; 01 &middot; 02" | safeHTML }}</time></span>
+      <a href="{{ .url }}" rel="noopener">{{ .title }} &#8599;</a>
+    </li>
+    {{ end }}
+  </ul>
+  {{ end }}{{ end }}
+
   <p class="sponsor-note">{{ T "sponsor_provided" (dict "name" $name) }}</p>
 </section>
 {{ end }}

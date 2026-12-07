@@ -3,6 +3,7 @@ title: "Deki 0.20: より速く、よりなめらかに、より多くの画面�
 card: "より速く、ティアリングなし、対応画面も大幅に増加。"
 slug: "deki-0-20-smooth-screens"
 date: 2026-10-24T17:00:00+02:00
+brands: ["lilygo"]
 author: "Jai"
 summary: "性能のためのリリースです。ゲームの描画が速くなり、フレームが裂けなくなり、Deki が動かせる画面が大きく増え、スクロールが自然になり、設定は自動で決まるようになりました。"
 cover: "/img/news/smooth-screens.png"

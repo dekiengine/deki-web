@@ -3,6 +3,7 @@ title: "T-Deck Plus and T-Display S3, out of the box"
 card: "Pick the board, press Build, play."
 slug: "lilygo-board-support"
 date: 2026-09-11
+brands: ["lilygo"]
 author: "Jai"
 summary: "Board support for two LilyGO boards is going in: open a project, pick the board, build. No bring-up of your own."
 cover: "/img/news/lilygo-boards.png"

@@ -3,6 +3,7 @@ title: "Deki 0.21: 바뀐 곳만 그리기"
 card: "멈춘 화면은 거의 공짜, 움직임은 부드럽게."
 slug: "deki-0-21-only-what-changed"
 date: 2026-10-28T22:15:00+01:00
+brands: ["lilygo"]
 author: "Jai"
 summary: "멈춰 있는 화면은 거의 비용이 들지 않고, 움직임이 더 이상 끊기지 않으며, 장면은 눈 깜짝할 사이에 열리고, 게임은 파일을 저장할 수 있고, 데모의 Meadow는 스스로 플레이합니다."
 cover: "/img/news/endless-meadow.png"

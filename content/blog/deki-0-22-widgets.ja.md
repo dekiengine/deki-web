@@ -3,6 +3,7 @@ title: "Deki 0.22: ウィジェットとメモリパネル"
 card: "UI ウィジェット 16 種と、ボードのメモリをライブで。"
 slug: "deki-0-22-widgets"
 date: 2026-10-31T21:00:00+01:00
+brands: ["lilygo"]
 author: "Jai"
 summary: "16 個の UI ウィジェット、ボードをその場で読むメモリパネル、自分で焼き上がるフォント、GPU で描くエディター。"
 cover: "/img/news/widgets-tdeck.png"

@@ -3,6 +3,7 @@ title: "Deki 0.50.1: 携帯機で動く 3D の世界、サウンド、2 つの�
 card: "GPU で描く地形、空、木、草。どこでも鳴るサウンド。そして PicoCalc と CrowPanel。"
 slug: "deki-0-50-1-3d-world"
 date: 2026-12-06T14:35:00+01:00
+brands: ["anbernic", "clockworkpi", "elecrow"]
 draft: false
 author: "Jai"
 summary: "7 つの新しいパッケージで、山、水、空、木、草のある 3D の世界を作れます。Anbernic RG40XX H で 30 fps で動きます。ゲームで音が鳴るようになり、ClockworkPi PicoCalc と Elecrow CrowPanel 9\" がビルドターゲットになりました。"

@@ -109,6 +109,7 @@ device_guide: "指南"
 sponsor_visit: "访问 {{ .name }} 官网"
 sponsor_devices_title: "Deki 支持的设备"
 sponsor_provided: "硬件由 {{ .name }} 提供。"
+sponsor_reddit: "Reddit 上的帖子"
 sponsor_page: "介绍页"
 sponsor_devices:
   one: "{{ .Count }} 款设备已接入 Deki"

@@ -3,6 +3,7 @@ title: "Deki 0.21: draw only what changed"
 card: "Still screens cost almost nothing. Motion is smooth."
 slug: "deki-0-21-only-what-changed"
 date: 2026-10-28T22:15:00+01:00
+brands: ["lilygo"]
 author: "Jai"
 summary: "A still screen now costs almost nothing, motion no longer stutters, scenes open in a blink, games can save files, and the demo's meadow plays itself."
 cover: "/img/news/endless-meadow.png"

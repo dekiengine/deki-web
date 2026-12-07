@@ -3,6 +3,7 @@ title: "Deki 0.22:控件和内存面板"
 card: "16 个 UI 控件，实时查看开发板内存。"
 slug: "deki-0-22-widgets"
 date: 2026-10-31T21:00:00+01:00
+brands: ["lilygo"]
 author: "Jai"
 summary: "16 个 UI 控件、实时读取开发板的内存面板、自动烘焙的字体,以及用 GPU 绘制的编辑器。"
 cover: "/img/news/widgets-tdeck.png"

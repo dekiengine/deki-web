@@ -3,6 +3,7 @@ title: "LoRa、GPS、そして TrackPoint のような感触のトラックボ�
 card: "無線でメッセージ、GPS で位置、トラックボールで操作。"
 slug: "lora-gps-input"
 date: 2026-10-12T09:40:00+02:00
+brands: ["lilygo"]
 author: "Jai"
 summary: "SX1262 向けの新しい LoRa パッケージ、受信機の通信速度を自分で割り出す GPS パッケージ、そして小さなデバイスについているトラックボールとキーボードの入力。"
 cover: "/img/packages/lora.png"

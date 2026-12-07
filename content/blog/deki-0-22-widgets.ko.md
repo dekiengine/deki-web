@@ -3,6 +3,7 @@ title: "Deki 0.22: 위젯과 메모리 패널"
 card: "UI 위젯 16종과 보드 메모리를 실시간으로."
 slug: "deki-0-22-widgets"
 date: 2026-10-31T21:00:00+01:00
+brands: ["lilygo"]
 author: "Jai"
 summary: "UI 위젯 16개, 보드를 실시간으로 읽는 메모리 패널, 스스로 구워지는 폰트, GPU로 그리는 에디터."
 cover: "/img/news/widgets-tdeck.png"

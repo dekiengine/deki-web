@@ -3,6 +3,7 @@ title: "ESP32-S3에서 소프트웨어로 60 fps"
 card: "GPU 없는 ESP32-S3에서 16 fps에서 60 fps로."
 slug: "esp32-s3-60fps"
 date: 2026-10-12T09:30:00+02:00
+brands: ["lilygo"]
 author: "Jai"
 summary: "픽셀마다 함수 호출이 되어 버린 memcpy, 전송에 31 ms가 걸리던 프레임, 그리고 놀고 있던 두 번째 코어. 320x240 게임이 초당 16프레임에서 60프레임이 되기까지."
 cover: "/img/engine/frames.png"

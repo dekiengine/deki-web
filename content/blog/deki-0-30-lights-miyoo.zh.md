@@ -3,6 +3,7 @@ title: "Deki 0.30.3：3D、光照和 Miyoo Mini"
 card: "3D、带阴影的光照，还有 Miyoo Mini。"
 slug: "deki-0-30-lights-miyoo"
 date: 2026-11-07T11:45:00+01:00
+brands: ["lilygo"]
 author: "Jai"
 summary: "在开发板和桌面上运行的 3D，2D 与 3D 共用的光源和 GPU 阴影，HLSL 着色器，以及一台新掌机：Miyoo Mini。"
 cover: "/img/news/sponza-editor.png"

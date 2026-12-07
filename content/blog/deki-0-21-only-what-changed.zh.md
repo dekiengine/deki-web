@@ -3,6 +3,7 @@ title: "Deki 0.21：只画变化的部分"
 card: "静止画面几乎零开销，动起来也很流畅。"
 slug: "deki-0-21-only-what-changed"
 date: 2026-10-28T22:15:00+01:00
+brands: ["lilygo"]
 author: "Jai"
 summary: "静止的画面几乎不再花费什么，运动不再卡顿，场景转眼就能打开，游戏可以保存文件，演示里的 Meadow 会自己玩起来。"
 cover: "/img/news/endless-meadow.png"

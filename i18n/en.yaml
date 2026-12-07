@@ -111,6 +111,7 @@ device_guide: "Guide"
 sponsor_visit: "Visit {{ .name }}"
 sponsor_devices_title: "Their devices in Deki"
 sponsor_provided: "Hardware provided by {{ .name }}."
+sponsor_reddit: "On Reddit"
 sponsor_page: "their page"
 sponsor_devices:
   one: "{{ .Count }} device in Deki"

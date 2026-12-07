@@ -3,6 +3,7 @@ title: "T-Deck Plus와 T-Display S3, 꺼내서 바로"
 card: "보드를 고르고, Build를 누르고, 플레이."
 slug: "lilygo-board-support"
 date: 2026-09-11
+brands: ["lilygo"]
 author: "Jai"
 summary: "LilyGO 보드 두 종의 보드 지원이 들어갑니다. 프로젝트를 열고, 보드를 고르고, 빌드하면 됩니다. 직접 초기 구동 작업을 할 필요가 없습니다."
 cover: "/img/news/lilygo-boards.png"

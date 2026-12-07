@@ -3,6 +3,7 @@ title: "T-Deck Plus 和 T-Display S3，开箱即用"
 card: "选开发板，点 Build，开玩。"
 slug: "lilygo-board-support"
 date: 2026-09-11
+brands: ["lilygo"]
 author: "Jai"
 summary: "两块 LilyGO 开发板的支持正在加入：打开项目，选择开发板，构建。不需要自己做移植调试。"
 cover: "/img/news/lilygo-boards.png"

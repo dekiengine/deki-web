@@ -3,6 +3,7 @@ title: "Deki 0.22: widgets and a Memory panel"
 card: "Sixteen UI widgets, and the board's memory, live."
 slug: "deki-0-22-widgets"
 date: 2026-10-31T21:00:00+01:00
+brands: ["lilygo"]
 author: "Jai"
 summary: "Sixteen UI widgets, a Memory panel that reads the board live, fonts that bake themselves, and an editor drawn with the GPU."
 cover: "/img/news/widgets-tdeck.png"

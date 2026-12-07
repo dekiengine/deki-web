@@ -3,6 +3,7 @@ title: "Deki 0.40: Anbernic RG40XX H, 브라우저, 물리, 그리고 농장"
 card: "새 휴대용 기기, 브라우저에서 하는 게임, 그리고 2D 물리."
 slug: "deki-0-40-farm-physics"
 date: 2026-11-14T13:05:00+01:00
+brands: ["anbernic", "lilygo"]
 author: "Jai"
 summary: "Anbernic 덕분에 Anbernic RG40XX H용 게임을 만들 수 있습니다. 프로젝트를 웹 브라우저에서 플레이하고, 2D 물리로 상자를 떨어뜨리고, 단계별 농장 가이드로 첫 게임을 만드세요."
 cover: "/img/news/rg40xx-tdeck-photo.jpg"

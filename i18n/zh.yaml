@@ -15,7 +15,7 @@ nav_donate: "捐赠"
 nav_menu: "菜单"
 nav_language: "语言"
 footer_donate: "捐赠"
-footer_thanks: "查看全部致谢"
+footer_thanks: "鸣谢"
 footer_about: "Deki 是什么？"
 footer_built_with: '使用 <a href="https://gohugo.io">HUGO</a> 构建'
 footer_made_by: "制作"

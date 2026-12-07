@@ -15,7 +15,7 @@ nav_donate: "후원"
 nav_menu: "메뉴"
 nav_language: "언어"
 footer_donate: "후원"
-footer_thanks: "감사의 말 전체 보기"
+footer_thanks: "크레딧"
 footer_about: "Deki란?"
 footer_built_with: '<a href="https://gohugo.io">HUGO</a>로 제작'
 footer_made_by: "제작"

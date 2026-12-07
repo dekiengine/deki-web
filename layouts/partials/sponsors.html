@@ -6,7 +6,7 @@
 
      Below every other page it is part of the site, not of that page: a dark
      band that runs into the footer, with a small label and a strip of small
-     marks only. More sponsors wrap onto more short lines, so all of them stay
+     tiles: the mark and how many devices, then the invitation. More sponsors wrap onto more short lines, so all of them stay
      in sight; on a phone the strip is one row to swipe, the same height
      however many there are. Under a sponsor's own page the strip is the other
      sponsors.
@@ -64,22 +64,30 @@
 <section id="sponsors" class="sponsors-band is-chrome">
   <div class="sponsors-head">
     <h2 class="section-title">{{ if $brandPage }}{{ T "sponsors_others" }}{{ else }}{{ .Title }}{{ end }}</h2>
-    <span class="sponsors-head-links">
-      <a href="mailto:devkirbyrawr@gmail.com" class="section-link">+ {{ T "sponsor_invite_title" }}</a>
-      {{ with site.GetPage "/thanks" }}<a href="{{ .RelPermalink }}" class="section-link">{{ T "footer_thanks" }} &#8594;</a>{{ end }}
-    </span>
+    {{ with site.GetPage "/thanks" }}<a href="{{ .RelPermalink }}" class="section-link">{{ T "footer_thanks" }} &#8594;</a>{{ end }}
   </div>
   <div class="sponsor-strip">
     {{ range $brands }}
-    <a class="sponsor-logo" href="{{ .RelPermalink }}" title="{{ .Title }}"><img src="{{ .Params.logo }}" width="{{ .Params.width }}" height="{{ .Params.height }}" alt="{{ .Title }}" loading="lazy"></a>
+    {{ $works := where .Params.devices "status" "works" }}
+    <a class="sponsor-logo" href="{{ .RelPermalink }}">
+      <span class="sponsor-logo-mark"><img src="{{ .Params.logo }}" width="{{ .Params.width }}" height="{{ .Params.height }}" alt="{{ .Title }}" loading="lazy"></span>
+      <span class="sponsor-logo-note">{{ if $works }}{{ T "sponsor_devices" (len $works) }}{{ else }}{{ T "device_soon" }}{{ end }}</span>
+    </a>
     {{ end }}
+    <a class="sponsor-logo is-invite" href="mailto:devkirbyrawr@gmail.com">
+      <span class="sponsor-invite-title">+ {{ T "sponsor_invite_title" }}</span>
+      <span class="sponsor-logo-note">{{ T "sponsor_invite_text" }}</span>
+    </a>
     {{/* Friends close the same strip, after their label, and wrap with it. */}}
     {{ with site.GetPage "/thanks" }}
     {{ range where .Params.groups "id" "friends" }}
     <span class="sponsor-strip-group">
     <span class="sponsor-strip-label">{{ .title }}</span>
     {{ range .entries }}
-    <a class="sponsor-logo" href="{{ .url }}" rel="noopener" title="{{ .name }}{{ with .badge }} &middot; {{ . }}{{ end }}"><img src="{{ .logo }}" width="{{ .width }}" height="{{ .height }}" alt="{{ .name }}" loading="lazy"></a>
+    <a class="sponsor-logo" href="{{ .url }}" rel="noopener"{{ with .badge }} title="{{ . }}"{{ end }}>
+      <span class="sponsor-logo-mark"><img src="{{ .logo }}" width="{{ .width }}" height="{{ .height }}" alt="{{ .name }}" loading="lazy"></span>
+      {{ with .device }}<span class="sponsor-logo-note">{{ . }}</span>{{ end }}
+    </a>
     {{ end }}
     </span>
     {{ end }}

@@ -15,7 +15,7 @@ nav_donate: "寄付"
 nav_menu: "メニュー"
 nav_language: "言語"
 footer_donate: "寄付"
-footer_thanks: "謝辞をすべて見る"
+footer_thanks: "クレジット"
 footer_about: "Deki とは"
 footer_built_with: '<a href="https://gohugo.io">HUGO</a> で構築'
 footer_made_by: "制作"

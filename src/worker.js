@@ -10,7 +10,7 @@
  *   wrangler d1 migrations apply deki-donations --remote
  *   wrangler secret put KOFI_VERIFICATION_TOKEN
  *   wrangler secret put GITHUB_SPONSORS_TOKEN     (optional)
- *   -> point Ko-fi's webhook at https://dekiengine.com/api/kofi
+ *   -> point Ko-fi's webhook at https://developer.dekiengine.com/api/kofi
  *
  * Both degrade to something honest when a binding or secret is missing: the
  * bar falls back to the figure baked into the page at build time.
@@ -34,9 +34,41 @@ function packagesRedirect(url) {
   return Response.redirect(target.toString(), 301);
 }
 
+// The site itself is on GitHub Pages (.github/workflows/pages.yml), out of
+// reach of the IP blocks Spanish ISPs put on Cloudflare during football
+// matches. This Worker stays for what Pages cannot do: the store's developer
+// page, which must not be framed (a header, static/_headers) and is the one
+// origin the store's API answers, and the donation counter's API. It is
+// reached as developer.dekiengine.com; any other page asked for there goes to
+// the same page on the site.
+const SITE = 'https://dekiengine.com';
+const DEVELOPER_PAGE = /^\/(?:(?:ja|ko|zh)\/)?store\/developer(?:\/|$)/;
+
+function siteRedirect(url) {
+  if (url.hostname !== 'developer.dekiengine.com') {
+    return null;
+  }
+  const path = url.pathname;
+  if (path.startsWith('/api/') || DEVELOPER_PAGE.test(path)) {
+    return null;
+  }
+  // The files the developer page loads (CSS, scripts, images, fonts) have an
+  // extension; pages do not.
+  const last = path.slice(path.lastIndexOf('/') + 1);
+  if (last.includes('.') && !last.endsWith('.html')) {
+    return null;
+  }
+  return Response.redirect(SITE + path + url.search, 301);
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+
+    const toSite = siteRedirect(url);
+    if (toSite) {
+      return toSite;
+    }
 
     if (url.pathname === '/api/kofi') {
       return handleKofiWebhook(request, env);

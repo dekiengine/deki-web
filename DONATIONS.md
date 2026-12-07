@@ -97,9 +97,9 @@ in `deki-donations` was created without it.
   everything, so the page kept what it shipped with. Usually the table does not
   exist yet, or the Ko-fi secret is not set.
 - **dekiengine.com will not load at all, from Spain.** ISPs there block
-  Cloudflare addresses while LaLiga matches are on. The same worker answers at
-  `https://deki-web.devkirbyrawr.workers.dev`, which is the way to test
-  it meanwhile.
+  Cloudflare addresses while LaLiga matches are on, and the worker's
+  workers.dev address is on the same blocked addresses. To test meanwhile, use
+  Cloudflare WARP (the 1.1.1.1 app) or any VPN.
 - **Ko-fi money is missing.** The bar counts the last 30 days, because Ko-fi
   donations are mostly one-offs and the bar is per month. Older ones drop off.
 - **A donation arrived twice.** It will not: rows are keyed on Ko-fi's message

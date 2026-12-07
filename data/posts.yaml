@@ -1,18 +1,23 @@
-# Posts and videos about a sponsor's devices, on Reddit, forums or YouTube, shown on that
-# sponsor's page (layouts/brands/single.html), newest first. A brand with
+# Posts and videos about a sponsor's devices, on Reddit, forums or
+# YouTube, shown on that sponsor's page (layouts/brands/single.html), newest first. A brand with
 # no posts here shows no such section.
 #
 # Keyed by the brand page's file name (content/brands/<name>.md). One entry
 # per post:
 #   where  the subreddit as r/name, the forum's name, or YouTube
 #   title  the post's own title, as it was posted
-#   url    the post's address
+#   url    the post's address; a YouTube video plays in its card
 #   text   a line or two from the post, in its own words
 #   date   the day it was posted, YYYY-MM-DD
 #
 # Leave out posts that moderators removed: their page says so.
 
 anbernic:
+  - where: YouTube
+    title: "Anbernic RG 40XX H (3D Demo) - Deki Engine"
+    url: https://www.youtube.com/shorts/HDkZNzOgWdc
+    text: "Sky with moving clouds, grass, and far trees as impostors, drawn by the RG40XX H's GPU at 30 fps."
+    date: 2026-12-05
   - where: r/ANBERNIC
     title: "Anbernic RG 40XX H (3D Demo) - Deki Engine"
     url: https://www.reddit.com/r/ANBERNIC/comments/1ydrk1u/anbernic_rg_40xx_h_3d_demo_deki_engine/
@@ -27,7 +32,7 @@ anbernic:
 clockworkpi:
   - where: YouTube
     title: "Deki Engine on the ClockworkPi PicoCalc: Pocket Dungeon"
-    url: https://youtube.com/shorts/w57gz0kQU0Q
+    url: https://www.youtube.com/shorts/w57gz0kQU0Q
     text: "Pocket Dungeon, a 3D dungeon crawler, on the PicoCalc's own Raspberry Pi Pico at 32 frames a second."
     date: 2026-11-25
   - where: ClockworkPi forum
@@ -37,6 +42,11 @@ clockworkpi:
     date: 2026-11-25
 
 elecrow:
+  - where: YouTube
+    title: "Deki Engine on the Elecrow CrowPanel Advance 9\" (ESP32-P4)"
+    url: https://www.youtube.com/shorts/5KNenPG4RKQ
+    text: "Deki on the 9-inch CrowPanel Advance, an ESP32-P4 board with a 1024x600 touch screen."
+    date: 2026-11-19
   - where: r/dekiengine
     title: "Deki Engine on the ESP32-P4, home IoT demo at 55 FPS single core, 60 FPS multicore (9 inches CrowPanel)"
     url: https://www.reddit.com/r/dekiengine/comments/1y0xfg5/deki_engine_on_the_esp32p4_home_iot_demo_at_55/
@@ -44,6 +54,41 @@ elecrow:
     date: 2026-11-20
 
 lilygo:
+  - where: YouTube
+    title: "Deki Engine on the T-Deck Plus: Deki Store in Tactility OS"
+    url: https://www.youtube.com/shorts/4vZrXeQrXfA
+    text: "The Deki Store, running as an app in Tactility OS on the T-Deck Plus."
+    date: 2026-11-21
+  - where: YouTube
+    title: "Deki Engine on the LilyGO T-Deck: 12k-Vertex 3D"
+    url: https://www.youtube.com/shorts/IKwybLUUaXs
+    text: "An island with trees, towers and clouds, about 12,000 vertices, drawn on the T-Deck itself."
+    date: 2026-11-06
+  - where: YouTube
+    title: "Deki Engine on the T-Deck: Wyrdmoor in Tactility OS"
+    url: https://www.youtube.com/shorts/QYdxk5CcIew
+    text: "The Wyrdmoor RPG demo, run as an app in Tactility OS."
+    date: 2026-11-02
+  - where: YouTube
+    title: "Deki Engine on the LilyGO T-Deck: Wyrdmoor RPG Demo"
+    url: https://www.youtube.com/shorts/3JHsgpSUyu0
+    text: "Wyrdmoor, an RPG demo made with Deki, on the T-Deck."
+    date: 2026-11-01
+  - where: YouTube
+    title: "Deki Engine on the LilyGO T-Deck: New UI Widgets"
+    url: https://www.youtube.com/shorts/Sqc9rA53ZW4
+    text: "Deki's new UI widgets on the T-Deck's touch screen."
+    date: 2026-10-31
+  - where: YouTube
+    title: "Deki Engine on the LilyGO T-Display S3: 60 FPS Demo"
+    url: https://www.youtube.com/shorts/2i5xbWPTDn8
+    text: "The Deki demo's scenes on the T-Display S3, at 60 fps without tearing."
+    date: 2026-10-20
+  - where: YouTube
+    title: "Deki Engine on the T-Deck: Running in Tactility OS"
+    url: https://www.youtube.com/shorts/o46MUr6CL8A
+    text: "A Deki game running as an app in Tactility OS on the T-Deck."
+    date: 2026-10-12
   - where: r/LilyGO
     title: "Deki 0.40: make games for the T-Deck, T-Deck Plus and T-Display S3, farm runs at 60fps"
     url: https://www.reddit.com/r/LilyGO/comments/1xw5ui1/deki_040_make_games_for_the_tdeck_tdeck_plus_and/

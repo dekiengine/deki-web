@@ -56,7 +56,8 @@ Even with the right token, the endpoint takes only what Ko-fi would send: a
 body of at most 16 KB, an amount above 0 and at most 10,000, a three-letter
 currency code (`EUR`, `USD`, ...) and a `type` of `Donation`, `Subscription`,
 `Commission` or `Shop Order`. Anything else gets a 400 (413 for a body that is
-too big) and no row.
+too big) and no row. An amount of exactly 0 (a free shop item) gets `ok` and no
+row, so Ko-fi does not send it again.
 
 Ko-fi has a **Send test** button on the same page. Press it, then open
 `https://dekiengine.com/api/donations`: `kofi_cents` should be a number. The

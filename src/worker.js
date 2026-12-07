@@ -168,11 +168,16 @@ async function handleKofiWebhook(request, env) {
   if (!id || !Number.isFinite(amount)) {
     return new Response('Nothing to record.', { status: 400 });
   }
-  if (!(amount > 0 && amount <= KOFI_MAX_AMOUNT) || !/^[A-Z]{3}$/.test(currency) || !KOFI_TYPES.has(kind)) {
+  if (!(amount >= 0 && amount <= KOFI_MAX_AMOUNT) || !/^[A-Z]{3}$/.test(currency) || !KOFI_TYPES.has(kind)) {
     // It came with the right token, so it is worth knowing about. Nothing in
     // this line is about the donor.
     console.error('kofi: refused', JSON.stringify({ amount, currency, kind }).slice(0, 200));
     return new Response('Not a payment Ko-fi would send.', { status: 400 });
+  }
+  // A free shop item is a real order but no money: thank Ko-fi so it does not
+  // send it again, and leave the bar and its count alone.
+  if (amount === 0) {
+    return new Response('ok', { headers: { 'content-type': 'text/plain; charset=utf-8' } });
   }
 
   try {

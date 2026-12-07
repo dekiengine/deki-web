@@ -99,7 +99,8 @@ discord_closed: "The Discord isn't open yet."
 discord_closed_body: 'Until it is, questions and bug reports go to <a href="https://github.com/orgs/dekiengine/repositories">GitHub</a>.'
 faq_title: "Questions"
 toc_title: "On this page"
-sponsor_invite_title: "Your device here"
+sponsor_invite_title: "Your device here"
+sponsors_others: "Other sponsors"
 sponsor_invite_text: "Send a board and it gets an official Deki package."
 
 # Sponsor pages

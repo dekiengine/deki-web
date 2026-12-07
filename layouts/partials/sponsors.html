@@ -1,25 +1,33 @@
-{{/* The sponsors, at the end of every page, above the footer. One big tile
-     each, all the same size: the mark, and how many of their devices are in
-     Deki. A tile opens the sponsor's own page (content/brands/), which is
-     where their devices and the links to their store are, so a sponsor is
-     added in one place. The last tile is the invitation. Friends follow, in
-     tiles of the same size, from the thanks page.
+{{/* The sponsors, in two sizes.
 
-     Below a page it is part of the site, not of that page: a dark band
-     that runs into the footer, with a small label for a title. On
-     /brands/ it is the page itself, and keeps its large title.
+     On /brands/ this is the page itself: one big tile each, all the same
+     size, the mark and how many of their devices are in Deki, then the
+     invitation and the friends from the thanks page.
 
-     A mark goes here only with its owner's leave. */}}
+     Below every other page it is part of the site, not of that page: a dark
+     band that runs into the footer, with a small label and a strip of small
+     marks only. More sponsors wrap onto more short lines, so all of them stay
+     in sight; on a phone the strip is one row to swipe, the same height
+     however many there are. Under a sponsor's own page the strip is the other
+     sponsors.
+
+     A tile opens the sponsor's own page (content/brands/), which is where
+     their devices and the links to their store are, so a sponsor is added in
+     one place. A mark goes here only with its owner's leave. */}}
+{{ $page := . }}
 {{ $own := and (eq .Section "brands") .IsSection }}
+{{ $brandPage := and (eq .Section "brands") (not .IsSection) }}
 {{ with site.GetPage "/brands" }}
-<section id="sponsors" class="sponsors-band{{ if not $own }} is-chrome{{ end }}">
+{{ $brands := .RegularPages.ByWeight }}
+{{ if $own }}
+<section id="sponsors" class="sponsors-band">
   <div class="sponsors-head">
     <h2 class="section-title">{{ .Title }}</h2>
     {{ with site.GetPage "/thanks" }}<a href="{{ .RelPermalink }}" class="section-link">{{ T "footer_thanks" }} &#8594;</a>{{ end }}
   </div>
   {{ with .Params.summary }}<p class="sponsors-lede">{{ . }}</p>{{ end }}
   <div class="sponsors-row">
-    {{ range .RegularPages.ByWeight }}
+    {{ range $brands }}
     {{ $works := where .Params.devices "status" "works" }}
     <a class="sponsor-card" href="{{ .RelPermalink }}">
       <span class="sponsor-mark"><img src="{{ .Params.logo }}" width="{{ .Params.width }}" height="{{ .Params.height }}" alt="{{ .Title }}" loading="lazy"></span>
@@ -51,4 +59,32 @@
   {{ end }}
   {{ end }}
 </section>
+{{ else }}
+{{ if $brandPage }}{{ $brands = where $brands "RelPermalink" "ne" $page.RelPermalink }}{{ end }}
+<section id="sponsors" class="sponsors-band is-chrome">
+  <div class="sponsors-head">
+    <h2 class="section-title">{{ if $brandPage }}{{ T "sponsors_others" }}{{ else }}{{ .Title }}{{ end }}</h2>
+    <span class="sponsors-head-links">
+      <a href="mailto:devkirbyrawr@gmail.com" class="section-link">+ {{ T "sponsor_invite_title" }}</a>
+      {{ with site.GetPage "/thanks" }}<a href="{{ .RelPermalink }}" class="section-link">{{ T "footer_thanks" }} &#8594;</a>{{ end }}
+    </span>
+  </div>
+  <div class="sponsor-strip">
+    {{ range $brands }}
+    <a class="sponsor-logo" href="{{ .RelPermalink }}" title="{{ .Title }}"><img src="{{ .Params.logo }}" width="{{ .Params.width }}" height="{{ .Params.height }}" alt="{{ .Title }}" loading="lazy"></a>
+    {{ end }}
+    {{/* Friends close the same strip, after their label, and wrap with it. */}}
+    {{ with site.GetPage "/thanks" }}
+    {{ range where .Params.groups "id" "friends" }}
+    <span class="sponsor-strip-group">
+    <span class="sponsor-strip-label">{{ .title }}</span>
+    {{ range .entries }}
+    <a class="sponsor-logo" href="{{ .url }}" rel="noopener" title="{{ .name }}{{ with .badge }} &middot; {{ . }}{{ end }}"><img src="{{ .logo }}" width="{{ .width }}" height="{{ .height }}" alt="{{ .name }}" loading="lazy"></a>
+    {{ end }}
+    </span>
+    {{ end }}
+    {{ end }}
+  </div>
+</section>
+{{ end }}
 {{ end }}

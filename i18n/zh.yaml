@@ -97,7 +97,8 @@ discord_closed: "Discord 还没有开放。"
 discord_closed_body: '在那之前，问题和错误报告请发到 <a href="https://github.com/orgs/dekiengine/repositories">GitHub</a>。'
 faq_title: "常见问题"
 toc_title: "本页内容"
-sponsor_invite_title: "你的设备也可以在这里"
+sponsor_invite_title: "你的设备也可以在这里"
+sponsors_others: "其他赞助商"
 sponsor_invite_text: "寄来一块板子，它就会有官方的 Deki 包。"
 
 # Sponsor pages

@@ -97,7 +97,8 @@ discord_closed: "Discord는 아직 열리지 않았습니다."
 discord_closed_body: '그때까지 질문과 버그 신고는 <a href="https://github.com/orgs/dekiengine/repositories">GitHub</a>로 보내 주세요.'
 faq_title: "자주 묻는 질문"
 toc_title: "이 페이지의 내용"
-sponsor_invite_title: "여러분의 디바이스를 여기에"
+sponsor_invite_title: "여러분의 디바이스를 여기에"
+sponsors_others: "다른 스폰서"
 sponsor_invite_text: "보드를 보내 주시면 공식 Deki 패키지를 만듭니다."
 
 # Sponsor pages

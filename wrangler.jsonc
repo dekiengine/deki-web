@@ -8,11 +8,7 @@
   },
   "assets": {
     "directory": "public",
-    "binding": "ASSETS",
-    // The Worker runs before any file is served, so that on
-    // developer.dekiengine.com it can send every page but the developer page
-    // to the site, which is on GitHub Pages (src/worker.js).
-    "run_worker_first": true
+    "binding": "ASSETS"
   },
   // Pin the Hugo that builds this site instead of taking whatever the build
   // image ships. The image was on 0.147.7 while local builds were on 0.165.0,

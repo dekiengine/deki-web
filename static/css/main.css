@@ -2253,6 +2253,13 @@ footer.site-footer a:hover { color: var(--accent); border-bottom-color: var(--ac
 .post-card-text { font-size: 15px; line-height: 1.6; color: var(--prose); }
 .post-card-read { margin-top: auto; padding-top: 6px; font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--dim); }
 .post-card:hover .post-card-read { color: var(--accent); }
+.post-card.is-video:hover { transform: none; }
+.post-card.is-video { padding: 0; gap: 0; overflow: hidden; }
+.post-card.is-short { flex-direction: row; }
+.post-card-player { display: block; flex: none; width: 100%; aspect-ratio: 16 / 9; border: 0; background: var(--bg); }
+.post-card.is-short .post-card-player { width: 46%; max-width: 240px; aspect-ratio: 9 / 16; border-right: 1px solid var(--line); }
+.post-card-body { display: flex; flex: 1; min-width: 0; flex-direction: column; gap: 14px; padding: 24px 26px 22px; }
+.post-card.is-video .post-card-read:hover { color: var(--accent); }
 @media (max-width: 900px) {
   .device-card { grid-template-columns: 1fr; }
   .device-shot { min-height: 260px; border-right: 0; border-bottom: 1px solid var(--line); }
@@ -2264,6 +2271,8 @@ footer.site-footer a:hover { color: var(--accent); border-bottom-color: var(--ac
   .device-body { padding: 24px 22px; }
   .device-shot { min-height: 220px; padding: 24px; }
   .post-grid { grid-template-columns: 1fr; }
+  .post-card.is-short { flex-direction: column; }
+  .post-card.is-short .post-card-player { width: 100%; max-width: none; height: 480px; aspect-ratio: auto; border-right: 0; border-bottom: 1px solid var(--line); }
 }
 
 /* Two pages that belong together, as a row of tabs above the title. */

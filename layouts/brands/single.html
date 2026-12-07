@@ -60,7 +60,23 @@
   <h2 class="sponsor-devices-title sponsor-section">{{ T "sponsor_posts" }}</h2>
   <div class="post-grid">
     {{ range sort . "date" "desc" }}
+    {{/* A YouTube video plays in its card, from YouTube's no-cookie domain,
+         and the card is no longer a link: a player cannot sit in one. A Short
+         stands upright beside the text, any other video sits above it. */}}
+    {{ $u := urls.Parse .url }}
+    {{ $video := "" }}{{ $short := false }}
+    {{ if strings.Contains $u.Host "youtube.com" }}
+      {{ if strings.HasPrefix $u.Path "/shorts/" }}{{ $video = path.Base $u.Path }}{{ $short = true }}{{ else }}{{ $video = $u.Query.Get "v" }}{{ end }}
+    {{ end }}
+    {{ if $video }}
+    <div class="post-card is-video{{ if $short }} is-short{{ end }}">
+      <iframe class="post-card-player" src="https://www.youtube-nocookie.com/embed/{{ $video }}?rel=0&amp;playsinline=1"
+              title="{{ .title }}" loading="lazy"
+              allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+      <div class="post-card-body">
+    {{ else }}
     <a class="post-card" href="{{ .url }}" rel="noopener">
+    {{ end }}
       <span class="post-card-head">
         <span class="post-card-where">
           {{ if strings.Contains .url "reddit.com" }}{{ partial "icon-reddit.html" . }}{{ else if strings.Contains .url "youtube.com" }}<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.2 3.6-6.2 3.6Z"/></svg>{{ else }}<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H9l-5 4z"/></svg>{{ end }}
@@ -70,8 +86,14 @@
       </span>
       <span class="post-card-title">{{ .title }}</span>
       {{ with .text }}<span class="post-card-text">{{ . }}</span>{{ end }}
+      {{ if $video }}
+        <a class="post-card-read" href="{{ .url }}" rel="noopener">{{ T "sponsor_post_view" (dict "where" .where) }} &#8599;</a>
+      </div>
+    </div>
+      {{ else }}
       <span class="post-card-read">{{ T (cond (strings.Contains .url "youtube.com") "sponsor_post_view" "sponsor_post_read") (dict "where" .where) }} &#8599;</span>
     </a>
+      {{ end }}
     {{ end }}
   </div>
   {{ end }}{{ end }}

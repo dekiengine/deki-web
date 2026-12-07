@@ -3,7 +3,6 @@ title: "ESP32-S3 で 60 fps、ソフトウェアだけで"
 card: "GPU なしの ESP32-S3 で 16 fps から 60 fps へ。"
 slug: "esp32-s3-60fps"
 date: 2026-10-12T09:30:00+02:00
-brands: ["lilygo"]
 author: "Jai"
 summary: "ピクセルごとに関数呼び出しになっていた memcpy、送るのに 31 ms かかっていたフレーム、何もしていなかった 2 つ目のコア。320×240 のゲームが毎秒 16 フレームから 60 フレームになるまで。"
 cover: "/img/engine/frames.png"

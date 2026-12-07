@@ -3,7 +3,6 @@ title: "Deki 0.21: 変わったところだけを描く"
 card: "止まった画面はほぼタダ。動きはなめらか。"
 slug: "deki-0-21-only-what-changed"
 date: 2026-10-28T22:15:00+01:00
-brands: ["lilygo"]
 author: "Jai"
 summary: "止まっている画面はほとんどコストがかからなくなり、動きのカクつきがなくなり、シーンは一瞬で開き、ゲームはファイルを保存でき、デモの Meadow はひとりでに遊ぶようになりました。"
 cover: "/img/news/endless-meadow.png"

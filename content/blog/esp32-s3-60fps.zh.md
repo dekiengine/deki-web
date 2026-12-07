@@ -3,7 +3,6 @@ title: "ESP32-S3 上的 60 fps，纯软件实现"
 card: "没有 GPU 的 ESP32-S3，从 16 fps 到 60 fps。"
 slug: "esp32-s3-60fps"
 date: 2026-10-12T09:30:00+02:00
-brands: ["lilygo"]
 author: "Jai"
 summary: "一个每个像素都要调用一次函数的 memcpy，一帧要花 31 ms 才能发出去，还有一个闲着的第二核心。一个 320×240 的游戏如何从每秒 16 帧提升到 60 帧。"
 cover: "/img/engine/frames.png"

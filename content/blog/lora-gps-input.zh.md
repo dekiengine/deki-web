@@ -3,7 +3,6 @@ title: "LoRa、GPS，以及手感像 TrackPoint 的轨迹球"
 card: "无线电收发消息，读取 GPS，用轨迹球操控。"
 slug: "lora-gps-input"
 date: 2026-10-12T09:40:00+02:00
-brands: ["lilygo"]
 author: "Jai"
 summary: "一个面向 SX1262 的新 LoRa 包，一个能自己找出接收器波特率的 GPS 包，以及对小型设备自带的轨迹球和键盘的输入支持。"
 cover: "/img/packages/lora.png"

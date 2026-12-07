@@ -3,7 +3,6 @@ title: "LoRa, GPS, and a trackball that feels like a TrackPoint"
 card: "Send radio messages, read GPS, steer with a trackball."
 slug: "lora-gps-input"
 date: 2026-10-12T09:40:00+02:00
-brands: ["lilygo"]
 author: "Jai"
 summary: "A new LoRa package for the SX1262, a GPS package that works out its receiver's speed, and input for the trackballs and keyboards small devices come with."
 cover: "/img/packages/lora.png"

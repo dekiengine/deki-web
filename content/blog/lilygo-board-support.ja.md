@@ -3,7 +3,6 @@ title: "T-Deck Plus と T-Display S3 に、すぐ使える形で対応"
 card: "ボードを選んで、Build を押して、遊ぶだけ。"
 slug: "lilygo-board-support"
 date: 2026-09-11
-brands: ["lilygo"]
 author: "Jai"
 summary: "LilyGO の 2 つのボードへの対応を進めています。プロジェクトを開いて、ボードを選んで、ビルドするだけ。自分でボードの立ち上げ作業をする必要はありません。"
 cover: "/img/news/lilygo-boards.png"

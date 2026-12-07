@@ -44,45 +44,28 @@
     {{ end }}
   </div>
 
-  {{/* Posts about their devices: a post says which brands it is about with
-       `brands` in its front matter, by the brand page's file name. */}}
+  {{/* Posts about their devices on Reddit and forums, from data/posts.yaml,
+       newest first. Each is a card: where it was posted, when, its own
+       title and a line from it, in the language it was written in. */}}
   {{ $brand := .File.TranslationBaseName }}
-  {{ $news := slice }}
-  {{ range (where .Site.RegularPages "Section" "blog").ByDate.Reverse }}
-    {{ if in .Params.brands $brand }}{{ $news = $news | append . }}{{ end }}
-  {{ end }}
-  {{ with $news }}
-  <h2 class="sponsor-devices-title sponsor-section">{{ T "news_title" }}</h2>
-  <div class="news-grid">
-    {{ range . }}
-    <a class="news-card" href="{{ .RelPermalink }}">
-      <span class="news-cover">
-        <img src="{{ .Params.cover | default "/img/news-default.png" }}" alt=""
-             width="1200" height="675" loading="lazy">
+  {{ with hugo.Data.posts }}{{ with index . $brand }}
+  <h2 class="sponsor-devices-title sponsor-section">{{ T "sponsor_posts" }}</h2>
+  <div class="post-grid">
+    {{ range sort . "date" "desc" }}
+    <a class="post-card" href="{{ .url }}" rel="noopener">
+      <span class="post-card-head">
+        <span class="post-card-where">
+          {{ if strings.Contains .url "reddit.com" }}{{ partial "icon-reddit.html" . }}{{ else }}<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H9l-5 4z"/></svg>{{ end }}
+          {{ .where }}
+        </span>
+        <time datetime="{{ .date }}">{{ (time .date).Format "2006 &middot; 01 &middot; 02" | safeHTML }}</time>
       </span>
-      <span class="news-date">
-        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006 &middot; 01 &middot; 02" | safeHTML }}</time>
-      </span>
-      <span class="news-title">{{ .Title }}</span>
-      <span class="news-summary">{{ .Params.summary | default .Summary }}</span>
+      <span class="post-card-title">{{ .title }}</span>
+      {{ with .text }}<span class="post-card-text">{{ . }}</span>{{ end }}
+      <span class="post-card-read">{{ T "sponsor_post_read" (dict "where" .where) }} &#8599;</span>
     </a>
     {{ end }}
   </div>
-  {{ end }}
-
-  {{/* Posts about their devices on Reddit and forums, from data/posts.yaml.
-       A post keeps
-       its own title, in the language it was written in. */}}
-  {{ with hugo.Data.posts }}{{ with index . $brand }}
-  <h2 class="sponsor-devices-title sponsor-section">{{ T "sponsor_posts" }}</h2>
-  <ul class="sponsor-posts">
-    {{ range sort . "date" "desc" }}
-    <li>
-      <span class="sponsor-posts-meta">{{ .where }} &middot; <time datetime="{{ .date }}">{{ (time .date).Format "2006 &middot; 01 &middot; 02" | safeHTML }}</time></span>
-      <a href="{{ .url }}" rel="noopener">{{ .title }} &#8599;</a>
-    </li>
-    {{ end }}
-  </ul>
   {{ end }}{{ end }}
 
   <p class="sponsor-note">{{ T "sponsor_provided" (dict "name" $name) }}</p>

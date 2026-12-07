@@ -110,6 +110,7 @@ sponsor_visit: "{{ .name }} のサイトへ"
 sponsor_devices_title: "Deki で使えるデバイス"
 sponsor_provided: "ハードウェア提供: {{ .name }}"
 sponsor_posts: "Reddit とフォーラムの投稿"
+sponsor_post_read: "{{ .where }} で読む"
 sponsor_page: "紹介ページ"
 sponsor_devices:
   one: "Deki 対応デバイス {{ .Count }} 台"

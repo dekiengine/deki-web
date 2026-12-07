@@ -3,7 +3,6 @@ title: "Deki 0.50.1: a 3D world on a handheld, sound, and two new boards"
 card: "Terrain, sky, trees and grass on the GPU, sound everywhere, and the PicoCalc and CrowPanel."
 slug: "deki-0-50-1-3d-world"
 date: 2026-12-06T14:35:00+01:00
-brands: ["anbernic", "clockworkpi", "elecrow"]
 draft: false
 author: "Jai"
 summary: "Seven new packages build a 3D world with mountains, water, sky, trees and grass, and it runs at 30 fps on the Anbernic RG40XX H. Games have sound now, and the ClockworkPi PicoCalc and the Elecrow CrowPanel 9\" are build targets."

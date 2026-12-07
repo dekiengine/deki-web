@@ -3,7 +3,6 @@ title: "60 fps on an ESP32-S3, in software"
 card: "From 16 to 60 fps on an ESP32-S3, with no GPU."
 slug: "esp32-s3-60fps"
 date: 2026-10-12T09:30:00+02:00
-brands: ["lilygo"]
 author: "Jai"
 summary: "A memcpy that was a function call per pixel, a frame that took 31 ms to send, and a second core sitting idle. How a 320 by 240 game went from 16 to 60 frames a second."
 cover: "/img/engine/frames.png"

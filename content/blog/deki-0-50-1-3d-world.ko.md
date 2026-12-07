@@ -3,7 +3,6 @@ title: "Deki 0.50.1: 휴대용 게임기에서 도는 3D 세계, 소리, 그리�
 card: "GPU로 그리는 지형, 하늘, 나무, 풀. 어디서나 나는 소리. 그리고 PicoCalc와 CrowPanel."
 slug: "deki-0-50-1-3d-world"
 date: 2026-12-06T14:35:00+01:00
-brands: ["anbernic", "clockworkpi", "elecrow"]
 draft: false
 author: "Jai"
 summary: "새 패키지 일곱 개로 산, 물, 하늘, 나무, 풀이 있는 3D 세계를 만들고, Anbernic RG40XX H에서 30fps로 돌아갑니다. 이제 게임에서 소리가 나고, ClockworkPi PicoCalc와 Elecrow CrowPanel 9\"가 빌드 대상이 되었습니다."

@@ -7,6 +7,7 @@
 #   where  the subreddit as r/name, or the forum's name
 #   title  the post's own title, as it was posted
 #   url    the post's address
+#   text   a line or two from the post, in its own words
 #   date   the day it was posted, YYYY-MM-DD
 #
 # Leave out posts that moderators removed: their page says so.
@@ -15,46 +16,56 @@ anbernic:
   - where: r/ANBERNIC
     title: "Anbernic RG 40XX H (3D Demo) - Deki Engine"
     url: https://www.reddit.com/r/ANBERNIC/comments/1ydrk1u/anbernic_rg_40xx_h_3d_demo_deki_engine/
+    text: "Sky with moving clouds, grass, and far trees as impostors on the RG40XX H, at 30 fps."
     date: 2026-12-05
   - where: r/ANBERNIC
     title: "Deki 0.40 is out and the RG40XX H works out of the box"
     url: https://www.reddit.com/r/ANBERNIC/comments/1xw58gc/deki_040_is_out_and_the_rg40xx_h_works_out_of_the/
+    text: "Build a game and install it over Wi-Fi or on the SD card, on the stock firmware. Both sticks and every button work, and the farm runs at 60 fps."
     date: 2026-11-14
 
 clockworkpi:
   - where: ClockworkPi forum
     title: "Deki Engine on the PicoCalc: Pocket Dungeon demo"
     url: https://forum.clockworkpi.com/t/deki-engine-on-the-picocalc-pocket-dungeon-demo/23961
+    text: "Pocket Dungeon, a small demo made with Deki, running on the PicoCalc."
     date: 2026-11-25
 
 elecrow:
   - where: r/dekiengine
     title: "Deki Engine on the ESP32-P4, home IoT demo at 55 FPS single core, 60 FPS multicore (9 inches CrowPanel)"
     url: https://www.reddit.com/r/dekiengine/comments/1y0xfg5/deki_engine_on_the_esp32p4_home_iot_demo_at_55/
+    text: "A home IoT demo on the 9-inch CrowPanel. The 1024x600 screen is drawn in bands of 20 rows: 55 fps on one core, 60 fps on both."
     date: 2026-11-20
 
 lilygo:
   - where: r/LilyGO
     title: "Deki 0.40: make games for the T-Deck, T-Deck Plus and T-Display S3, farm runs at 60fps"
     url: https://www.reddit.com/r/LilyGO/comments/1xw5ui1/deki_040_make_games_for_the_tdeck_tdeck_plus_and/
+    text: "The T-Deck, T-Deck Plus and T-Display S3 work out of the box, as firmware or as a Tactility app. The keyboard, trackball, touch and SD card all work in games."
     date: 2026-11-14
   - where: r/esp32
     title: "Deki 0.40: farm game at 60fps on an ESP32-S3 T-Deck, plus 2D physics"
     url: https://www.reddit.com/r/esp32/comments/1xw5s2z/deki_040_farm_game_at_60fps_on_an_esp32s3_tdeck/
+    text: "When the camera scrolls, the last frame moves and only the new edges are drawn. Plus 2D physics that stands on the board as it does on the PC."
     date: 2026-11-14
   - where: r/LilyGO
     title: "3D on the LilyGO T-Deck with Deki Engine"
     url: https://www.reddit.com/r/LilyGO/comments/1xpamf7/3d_on_the_lilygo_tdeck_with_deki_engine/
+    text: "An island with trees, towers and clouds, about 12,000 vertices, drawn on the T-Deck itself."
     date: 2026-11-06
   - where: r/LilyGO
     title: "LilyGO TDisplay S3 - Deki Demo 60FPS (Deki Engine)"
     url: https://www.reddit.com/r/LilyGO/comments/1xb4jqy/lilygo_tdisplay_s3_deki_demo_60fps_deki_engine/
+    text: "The Deki demo on a T-Display S3, at 60 fps."
     date: 2026-10-20
   - where: r/LilyGO
     title: "Deki: a C++ engine with a visual editor, now open source and running at 60 fps on the T-Deck Plus"
     url: https://www.reddit.com/r/LilyGO/comments/1x3xcc4/deki_a_c_engine_with_a_visual_editor_now_open/
+    text: "Every demo scene at 60 fps on the T-Deck Plus, with GPS, the LoRa radio, the trackball and the keyboard, as Deki goes open source."
     date: 2026-10-12
   - where: r/LilyGO
     title: "Deki Engine"
     url: https://www.reddit.com/r/LilyGO/comments/1wdmnbq/deki_engine/
+    text: "The first word: apps and games for the T-Deck and T-Display, made in a visual editor, with LilyGO's help."
     date: 2026-09-11

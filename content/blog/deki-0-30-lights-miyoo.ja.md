@@ -3,7 +3,6 @@ title: "Deki 0.30.3: 3D、ライト、Miyoo Mini"
 card: "3D、影つきのライト、そして Miyoo Mini。"
 slug: "deki-0-30-lights-miyoo"
 date: 2026-11-07T11:45:00+01:00
-brands: ["lilygo"]
 author: "Jai"
 summary: "ボードとデスクトップで動く 3D、2D と 3D 共通のライトと GPU の影、HLSL シェーダー、そして新しい携帯機 Miyoo Mini。"
 cover: "/img/news/sponza-editor.png"

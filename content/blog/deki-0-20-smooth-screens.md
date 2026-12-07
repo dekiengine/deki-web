@@ -3,7 +3,6 @@ title: "Deki 0.20: faster, smoother, and more screens"
 card: "Faster games, no tearing, and many more screens."
 slug: "deki-0-20-smooth-screens"
 date: 2026-10-24T17:00:00+02:00
-brands: ["lilygo"]
 author: "Jai"
 summary: "A release about performance: games draw faster, frames no longer tear, Deki drives many more screens, scrolling feels right, and the settings choose themselves."
 cover: "/img/news/smooth-screens.png"

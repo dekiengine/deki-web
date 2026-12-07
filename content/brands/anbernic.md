@@ -13,7 +13,8 @@ devices:
   - name: "RG40XX H"
     status: "works"
     image: "/img/devices/rg40xx-h.png"
-    text: "A 640x480 screen, every button and both sticks. The first-game guide's farm runs at 60 frames a second. From 0.50 the GPU draws the game and sound plays on the speaker and headphones. Battery and brightness are next."
+    text: "The GPU draws the game: the first-game farm runs at 60 frames a second. Battery and brightness are next."
+    specs: ["640x480", "Buttons and sticks", "Sound", "Install over Wi-Fi"]
     store: "https://anbernic.com/products/rg40xx-h"
     package: "/packages/anbernic-boards/"
     guide: "https://dekiengine.github.io/docs/guide-device-anbernic-rg40xx-h.html"

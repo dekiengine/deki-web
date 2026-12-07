@@ -17,9 +17,12 @@
   </div>
 
   <h2 class="sponsor-devices-title">{{ T "sponsor_devices_title" }}</h2>
+  {{/* One wide card a device: its picture beside a short line, what it has
+       as chips (`specs`), and the three things a reader wants as buttons:
+       buy one, the package, the guide. */}}
   <div class="device-grid">
     {{ range .Params.devices }}
-    <div class="device-card">
+    <article class="device-card">
       <div class="device-shot">
         {{ with .image }}<img src="{{ . }}" alt="{{ $.Title }} {{ $name }}" loading="lazy">{{ else }}<span class="device-shot-empty">{{ $name }}</span>{{ end }}
       </div>
@@ -27,20 +30,25 @@
         <span class="device-status{{ if eq .status "works" }} is-works{{ end }}">{{ if eq .status "works" }}{{ T "device_works" }}{{ else }}{{ T "device_soon" }}{{ end }}</span>
         <h3>{{ .name }}</h3>
         <p>{{ .text | markdownify }}</p>
+        {{ with .specs }}
+        <ul class="device-specs">
+          {{ range . }}<li>{{ . }}</li>{{ end }}
+        </ul>
+        {{ end }}
+        <div class="device-actions">
+          {{ with .store }}<a class="device-btn is-buy" href="{{ . }}" rel="noopener">{{ T "device_buy" }} &#8599;</a>{{ end }}
+          {{ with .package }}<a class="device-btn" href="{{ . }}">{{ T "device_package" }} &#8594;</a>{{ end }}
+          {{ with .guide }}<a class="device-btn" href="{{ . }}">{{ T "device_guide" }} &#8594;</a>{{ end }}
+        </div>
         {{/* Where to read more: the maker's wiki, manual, examples and
-             schematics, and videos or posts of it running Deki. */}}
+             schematics, and videos of it running Deki. */}}
         {{ with .links }}
         <ul class="device-refs">
           {{ range . }}<li><a href="{{ .url }}" rel="noopener">{{ .name }} &#8599;</a></li>{{ end }}
         </ul>
         {{ end }}
-        <div class="device-links">
-          {{ with .store }}<a class="device-buy" href="{{ . }}" rel="noopener">{{ T "device_buy" }} &#8599;</a>{{ end }}
-          {{ with .package }}<a href="{{ . }}">{{ T "device_package" }}</a>{{ end }}
-          {{ with .guide }}<a href="{{ . }}">{{ T "device_guide" }}</a>{{ end }}
-        </div>
       </div>
-    </div>
+    </article>
     {{ end }}
   </div>
 

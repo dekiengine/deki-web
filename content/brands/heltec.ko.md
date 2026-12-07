@@ -13,7 +13,8 @@ devices:
   - name: "Vision Master T190"
     status: "soon"
     image: "/img/devices/vision-master-t190.png"
-    text: "8MB PSRAM, Wi-Fi, 블루투스, SX1262 LoRa 무선을 갖춘 ESP32-S3에 1.9인치 170x320 컬러 화면. Meshtastic이 돌아가는 종류의 보드입니다. LilyGO 보드에서 진행한 ESP32-S3 작업을 바탕으로 지원을 만들고 있습니다."
+    text: "LilyGO 보드에서 한 ESP32-S3 작업을 바탕으로 지원을 만들고 있습니다."
+    specs: ["170x320", "ESP32-S3", "LoRa", "Wi-Fi", "블루투스"]
     store: "https://heltec.org/?p=87485"
     links:
       - name: "Heltec의 보드 wiki"

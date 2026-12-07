@@ -13,7 +13,8 @@ devices:
   - name: "PicoCalc"
     status: "works"
     image: "/img/devices/picocalc.png"
-    text: "함께 들어 있는 Raspberry Pi Pico로 320x320 화면, 키보드, 두 백라이트, 배터리, SD 카드를 사용할 수 있습니다. Build는 `.uf2` 하나를 만들고 Flash는 USB로 Pico에 씁니다. 게임이 직접 만든 소리를 스피커로 낼 수 있고, 엔진의 오디오는 나중에 옵니다. Deki 0.50부터 패키지 관리자에 있습니다."
+    text: "함께 오는 Raspberry Pi Pico로 실행됩니다. 빌드하면 .uf2 하나가 만들어지고, 플래시로 USB를 통해 Pico에 씁니다."
+    specs: ["320x320", "키보드", "백라이트", "배터리", "SD 카드"]
     store: "https://www.clockworkpi.com/picocalc"
     package: "/ko/packages/clockworkpi-boards/"
     guide: "https://dekiengine.github.io/docs/ko/guide-device-picocalc-pico.html"

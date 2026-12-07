@@ -13,7 +13,8 @@ devices:
   - name: "PicoCalc"
     status: "works"
     image: "/img/devices/picocalc.png"
-    text: "使用随附的 Raspberry Pi Pico：320x320 屏幕、键盘、两个背光、电池和 SD 卡都能用。Build 生成一个 `.uf2`，Flash 通过 USB 写入 Pico。游戏可以用扬声器播放自己生成的声音，引擎的音频之后再来。从 Deki 0.50 起在包管理器里。"
+    text: "用随附的 Raspberry Pi Pico 运行。构建生成一个 .uf2，烧录通过 USB 写入 Pico。"
+    specs: ["320x320", "键盘", "背光", "电池", "SD 卡"]
     store: "https://www.clockworkpi.com/picocalc"
     package: "/zh/packages/clockworkpi-boards/"
     guide: "https://dekiengine.github.io/docs/zh/guide-device-picocalc-pico.html"

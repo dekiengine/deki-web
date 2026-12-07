@@ -13,7 +13,8 @@ devices:
   - name: "ESP32-P4-PC"
     status: "soon"
     image: "/img/devices/esp32-p4-pc.png"
-    text: "一块带 HDMI 输出、四个 USB 主机接口、以太网、音频和 DSI 接口的 ESP32-P4 板子，全部是开源硬件。支持正在编写中，基于为 CrowPanel 做的 ESP32-P4 工作。"
+    text: "开源硬件。正在基于为 CrowPanel 做的 ESP32-P4 工作编写支持。"
+    specs: ["ESP32-P4", "HDMI", "4 个 USB 主机口", "以太网", "音频"]
     store: "https://www.olimex.com/Products/IoT/ESP32-P4/ESP32-P4-PC/open-source-hardware"
     links:
       - name: "Olimex 的用户手册"

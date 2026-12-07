@@ -13,7 +13,8 @@ devices:
   - name: "ESP32-P4-PC"
     status: "soon"
     image: "/img/devices/esp32-p4-pc.png"
-    text: "HDMI 출력, USB 호스트 포트 4개, 이더넷, 오디오, DSI 커넥터를 갖춘 ESP32-P4 보드로, 모두 오픈 하드웨어입니다. CrowPanel에서 한 ESP32-P4 작업을 바탕으로 지원을 작성하고 있습니다."
+    text: "오픈 하드웨어입니다. CrowPanel에서 한 ESP32-P4 작업을 바탕으로 지원을 만들고 있습니다."
+    specs: ["ESP32-P4", "HDMI", "USB 호스트 4개", "이더넷", "오디오"]
     store: "https://www.olimex.com/Products/IoT/ESP32-P4/ESP32-P4-PC/open-source-hardware"
     links:
       - name: "Olimex의 사용자 설명서"

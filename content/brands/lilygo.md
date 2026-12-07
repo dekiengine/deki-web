@@ -13,14 +13,16 @@ devices:
   - name: "T-Deck Plus"
     status: "works"
     image: "/img/devices/t-deck-plus.png"
-    text: "Display, touch, keyboard, trackball, SD card, GPS and LoRa are set up for you. The demo's scenes run at 60 frames a second."
+    text: "Everything on the board works, and the demo's scenes run at 60 frames a second."
+    specs: ["320x240 touch", "Keyboard", "Trackball", "GPS", "LoRa", "SD card"]
     store: "https://lilygo.cc/products/t-deck-plus-1"
     package: "/packages/lilygo-boards/"
     guide: "https://dekiengine.github.io/docs/guide-device-lilygo-t-deck-plus.html"
   - name: "T-Display S3 AMOLED"
     status: "works"
     image: "/img/devices/t-display-s3-amoled.png"
-    text: "A 536x240 AMOLED screen with touch. The demo's scenes run at 60 frames a second, without tearing."
+    text: "The demo's scenes run at 60 frames a second, without tearing."
+    specs: ["536x240 AMOLED", "Touch"]
     store: "https://lilygo.cc/products/t-display-s3-amoled"
     package: "/packages/lilygo-boards/"
     guide: "https://dekiengine.github.io/docs/guide-device-lilygo-t-display-s3-amoled.html"
@@ -28,6 +30,7 @@ devices:
     status: "works"
     image: "/img/devices/t-deck.png"
     text: "The first T-Deck: the same board as the Plus, without the GPS."
+    specs: ["320x240 touch", "Keyboard", "Trackball", "LoRa", "SD card"]
     store: "https://lilygo.cc/products/t-deck"
     package: "/packages/lilygo-boards/"
     guide: "https://dekiengine.github.io/docs/guide-device-lilygo-t-deck.html"

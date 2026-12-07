@@ -13,7 +13,8 @@ devices:
   - name: "CrowPanel Advanced 9\" ESP32-P4"
     status: "works"
     image: "/img/devices/crowpanel-advanced-9-p4.png"
-    text: "1024x600 のタッチ画面です。ディスプレイ、バックライト、タッチ、Wi-Fi（搭載の ESP32-C6 経由）は設定済みで、SD カードとオーディオはこれからです。実験的な対応で、Deki 0.50 からパッケージマネージャーにあります。"
+    text: "実験的です。SD カードとオーディオはこれからです。"
+    specs: ["1024x600 タッチ", "バックライト", "Wi-Fi"]
     store: "https://www.elecrow.com/crowpanel-advanced-9inch-esp32-p4-hmi-ai-display-1024x600-ips-touch-screen-wifi-6-support.html"
     package: "/ja/packages/elecrow-boards/"
     guide: "https://dekiengine.github.io/docs/ja/guide-device-elecrow-crowpanel-advanced-9-p4.html"

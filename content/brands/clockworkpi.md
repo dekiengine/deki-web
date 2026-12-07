@@ -13,7 +13,8 @@ devices:
   - name: "PicoCalc"
     status: "works"
     image: "/img/devices/picocalc.png"
-    text: "With the Raspberry Pi Pico it ships with: the 320x320 screen, the keyboard, both backlights, the battery and the SD card. Build makes one `.uf2` and Flash puts it on the Pico over USB. A game plays its own samples on the speakers; the engine's audio comes later. In the Package Manager from Deki 0.50."
+    text: "With the Raspberry Pi Pico it ships with. Build makes one .uf2 and Flash puts it on the Pico over USB."
+    specs: ["320x320", "Keyboard", "Backlights", "Battery", "SD card"]
     store: "https://www.clockworkpi.com/picocalc"
     package: "/packages/clockworkpi-boards/"
     guide: "https://dekiengine.github.io/docs/guide-device-picocalc-pico.html"

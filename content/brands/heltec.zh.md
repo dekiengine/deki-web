@@ -13,7 +13,8 @@ devices:
   - name: "Vision Master T190"
     status: "soon"
     image: "/img/devices/vision-master-t190.png"
-    text: "ESP32-S3 配 8 MB PSRAM、Wi-Fi、蓝牙和 SX1262 LoRa 无线电，加上一块 1.9 英寸 170x320 彩色屏幕，是能跑 Meshtastic 的那类板子。支持正在编写中，基于为 LilyGO 板子做的 ESP32-S3 工作。"
+    text: "正在基于为 LilyGO 板子做的 ESP32-S3 工作编写支持。"
+    specs: ["170x320", "ESP32-S3", "LoRa", "Wi-Fi", "蓝牙"]
     store: "https://heltec.org/?p=87485"
     links:
       - name: "Heltec 的板子 wiki"

@@ -13,7 +13,8 @@ devices:
   - name: "RG40XX H"
     status: "works"
     image: "/img/devices/rg40xx-h.png"
-    text: "640x480 화면, 모든 버튼, 스틱 두 개를 지원합니다. 첫 게임 가이드의 농장이 초당 60프레임으로 실행됩니다. 0.50부터 GPU가 게임을 그리고, 스피커와 헤드폰으로 소리가 납니다. 배터리와 밝기는 다음 차례입니다."
+    text: "GPU가 게임을 그리고, 첫 게임의 농장이 초당 60프레임으로 실행됩니다. 배터리와 밝기는 다음 차례입니다."
+    specs: ["640x480", "버튼과 스틱", "사운드", "Wi-Fi로 설치"]
     store: "https://anbernic.com/products/rg40xx-h"
     package: "/ko/packages/anbernic-boards/"
     guide: "https://dekiengine.github.io/docs/ko/guide-device-anbernic-rg40xx-h.html"

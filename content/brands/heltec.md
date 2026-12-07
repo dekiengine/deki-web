@@ -13,7 +13,8 @@ devices:
   - name: "Vision Master T190"
     status: "soon"
     image: "/img/devices/vision-master-t190.png"
-    text: "A 1.9-inch 170x320 colour screen on an ESP32-S3 with 8 MB of PSRAM, Wi-Fi, Bluetooth and an SX1262 LoRa radio, the kind Meshtastic runs on. Support is being written, on the ESP32-S3 work done for LilyGO's boards."
+    text: "Support is being written, on the ESP32-S3 work done for LilyGO's boards."
+    specs: ["170x320", "ESP32-S3", "LoRa", "Wi-Fi", "Bluetooth"]
     store: "https://heltec.org/?p=87485"
     links:
       - name: "Heltec's wiki for the board"

@@ -13,7 +13,8 @@ devices:
   - name: "PicoCalc"
     status: "works"
     image: "/img/devices/picocalc.png"
-    text: "付属の Raspberry Pi Pico で、320x320 の画面、キーボード、両方のバックライト、バッテリー、SD カードが使えます。Build で `.uf2` が 1 つでき、Flash で USB 経由で Pico に書き込みます。ゲームが自分で作った音をスピーカーで鳴らせます。エンジンのオーディオはこれからです。Deki 0.50 からパッケージマネージャーにあります。"
+    text: "付属の Raspberry Pi Pico で動きます。ビルドで .uf2 が 1 つでき、フラッシュで USB から Pico に書き込みます。"
+    specs: ["320x320", "キーボード", "バックライト", "バッテリー", "SD カード"]
     store: "https://www.clockworkpi.com/picocalc"
     package: "/ja/packages/clockworkpi-boards/"
     guide: "https://dekiengine.github.io/docs/ja/guide-device-picocalc-pico.html"

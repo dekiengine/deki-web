@@ -13,7 +13,8 @@ devices:
   - name: "RG40XX H"
     status: "works"
     image: "/img/devices/rg40xx-h.png"
-    text: "640x480 屏幕、所有按键和两个摇杆都能用。入门指南里的农场以每秒 60 帧运行。从 0.50 起由 GPU 绘制游戏，声音从扬声器和耳机播放。电池和亮度是下一步。"
+    text: "由 GPU 绘制游戏，入门游戏的农场以每秒 60 帧运行。电池和亮度是下一步。"
+    specs: ["640x480", "按键和摇杆", "声音", "通过 Wi-Fi 安装"]
     store: "https://anbernic.com/products/rg40xx-h"
     package: "/zh/packages/anbernic-boards/"
     guide: "https://dekiengine.github.io/docs/zh/guide-device-anbernic-rg40xx-h.html"

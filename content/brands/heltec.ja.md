@@ -13,7 +13,8 @@ devices:
   - name: "Vision Master T190"
     status: "soon"
     image: "/img/devices/vision-master-t190.png"
-    text: "8 MB の PSRAM、Wi-Fi、Bluetooth、SX1262 LoRa 無線を備えた ESP32-S3 に、1.9 インチ 170x320 のカラー画面。Meshtastic が動くタイプのボードです。LilyGO のボードで進めた ESP32-S3 対応をもとに、対応を進めています。"
+    text: "LilyGO のボードで行った ESP32-S3 の作業をもとに、対応を進めています。"
+    specs: ["170x320", "ESP32-S3", "LoRa", "Wi-Fi", "Bluetooth"]
     store: "https://heltec.org/?p=87485"
     links:
       - name: "Heltec のボード wiki"

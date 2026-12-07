@@ -13,7 +13,8 @@ devices:
   - name: "RG40XX H"
     status: "works"
     image: "/img/devices/rg40xx-h.png"
-    text: "640x480 の画面、すべてのボタン、2 本のスティックに対応しています。最初のゲームのガイドの農場は毎秒 60 フレームで動きます。0.50 から GPU がゲームを描き、スピーカーとヘッドホンから音が出ます。バッテリーと明るさはこれからです。"
+    text: "GPU がゲームを描き、最初のゲームの農場は毎秒 60 フレームで動きます。バッテリーと明るさはこれからです。"
+    specs: ["640x480", "ボタンとスティック", "サウンド", "Wi-Fi でインストール"]
     store: "https://anbernic.com/products/rg40xx-h"
     package: "/ja/packages/anbernic-boards/"
     guide: "https://dekiengine.github.io/docs/ja/guide-device-anbernic-rg40xx-h.html"

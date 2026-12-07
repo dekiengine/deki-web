@@ -13,7 +13,8 @@ devices:
   - name: "ESP32-P4-PC"
     status: "soon"
     image: "/img/devices/esp32-p4-pc.png"
-    text: "An ESP32-P4 board with HDMI out, four USB host ports, Ethernet, audio and a DSI connector, all open hardware. Support is being written, on the ESP32-P4 work done for the CrowPanel."
+    text: "Open hardware. Support is being written, on the ESP32-P4 work done for the CrowPanel."
+    specs: ["ESP32-P4", "HDMI", "4 USB host", "Ethernet", "Audio"]
     store: "https://www.olimex.com/Products/IoT/ESP32-P4/ESP32-P4-PC/open-source-hardware"
     links:
       - name: "Olimex's user manual"

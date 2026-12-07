@@ -13,7 +13,8 @@ devices:
   - name: "ESP32-P4-PC"
     status: "soon"
     image: "/img/devices/esp32-p4-pc.png"
-    text: "HDMI 出力、4 つの USB ホストポート、Ethernet、オーディオ、DSI コネクターを備えた ESP32-P4 ボードで、すべてオープンハードウェアです。CrowPanel で進めた ESP32-P4 対応をもとに、対応を進めています。"
+    text: "オープンハードウェアです。CrowPanel で行った ESP32-P4 の作業をもとに、対応を進めています。"
+    specs: ["ESP32-P4", "HDMI", "USB ホスト ×4", "イーサネット", "オーディオ"]
     store: "https://www.olimex.com/Products/IoT/ESP32-P4/ESP32-P4-PC/open-source-hardware"
     links:
       - name: "Olimex のユーザーマニュアル"

@@ -61,8 +61,8 @@
   <div class="post-grid">
     {{ range sort . "date" "desc" }}
     {{/* A YouTube video plays in its card, from YouTube's no-cookie domain,
-         and the card is no longer a link: a player cannot sit in one. A Short
-         stands upright beside the text, any other video sits above it. */}}
+         so it is watched here and the card links nowhere else. A Short stands
+         upright beside the text, any other video sits above it. */}}
     {{ $u := urls.Parse .url }}
     {{ $video := "" }}{{ $short := false }}
     {{ if strings.Contains $u.Host "youtube.com" }}
@@ -87,7 +87,6 @@
       <span class="post-card-title">{{ .title }}</span>
       {{ with .text }}<span class="post-card-text">{{ . }}</span>{{ end }}
       {{ if $video }}
-        <a class="post-card-read" href="{{ .url }}" rel="noopener">{{ T "sponsor_post_view" (dict "where" .where) }} &#8599;</a>
       </div>
     </div>
       {{ else }}

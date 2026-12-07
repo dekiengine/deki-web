@@ -2259,7 +2259,6 @@ footer.site-footer a:hover { color: var(--accent); border-bottom-color: var(--ac
 .post-card-player { display: block; flex: none; width: 100%; aspect-ratio: 16 / 9; border: 0; background: var(--bg); }
 .post-card.is-short .post-card-player { width: 46%; max-width: 240px; aspect-ratio: 9 / 16; border-right: 1px solid var(--line); }
 .post-card-body { display: flex; flex: 1; min-width: 0; flex-direction: column; gap: 14px; padding: 24px 26px 22px; }
-.post-card.is-video .post-card-read:hover { color: var(--accent); }
 @media (max-width: 900px) {
   .device-card { grid-template-columns: 1fr; }
   .device-shot { min-height: 260px; border-right: 0; border-bottom: 1px solid var(--line); }

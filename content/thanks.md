@@ -6,7 +6,7 @@ summary: "One person builds Deki, but not alone. These are the companies, projec
 groups:
   - id: "sponsors"
     title: "Sponsors"
-    intro: "Companies that provide hardware so Deki can run on it. Each board gets an official Deki package, kept maintained, with examples ready to run."
+    intro: "Companies that provide hardware so Deki can run on it. Each device gets an official Deki package, kept maintained, with examples ready to run."
     entries: []
   - id: "friends"
     title: "Friends"

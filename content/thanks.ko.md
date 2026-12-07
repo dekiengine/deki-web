@@ -6,7 +6,7 @@ summary: "Deki는 한 사람이 만들지만, 혼자 만든 것은 아닙니다.
 groups:
   - id: "sponsors"
     title: "후원사"
-    intro: "Deki가 돌아갈 하드웨어를 제공해 주는 회사들입니다. 보드마다 공식 Deki 패키지를 만들고, 바로 실행할 수 있는 예제와 함께 계속 관리합니다."
+    intro: "Deki가 돌아갈 하드웨어를 제공해 주는 회사들입니다. 디바이스마다 공식 Deki 패키지를 만들고, 바로 실행할 수 있는 예제와 함께 계속 관리합니다."
     entries: []
   - id: "friends"
     title: "친구들"

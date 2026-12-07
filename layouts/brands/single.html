@@ -70,14 +70,15 @@
   </div>
   {{ end }}
 
-  {{/* Reddit posts about their devices, from data/reddit.yaml. A post keeps
+  {{/* Posts about their devices on Reddit and forums, from data/posts.yaml.
+       A post keeps
        its own title, in the language it was written in. */}}
-  {{ with hugo.Data.reddit }}{{ with index . $brand }}
-  <h2 class="sponsor-devices-title sponsor-section">{{ T "sponsor_reddit" }}</h2>
-  <ul class="sponsor-reddit">
+  {{ with hugo.Data.posts }}{{ with index . $brand }}
+  <h2 class="sponsor-devices-title sponsor-section">{{ T "sponsor_posts" }}</h2>
+  <ul class="sponsor-posts">
     {{ range sort . "date" "desc" }}
     <li>
-      <span class="sponsor-reddit-meta">{{ .sub }} &middot; <time datetime="{{ .date }}">{{ (time .date).Format "2006 &middot; 01 &middot; 02" | safeHTML }}</time></span>
+      <span class="sponsor-posts-meta">{{ .where }} &middot; <time datetime="{{ .date }}">{{ (time .date).Format "2006 &middot; 01 &middot; 02" | safeHTML }}</time></span>
       <a href="{{ .url }}" rel="noopener">{{ .title }} &#8599;</a>
     </li>
     {{ end }}

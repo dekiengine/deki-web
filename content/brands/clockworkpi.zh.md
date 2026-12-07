@@ -20,8 +20,6 @@ devices:
     links:
       - name: "PicoCalc 上的 Pocket Dungeon（视频）"
         url: "https://youtube.com/shorts/w57gz0kQU0Q"
-      - name: "ClockworkPi 论坛上的帖子"
-        url: "https://forum.clockworkpi.com/t/deki-engine-on-the-picocalc-pocket-dungeon-demo/23961"
       - name: "ClockworkPi 的 PicoCalc Wiki"
         url: "https://github.com/clockworkpi/PicoCalc/wiki"
       - name: "固件、原理图和组装指南"

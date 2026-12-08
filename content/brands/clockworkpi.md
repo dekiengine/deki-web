@@ -13,7 +13,7 @@ devices:
   - name: "PicoCalc"
     status: "works"
     image: "/img/devices/picocalc.png"
-    text: "With the Raspberry Pi Pico it ships with. Build makes one .uf2 and Flash puts it on the Pico over USB."
+    text: "With the Raspberry Pi Pico it ships with. Build makes one DekiGame.bin: copy it into the firmware folder on the SD card and pick it in the PicoCalc's boot menu."
     specs: ["320x320", "Keyboard", "Backlights", "Battery", "SD card"]
     store: "https://www.clockworkpi.com/picocalc"
     package: "/packages/clockworkpi-boards/"

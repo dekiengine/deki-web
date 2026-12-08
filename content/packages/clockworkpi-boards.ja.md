@@ -1,10 +1,10 @@
 ---
 title: "deki-clockworkpi-boards"
-card: "ClockworkPi PicoCalc にゲームをビルドして書き込み。"
+card: "ClockworkPi PicoCalc 向けにゲームをビルドし、SD カードから動かします。"
 slug: "clockworkpi-boards"
 category: "platform"
 chip: "RP2040"
-summary: "Raspberry Pi Pico を載せた ClockworkPi PicoCalc をビルドターゲットとして提供します。Build でゲームとそのデータを 1 つの .uf2 にまとめ、Flash で USB 経由で Pico に書き込みます。"
+summary: "Raspberry Pi Pico を載せた ClockworkPi PicoCalc をビルドターゲットとして提供します。Build でゲームとそのデータを 1 つの DekiGame.bin にまとめ、SD カードの firmware フォルダーにコピーして、PicoCalc の起動メニューで選びます。"
 repo: "https://github.com/dekiengine/deki-clockworkpi-boards"
 status: "experimental"
 depends:
@@ -13,7 +13,7 @@ depends:
   - deki-input
 cover: "/img/packages/clockworkpi-boards.png"
 ---
-ビルドパネルで **ClockworkPi PicoCalc (Pico)** を選びます。**Build** はゲームとそのデータを入れた `.uf2` を 1 つ作り、**Flash** はそれを Pico の micro-USB ポート経由で書き込みます。PicoCalc は ClockworkPi から提供していただきました。
+ビルドパネルで **ClockworkPi PicoCalc (Pico)** を選びます。**Build** はゲームとそのデータを入れた `DekiGame.bin` を 1 つ作ります。それを PicoCalc の SD カードの `firmware` フォルダーにコピーし、PicoCalc が最初に開く起動メニューで選びます。PicoCalc は ClockworkPi から提供していただきました。
 
 | ターゲット | デバイス | 画面 | 入力 |
 | --- | --- | --- | --- |

@@ -1,10 +1,10 @@
 ---
 title: "deki-clockworkpi-boards"
-card: "为 ClockworkPi PicoCalc 构建并刷写游戏。"
+card: "为 ClockworkPi PicoCalc 构建游戏，并从 SD 卡运行。"
 slug: "clockworkpi-boards"
 category: "platform"
 chip: "RP2040"
-summary: "将装有 Raspberry Pi Pico 的 ClockworkPi PicoCalc 作为构建目标。Build 生成一个包含游戏及其数据的 .uf2，Flash 通过 USB 把它写入 Pico。"
+summary: "将装有 Raspberry Pi Pico 的 ClockworkPi PicoCalc 作为构建目标。Build 生成一个包含游戏及其数据的 DekiGame.bin，把它复制到 SD 卡的 firmware 文件夹，再在 PicoCalc 的启动菜单里选择它。"
 repo: "https://github.com/dekiengine/deki-clockworkpi-boards"
 status: "experimental"
 depends:
@@ -13,7 +13,7 @@ depends:
   - deki-input
 cover: "/img/packages/clockworkpi-boards.png"
 ---
-在构建面板中选择 **ClockworkPi PicoCalc (Pico)**。**Build** 生成一个包含游戏及其数据的 `.uf2`，**Flash** 通过 Pico 的 micro-USB 接口把它写入。PicoCalc 由 ClockworkPi 提供。
+在构建面板中选择 **ClockworkPi PicoCalc (Pico)**。**Build** 生成一个包含游戏及其数据的 `DekiGame.bin`。把它复制到 PicoCalc 的 SD 卡中的 `firmware` 文件夹，再在 PicoCalc 开机时的启动菜单里选择它。PicoCalc 由 ClockworkPi 提供。
 
 | 目标 | 设备 | 屏幕 | 输入 |
 | --- | --- | --- | --- |

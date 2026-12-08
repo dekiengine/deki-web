@@ -1,10 +1,10 @@
 ---
 title: "deki-clockworkpi-boards"
-card: "ClockworkPi PicoCalc에 게임을 빌드하고 플래시."
+card: "ClockworkPi PicoCalc에 게임을 빌드하고 SD 카드로 설치."
 slug: "clockworkpi-boards"
 category: "platform"
 chip: "RP2040"
-summary: "Raspberry Pi Pico를 꽂은 ClockworkPi PicoCalc를 빌드 대상으로 제공합니다. Build는 게임과 데이터가 담긴 .uf2 하나를 만들고, Flash는 USB로 Pico에 넣습니다."
+summary: "Raspberry Pi Pico를 꽂은 ClockworkPi PicoCalc를 빌드 대상으로 제공합니다. Build는 게임과 데이터가 담긴 DekiGame.bin 하나를 만들고, SD 카드의 firmware 폴더에 복사한 뒤 PicoCalc 부팅 메뉴에서 고릅니다."
 repo: "https://github.com/dekiengine/deki-clockworkpi-boards"
 status: "experimental"
 depends:
@@ -13,7 +13,7 @@ depends:
   - deki-input
 cover: "/img/packages/clockworkpi-boards.png"
 ---
-빌드 패널에서 **ClockworkPi PicoCalc (Pico)** 대상을 고르세요. **Build**는 게임과 데이터를 담은 `.uf2` 하나를 만들고, **Flash**는 Pico의 micro-USB 포트로 그것을 넣습니다. PicoCalc는 ClockworkPi가 제공해 주었습니다.
+빌드 패널에서 **ClockworkPi PicoCalc (Pico)** 대상을 고르세요. **Build**는 게임과 데이터를 담은 `DekiGame.bin` 하나를 만듭니다. 그것을 PicoCalc SD 카드의 `firmware` 폴더에 복사한 뒤, PicoCalc가 켜질 때 나오는 부팅 메뉴에서 고르세요. PicoCalc는 ClockworkPi가 제공해 주었습니다.
 
 | 대상 | 장치 | 화면 | 입력 |
 | --- | --- | --- | --- |

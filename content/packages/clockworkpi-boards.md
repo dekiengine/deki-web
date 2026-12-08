@@ -1,10 +1,10 @@
 ---
 title: "deki-clockworkpi-boards"
-card: "Build and flash games on the ClockworkPi PicoCalc."
+card: "Build games for the ClockworkPi PicoCalc and run them from its SD card."
 slug: "clockworkpi-boards"
 category: "platform"
 chip: "RP2040"
-summary: "The ClockworkPi PicoCalc with a Raspberry Pi Pico as a build target. Build makes one .uf2 with the game and its data, and Flash puts it on the Pico over USB."
+summary: "The ClockworkPi PicoCalc with a Raspberry Pi Pico as a build target. Build makes one DekiGame.bin with the game and its data: copy it into the firmware folder on the SD card and pick it in the PicoCalc's boot menu."
 repo: "https://github.com/dekiengine/deki-clockworkpi-boards"
 status: "experimental"
 depends:
@@ -13,7 +13,7 @@ depends:
   - deki-input
 cover: "/img/packages/clockworkpi-boards.png"
 ---
-Pick **ClockworkPi PicoCalc (Pico)** in the Build panel. **Build** makes one `.uf2` that holds the game and its data, and **Flash** puts it on the Pico over its micro-USB port. The PicoCalc was provided by ClockworkPi.
+Pick **ClockworkPi PicoCalc (Pico)** in the Build panel. **Build** makes one `DekiGame.bin` that holds the game and its data. Copy it into the `firmware` folder on the PicoCalc's SD card, then pick it in the boot menu the PicoCalc starts with. The PicoCalc was provided by ClockworkPi.
 
 | Target | Device | Screen | Input |
 | --- | --- | --- | --- |

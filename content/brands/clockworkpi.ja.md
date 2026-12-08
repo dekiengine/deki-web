@@ -13,7 +13,7 @@ devices:
   - name: "PicoCalc"
     status: "works"
     image: "/img/devices/picocalc.png"
-    text: "付属の Raspberry Pi Pico で動きます。ビルドで .uf2 が 1 つでき、フラッシュで USB から Pico に書き込みます。"
+    text: "付属の Raspberry Pi Pico で動きます。ビルドで DekiGame.bin が 1 つでき、SD カードの firmware フォルダーにコピーして、PicoCalc の起動メニューで選びます。"
     specs: ["320x320", "キーボード", "バックライト", "バッテリー", "SD カード"]
     store: "https://www.clockworkpi.com/picocalc"
     package: "/ja/packages/clockworkpi-boards/"

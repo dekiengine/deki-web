@@ -15,6 +15,7 @@ devices:
     image: "/img/devices/t-deck-plus.png"
     text: "보드의 모든 기능이 동작하고, 데모의 장면이 초당 60프레임으로 실행됩니다."
     specs: ["320x240 터치", "키보드", "트랙볼", "GPS", "LoRa", "SD 카드"]
+    tactility: true
     store: "https://lilygo.cc/products/t-deck-plus-1"
     package: "/ko/packages/lilygo-boards/"
     guide: "https://dekiengine.github.io/docs/ko/guide-device-lilygo-t-deck-plus.html"
@@ -31,6 +32,7 @@ devices:
     image: "/img/devices/t-deck.png"
     text: "첫 T-Deck: Plus와 같은 보드에서 GPS만 빠졌습니다."
     specs: ["320x240 터치", "키보드", "트랙볼", "LoRa", "SD 카드"]
+    tactility: true
     store: "https://lilygo.cc/products/t-deck"
     package: "/ko/packages/lilygo-boards/"
     guide: "https://dekiengine.github.io/docs/ko/guide-device-lilygo-t-deck.html"

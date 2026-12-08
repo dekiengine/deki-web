@@ -19,6 +19,7 @@ footer_thanks: "크레딧"
 footer_about: "Deki란?"
 footer_built_with: '<a href="https://gohugo.io">HUGO</a>로 제작'
 footer_made_by: "제작"
+device_tactility: "Tactility 앱으로도 실행"
 
 # Front page
 hero_title: "개요"

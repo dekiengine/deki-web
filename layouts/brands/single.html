@@ -35,6 +35,7 @@
           {{ range . }}<li>{{ . }}</li>{{ end }}
         </ul>
         {{ end }}
+        {{ if .tactility }}<a class="device-os" href="{{ "packages/tactility-integration/" | relLangURL }}"><img src="/img/tactility-logo.png" width="276" height="72" alt="Tactility"><span>{{ T "device_tactility" }} &#8594;</span></a>{{ end }}
         <div class="device-actions">
           {{ with .store }}<a class="device-btn is-buy" href="{{ . }}" rel="noopener">{{ T "device_buy" }} &#8599;</a>{{ end }}
           {{ with .package }}<a class="device-btn" href="{{ . }}">{{ T "device_package" }} &#8594;</a>{{ end }}

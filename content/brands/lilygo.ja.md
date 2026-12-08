@@ -15,6 +15,7 @@ devices:
     image: "/img/devices/t-deck-plus.png"
     text: "ボードのすべてが使え、デモのシーンは毎秒 60 フレームで動きます。"
     specs: ["320x240 タッチ", "キーボード", "トラックボール", "GPS", "LoRa", "SD カード"]
+    tactility: true
     store: "https://lilygo.cc/products/t-deck-plus-1"
     package: "/ja/packages/lilygo-boards/"
     guide: "https://dekiengine.github.io/docs/ja/guide-device-lilygo-t-deck-plus.html"
@@ -31,6 +32,7 @@ devices:
     image: "/img/devices/t-deck.png"
     text: "最初の T-Deck: Plus と同じボードで、GPS がありません。"
     specs: ["320x240 タッチ", "キーボード", "トラックボール", "LoRa", "SD カード"]
+    tactility: true
     store: "https://lilygo.cc/products/t-deck"
     package: "/ja/packages/lilygo-boards/"
     guide: "https://dekiengine.github.io/docs/ja/guide-device-lilygo-t-deck.html"

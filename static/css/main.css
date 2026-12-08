@@ -2215,31 +2215,40 @@ footer.site-footer a:hover { color: var(--accent); border-bottom-color: var(--ac
 /* Below a page: the start of the footer, not one more section of the
    page. Dark and solid over the page's grid, a small label, small tiles. */
 .sponsors-band.is-chrome { padding: 44px var(--gutter) 40px; border-top: 1px solid var(--line2); background: var(--bg-code); }
-.sponsors-band.is-chrome .section-title { font-family: var(--mono); font-weight: 400; font-size: 11.5px; line-height: 1.6; letter-spacing: 0.14em; text-transform: uppercase; color: var(--dim); }
-.sponsors-band.is-chrome .section-title::before { content: "\25A0"; color: var(--accent); margin-right: 10px; }
+.sponsors-band.is-chrome .section-title { font-size: 26px; letter-spacing: -0.01em; display: flex; align-items: center; }
+.sponsors-band.is-chrome .section-title::before { content: "\25A0"; color: var(--accent); margin-right: 12px; font-size: 12px; }
 .sponsors-band.is-chrome { padding-top: 36px; padding-bottom: 32px; }
 .sponsors-band.is-chrome .section-link { font-size: 11px; }
 /* Small tiles, the mark and a line under it, all the same height: more
-   sponsors wrap onto more short lines. On a phone, one row to swipe. */
+   sponsors wrap onto more short lines. On a phone, three to a row, so
+   every sponsor is in sight, none behind a swipe. */
 .sponsor-strip { display: flex; flex-wrap: wrap; align-items: stretch; gap: 10px; margin-top: 18px; }
 .sponsor-strip-group { flex: none; display: flex; align-items: stretch; gap: 10px; margin-left: 10px; padding-left: 20px; border-left: 1px solid var(--line2); }
 .sponsor-strip-label { flex: none; align-self: center; margin-right: 4px; font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--dim); }
-.sponsor-logo { flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; width: 150px; padding: 16px 14px 12px; border: 1px solid var(--line); background: var(--bg); color: var(--dim); text-align: center; transition: border-color 0.15s, color 0.15s; }
+.sponsor-logo { flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; width: 140px; padding: 16px 12px 12px; border: 1px solid var(--line); background: var(--bg); color: var(--dim); text-align: center; transition: border-color 0.15s, color 0.15s; }
 .sponsor-logo:hover { color: var(--fg); }
 .sponsor-logo-mark { display: flex; align-items: center; justify-content: center; width: 100%; height: 30px; }
 .sponsor-logo-note { font-family: var(--mono); font-size: 10px; line-height: 1.5; letter-spacing: 0.04em; }
-.sponsor-logo.is-invite { width: 190px; gap: 6px; border-style: dashed; background: transparent; }
+.sponsor-logo.is-invite { width: 180px; gap: 6px; border-style: dashed; background: transparent; }
 .sponsor-logo.is-invite .sponsor-invite-title { font-size: 14px; }
+/* The recommended OS: its own row under the strip, not a sponsor tile. */
+.sponsor-pick { display: flex; align-items: center; gap: 10px 18px; flex-wrap: wrap; margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); }
+.sponsor-pick-label { flex: none; font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); border: 1px solid var(--accent-dim); padding: 2px 7px; }
+.sponsor-pick-mark { flex: none; display: block; opacity: 0.85; transition: opacity 0.15s; }
+.sponsor-pick-mark:hover { opacity: 1; }
+.sponsor-pick-mark img { display: block; height: 20px; width: auto; }
+.sponsor-pick-text { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.04em; color: var(--dim); }
+.sponsor-pick-text a { color: var(--accent); }
 .sponsor-logo:hover { border-color: var(--accent); }
 .sponsor-logo img { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; opacity: 0.8; transition: opacity 0.15s; }
 .sponsor-logo:hover img { opacity: 1; }
 @media (max-width: 640px) {
-  .sponsor-strip { flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-right: calc(-1 * var(--gutter)); padding-right: var(--gutter); }
-  .sponsor-strip::-webkit-scrollbar { display: none; }
-  .sponsor-logo { width: 136px; scroll-snap-align: start; }
-  .sponsor-logo.is-invite { width: 170px; }
+  .sponsor-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .sponsor-logo { width: auto; gap: 8px; padding: 12px 8px 10px; }
+  .sponsor-logo-mark { height: 24px; }
+  .sponsor-logo-note { font-size: 9.5px; }
+  .sponsor-logo.is-invite { grid-column: 1 / -1; width: auto; flex-direction: row; flex-wrap: wrap; gap: 4px 12px; padding: 12px 14px; }
   .sponsors-band.is-chrome .sponsors-head { gap: 8px 24px; }
-  .sponsor-strip-group { margin-left: 6px; padding-left: 16px; }
 }
 
 /* A sponsor's own page: their mark large, then a card per device. */
@@ -2262,6 +2271,9 @@ footer.site-footer a:hover { color: var(--accent); border-bottom-color: var(--ac
 .device-card h3 { font-family: var(--display); font-weight: 500; font-size: clamp(26px, 2.6vw, 34px); letter-spacing: -0.02em; line-height: 1.15; margin: -4px 0 0; color: var(--fg); }
 .device-card p { font-size: 15.5px; line-height: 1.6; color: var(--prose); margin: 0; max-width: 520px; }
 .device-specs { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.device-os { display: inline-flex; align-items: center; gap: 12px; align-self: flex-start; padding: 8px 12px; border: 1px dashed var(--line2); font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.04em; color: var(--dim); transition: border-color 0.15s, color 0.15s; }
+.device-os img { display: block; height: 16px; width: auto; }
+.device-os:hover { border-color: var(--accent); color: var(--fg); }
 .device-specs li { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.04em; color: var(--fg); background: var(--bg3); border: 1px solid var(--line2); padding: 5px 10px; }
 .device-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
 .device-btn { font-family: var(--mono); font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--fg); border: 1px solid var(--line2); padding: 11px 18px; transition: border-color 0.15s, color 0.15s, background 0.15s; }

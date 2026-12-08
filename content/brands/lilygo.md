@@ -15,6 +15,7 @@ devices:
     image: "/img/devices/t-deck-plus.png"
     text: "Everything on the board works, and the demo's scenes run at 60 frames a second."
     specs: ["320x240 touch", "Keyboard", "Trackball", "GPS", "LoRa", "SD card"]
+    tactility: true
     store: "https://lilygo.cc/products/t-deck-plus-1"
     package: "/packages/lilygo-boards/"
     guide: "https://dekiengine.github.io/docs/guide-device-lilygo-t-deck-plus.html"
@@ -31,6 +32,7 @@ devices:
     image: "/img/devices/t-deck.png"
     text: "The first T-Deck: the same board as the Plus, without the GPS."
     specs: ["320x240 touch", "Keyboard", "Trackball", "LoRa", "SD card"]
+    tactility: true
     store: "https://lilygo.cc/products/t-deck"
     package: "/packages/lilygo-boards/"
     guide: "https://dekiengine.github.io/docs/guide-device-lilygo-t-deck.html"

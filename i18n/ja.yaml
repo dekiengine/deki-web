@@ -19,6 +19,7 @@ footer_thanks: "クレジット"
 footer_about: "Deki とは"
 footer_built_with: '<a href="https://gohugo.io">HUGO</a> で構築'
 footer_made_by: "制作"
+device_tactility: "Tactility のアプリとしても動作"
 
 # Front page
 hero_title: "概要"

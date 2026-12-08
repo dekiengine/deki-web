@@ -7,8 +7,7 @@
      Below every other page it is part of the site, not of that page: a dark
      band that runs into the footer, with a small label and a strip of small
      tiles: the mark and how many devices, then the invitation. More sponsors wrap onto more short lines, so all of them stay
-     in sight; on a phone the strip is one row to swipe, the same height
-     however many there are. Under a sponsor's own page the strip is the other
+     in sight; on a phone it is three to a row, so none is behind a swipe. Under a sponsor's own page the strip is the other
      sponsors.
 
      A tile opens the sponsor's own page (content/brands/), which is where
@@ -78,21 +77,17 @@
       <span class="sponsor-invite-title">+ {{ T "sponsor_invite_title" }}</span>
       <span class="sponsor-logo-note">{{ T "sponsor_invite_text" }}</span>
     </a>
-    {{/* Friends close the same strip, after their label, and wrap with it. */}}
-    {{ with site.GetPage "/thanks" }}
-    {{ range where .Params.groups "id" "friends" }}
-    <span class="sponsor-strip-group">
-    <span class="sponsor-strip-label">{{ .title }}</span>
-    {{ range .entries }}
-    <a class="sponsor-logo" href="{{ .url }}" rel="noopener"{{ with .badge }} title="{{ . }}"{{ end }}>
-      <span class="sponsor-logo-mark"><img src="{{ .logo }}" width="{{ .width }}" height="{{ .height }}" alt="{{ .name }}" loading="lazy"></span>
-      {{ with .device }}<span class="sponsor-logo-note">{{ . }}</span>{{ end }}
-    </a>
-    {{ end }}
-    </span>
-    {{ end }}
-    {{ end }}
   </div>
+  {{/* What Deki recommends running on, apart from the sponsors: a friend
+       from the thanks page with a badge, as one quiet line under a rule, so
+       the sponsors stay the band's subject. */}}
+  {{ with site.GetPage "/thanks" }}{{ range where .Params.groups "id" "friends" }}{{ range where .entries "badge" "!=" nil }}
+  <div class="sponsor-pick">
+    <span class="sponsor-pick-label">{{ .badge }}</span>
+    <a class="sponsor-pick-mark" href="{{ .url }}" rel="noopener"><img src="{{ .logo }}" width="{{ .width }}" height="{{ .height }}" alt="{{ .name }}" loading="lazy"></a>
+    <span class="sponsor-pick-text">{{ .device }} &middot; <a href="{{ "packages/tactility-integration/" | relLangURL }}">deki-tactility-integration &#8594;</a></span>
+  </div>
+  {{ end }}{{ end }}{{ end }}
 </section>
 {{ end }}
 {{ end }}

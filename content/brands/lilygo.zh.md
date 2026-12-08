@@ -15,6 +15,7 @@ devices:
     image: "/img/devices/t-deck-plus.png"
     text: "板子上的一切都能用，演示里的场景以每秒 60 帧运行。"
     specs: ["320x240 触摸屏", "键盘", "轨迹球", "GPS", "LoRa", "SD 卡"]
+    tactility: true
     store: "https://lilygo.cc/products/t-deck-plus-1"
     package: "/zh/packages/lilygo-boards/"
     guide: "https://dekiengine.github.io/docs/zh/guide-device-lilygo-t-deck-plus.html"
@@ -31,6 +32,7 @@ devices:
     image: "/img/devices/t-deck.png"
     text: "第一代 T-Deck：和 Plus 是同一块板子，只是没有 GPS。"
     specs: ["320x240 触摸屏", "键盘", "轨迹球", "LoRa", "SD 卡"]
+    tactility: true
     store: "https://lilygo.cc/products/t-deck"
     package: "/zh/packages/lilygo-boards/"
     guide: "https://dekiengine.github.io/docs/zh/guide-device-lilygo-t-deck.html"

@@ -11,6 +11,9 @@ says, better. There is no lettering inside the drawings either: one file is
 drawn at 720 by 480 and shown at around a third of a content column, and type
 that survives that is type large enough to be the subject of the picture.
 
+The one exception is a sponsor's board package, which shows the sponsor's
+mark (see BRANDS): there the lettering is the subject of the picture.
+
 Every one is a schematic in the site's own language, hairlines and right
 angles. Each is authored at whatever size suited it; the frame measures the
 result and fits it, so no drawing has to know how big the picture is.
@@ -20,7 +23,7 @@ result and fits it, so no drawing has to know how big the picture is.
 import json
 import math
 from pathlib import Path
-from PIL import Image, ImageChops, ImageDraw
+from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 SITE = Path(__file__).resolve().parent.parent
 OUT = SITE / "static" / "img" / "packages"
@@ -423,29 +426,6 @@ def art_json(d):
         d.line([(x + 76, y), (x + 76 + wide, y)], fill=ACCENT_DIM, width=6)
 
 
-def art_lilygo_boards(d):
-    """Two boards: a handheld with a keyboard and a ball, and a long thin panel."""
-    # The handheld: screen over a trackball over three rows of keys.
-    d.rounded_rectangle([0, 0, 250, 310], radius=16, fill=FILL, outline=LINE2, width=2)
-    d.rectangle([20, 20, 230, 158], fill=(13, 14, 17), outline=LINE2, width=2)
-    d.rectangle([32, 32, 218, 146], outline=ACCENT_DIM)
-    d.ellipse([111, 172, 139, 200], outline=ACCENT, width=3)
-    d.ellipse([121, 182, 129, 190], fill=ACCENT_DIM)
-    for row in range(3):
-        for col in range(10):
-            x, y = 22 + col * 21, 216 + row * 28
-            d.rounded_rectangle([x, y, x + 16, y + 20], radius=3, outline=LINE2, width=2)
-
-    # The stick: all panel, castellated edges, the connector on the end.
-    d.rounded_rectangle([300, 96, 640, 214], radius=8, fill=FILL, outline=LINE2, width=2)
-    d.rectangle([318, 114, 592, 196], fill=(13, 14, 17), outline=ACCENT_DIM, width=2)
-    for i in range(11):
-        x = 322 + i * 26
-        d.rectangle([x, 88, x + 12, 98], fill=GOLD)
-        d.rectangle([x, 212, x + 12, 222], fill=GOLD)
-    d.rounded_rectangle([636, 136, 662, 174], radius=6, fill=(13, 14, 17), outline=LINE2, width=2)
-
-
 def art_miyoo_boards(d):
     """A handheld held upright, and the SD card its app goes onto."""
     # The handheld: a screen over a d-pad and four face buttons.
@@ -475,31 +455,6 @@ def art_miyoo_boards(d):
         d.rectangle([x0 + 12 + i * 13, y0 + 12, x0 + 20 + i * 13, y0 + 34], fill=GOLD)
     d.rectangle([x0 + 16, y0 + 58, x0 + 82, y0 + 112], outline=ACCENT_DIM)
     arrow(d, 248, y0 + 65, 66, fill=ACCENT, back=True)
-
-
-def art_anbernic_boards(d):
-    """A handheld held sideways, and Wi-Fi bringing the game to it."""
-    # The body: a long rounded shape, a screen in the middle.
-    d.rounded_rectangle([0, 60, 400, 250], radius=70, fill=FILL, outline=LINE2, width=2)
-    d.rectangle([118, 78, 282, 232], fill=(13, 14, 17), outline=LINE2, width=2)
-    d.rectangle([130, 90, 270, 220], outline=ACCENT_DIM)
-    # Left: the d-pad over a stick.
-    cx, cy = 62, 120
-    plus = [(cx - 8, cy - 24), (cx + 8, cy - 24), (cx + 8, cy - 8), (cx + 24, cy - 8),
-            (cx + 24, cy + 8), (cx + 8, cy + 8), (cx + 8, cy + 24), (cx - 8, cy + 24),
-            (cx - 8, cy + 8), (cx - 24, cy + 8), (cx - 24, cy - 8), (cx - 8, cy - 8)]
-    d.line(plus + plus[:1], fill=LINE2, width=2)
-    d.ellipse([40, 168, 84, 212], outline=LINE2, width=2)
-    d.ellipse([52, 180, 72, 200], outline=LINE2, width=2)
-    # Right: four face buttons, one lit, over the other stick.
-    bx, by = 338, 118
-    for i, (ox, oy) in enumerate(((0, -20), (20, 0), (0, 20), (-20, 0))):
-        d.ellipse([bx + ox - 8, by + oy - 8, bx + ox + 8, by + oy + 8],
-                  outline=ACCENT if i == 1 else LINE2, width=2)
-    d.ellipse([316, 168, 360, 212], outline=LINE2, width=2)
-    d.ellipse([328, 180, 348, 200], outline=LINE2, width=2)
-    # Wi-Fi, from the computer's side.
-    radiate(d, 520, 155, rings=3, step=40, start=150, end=210)
 
 
 def art_physics_2d(d):
@@ -900,46 +855,6 @@ def art_mali(d):
     d.line([(326, base_y), (566, base_y)], fill=LINE2, width=2)
 
 
-def art_clockworkpi_boards(d):
-    """A pocket computer: a square screen over a full keyboard, and the Pico that runs it."""
-    d.rounded_rectangle([0, 0, 280, 360], radius=14, fill=FILL, outline=LINE2, width=2)
-    d.rectangle([40, 20, 240, 190], fill=(13, 14, 17), outline=LINE2, width=2)
-    d.rectangle([52, 32, 228, 178], outline=ACCENT_DIM)
-    for row in range(5):
-        for col in range(10):
-            x, y = 22 + col * 24, 210 + row * 28
-            d.rounded_rectangle([x, y, x + 19, y + 21], radius=3,
-                                outline=ACCENT if (row, col) == (2, 4) else LINE2, width=2)
-    # The Pico, its castellated edge, going in.
-    px, py = 360, 110
-    d.rectangle([px, py, px + 70, py + 160], fill=FILL, outline=LINE2, width=2)
-    for k in range(10):
-        y = py + 10 + k * 15
-        d.rectangle([px - 4, y, px + 4, y + 7], fill=GOLD)
-        d.rectangle([px + 66, y, px + 74, y + 7], fill=GOLD)
-    d.rectangle([px + 20, py + 60, px + 50, py + 90], outline=ACCENT_DIM, width=2)
-    d.rectangle([px + 24, py - 10, px + 46, py + 4], fill=(13, 14, 17), outline=LINE2, width=2)
-    arrow(d, 296, 190, 48, fill=ACCENT, back=True)
-
-
-def art_elecrow_boards(d):
-    """A wide touch panel with a finger's touch on it."""
-    d.rounded_rectangle([0, 0, 560, 340], radius=12, fill=FILL, outline=LINE2, width=2)
-    d.rectangle([24, 24, 536, 316], fill=(13, 14, 17), outline=LINE2, width=2)
-    d.rectangle([40, 40, 520, 300], outline=ACCENT_DIM)
-    # A few tiles on the screen, the touched one lit.
-    for i in range(4):
-        x = 70 + i * 112
-        d.rounded_rectangle([x, 90, x + 90, 180], radius=8,
-                            outline=ACCENT if i == 2 else LINE2, width=2)
-    tx, ty = 339, 150
-    for rr in (10, 24, 38):
-        d.ellipse([tx - rr, ty - rr, tx + rr, ty + rr], outline=ACCENT if rr == 10 else ACCENT_DIM,
-                  width=2)
-    d.line([(70, 230), (300, 230)], fill=LINE2, width=2)
-    d.line([(70, 256), (230, 256)], fill=LINE, width=2)
-
-
 def art_raspberrypi_integration(d):
     """A Pico: the chip, the castellated edges, BOOTSEL; and the .uf2 copied onto it."""
     x0, y0, x1, y1 = 0, 60, 420, 220
@@ -991,11 +906,9 @@ ART = {
     "deki-imu": art_imu,
     "deki-input": art_input,
     "deki-json": art_json,
-    "deki-lilygo-boards": art_lilygo_boards,
     "deki-lora": art_lora,
     "deki-lovyangfx-integration": art_lovyangfx_integration,
     "deki-miyoo-boards": art_miyoo_boards,
-    "deki-anbernic-boards": art_anbernic_boards,
     "deki-physics-2d": art_physics_2d,
     "deki-nodegraph": art_nodegraph,
     "deki-particles": art_particles,
@@ -1016,10 +929,123 @@ ART = {
     "deki-placement": art_placement,
     "deki-impostors": art_impostors,
     "deki-mali": art_mali,
-    "deki-clockworkpi-boards": art_clockworkpi_boards,
-    "deki-elecrow-boards": art_elecrow_boards,
     "deki-raspberrypi-integration": art_raspberrypi_integration,
 }
+
+
+# ─────────────────────────────── the sponsors ───────────────────────────────
+# A sponsor's board package shows the sponsor's own mark, in the covers' blue,
+# filled and edged, instead of a drawing of one of their boards: the package is
+# where their boards come from, and the mark says whose they are.
+#
+# The marks are the small PNGs on the sponsors' pages. Scaled up as they are,
+# their edges would be stairs, so each is drawn at SS times the size, blurred by
+# about one of its own pixels and cut at half, which melts the stairs into
+# curves, and scaled down again.
+
+SS = 8          # drawn at 8 times the size and scaled down, so every edge is smooth
+EDGE = 2.2      # the bright edge, in pixels of the cover
+
+# Package: (the mark in static/img, how wide it is drawn on the cover).
+BRANDS = {
+    "deki-lilygo-boards": ("lilygo-logo.png", 520),
+    "deki-anbernic-boards": ("anbernic-logo.png", 600),
+    "deki-clockworkpi-boards": ("clockworkpi-logo.png", 560),
+    "deki-elecrow-boards": ("elecrow-logo.png", 600),
+}
+
+# Lines in a mark too faint to trace (thinner than a pixel, half transparent),
+# as rotated rectangles: top-left corner, angle, width and height in the PNG's
+# pixels, fitted to those pixels by least squares. Everything inside one is
+# cleared, and the rectangle is drawn again as a clean line.
+FRAMES = {
+    "lilygo-logo.png": [(57.19, 23.265, 0.424, 17.255, 19.142)],   # the tablet in the mascot's hand
+}
+
+# Faint bits cleared and not drawn again: circles as centre and radius.
+DROP = {
+    "lilygo-logo.png": [(51.827, 44.525, 1.985), (62.501, 47.095, 2.229)],   # the knuckles under the tablet
+}
+
+
+def frame_corners(f):
+    x, y, ang, w, h = f
+    u, v = (math.cos(ang), math.sin(ang)), (-math.sin(ang), math.cos(ang))
+    return [(x, y), (x + u[0] * w, y + u[1] * w),
+            (x + u[0] * w + v[0] * h, y + u[1] * w + v[1] * h), (x + v[0] * h, y + v[1] * h)]
+
+
+def seg_dist(p, a, b):
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    t = max(0, min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / (dx * dx + dy * dy)))
+    return math.hypot(p[0] - a[0] - t * dx, p[1] - a[1] - t * dy)
+
+
+def quad_dist(p, cs):
+    return min(seg_dist(p, cs[i], cs[(i + 1) % 4]) for i in range(4))
+
+
+def inside(p, cs):
+    sides = [(cs[(i + 1) % 4][0] - cs[i][0]) * (p[1] - cs[i][1])
+             - (cs[(i + 1) % 4][1] - cs[i][1]) * (p[0] - cs[i][0]) > 0 for i in range(4)]
+    return all(sides) or not any(sides)
+
+
+def mark_shape(logo, width):
+    """The mark's shape, smooth, at width * SS wide, with a margin round it."""
+    a = Image.open(SITE / "static" / "img" / logo).convert("RGBA").getchannel("A")
+    ox, oy = a.getbbox()[:2]
+    a = a.crop(a.getbbox())
+    frames = [[(x - ox, y - oy) for x, y in frame_corners(f)] for f in FRAMES.get(logo, [])]
+    drops = [(x - ox, y - oy, r) for x, y, r in DROP.get(logo, [])]
+
+    def faint(p):
+        d = [quad_dist(p, cs) for cs in frames] + [abs(math.hypot(p[0] - x, p[1] - y) - r)
+                                                   for x, y, r in drops]
+        return min(d, default=99)
+
+    px = a.load()
+    for yy in range(a.height):
+        for xx in range(a.width):
+            p = (xx + .5, yy + .5)
+            if any(inside(p, cs) and quad_dist(p, cs) >= 0.9 for cs in frames):
+                px[xx, yy] = 0
+    src = a.copy().load()
+    for yy in range(a.height):
+        for xx in range(a.width):
+            p = (xx + .5, yy + .5)
+            # A faint line's pixels go, but not the soft edge of a solid shape
+            # it runs past: that would leave a notch in the shape.
+            if px[xx, yy] < 235 and faint(p) < 1.3 and not any(
+                    0 <= xx + dx < a.width and 0 <= yy + dy < a.height
+                    and src[xx + dx, yy + dy] >= 235 and faint((xx + dx + .5, yy + dy + .5)) > 1.3
+                    for dx in (-1, 0, 1) for dy in (-1, 0, 1)):
+                px[xx, yy] = 0
+
+    up, pad = width * SS / a.width, 6
+    p = Image.new("L", (a.width + 2 * pad, a.height + 2 * pad), 0)
+    p.paste(a, (pad, pad))
+    big = p.resize((round(p.width * up), round(p.height * up)), Image.BICUBIC)
+    big = big.filter(ImageFilter.GaussianBlur(up * 0.55)).point(lambda v: 255 if v >= 128 else 0)
+    d = ImageDraw.Draw(big)
+    for cs in frames:
+        pts = [((x + pad) * up, (y + pad) * up) for x, y in cs]
+        d.line(pts + pts[:2], fill=255, width=round(up), joint="curve")
+    return big
+
+
+def brand_cover(logo, width):
+    """The mark filled in the dim blue with a bright edge, on the covers' grid."""
+    shape = mark_shape(logo, width)
+    # Shrunk through a blur, which shrinks evenly in every direction; a square
+    # erosion would leave the edge thinner on the diagonals.
+    inner = shape.filter(ImageFilter.GaussianBlur(EDGE * SS)).point(lambda v: 255 if v > 237 else 0)
+    edge = ImageChops.subtract(shape, inner)
+    im = base(W, H, 32).resize((W * SS, H * SS), Image.NEAREST)
+    at = ((im.width - shape.width) // 2, (im.height - shape.height) // 2)
+    im.paste(Image.new("RGB", shape.size, ACCENT_DIM), at, shape)
+    im.paste(Image.new("RGB", shape.size, ACCENT), at, edge)
+    return im.resize((W, H), Image.LANCZOS)
 
 
 # ──────────────────────────────── the frame ────────────────────────────────
@@ -1068,7 +1094,9 @@ def base(w, h, step):
 
 
 def cover(pkg_id):
-    """The drawing, fitted to the frame and centred in it."""
+    """The drawing, fitted to the frame and centred in it, or a sponsor's mark."""
+    if pkg_id in BRANDS:
+        return brand_cover(*BRANDS[pkg_id])
     im = base(W, H, 32)
     place(im, ART.get(pkg_id, art_other), BOX)
     return im
@@ -1094,7 +1122,7 @@ def main():
                     ids.append(title)
                 break
 
-    undrawn = [i for i in ids if i not in ART]
+    undrawn = [i for i in ids if i not in ART and i not in BRANDS]
     if undrawn:
         print("no drawing yet, using the mark: " + ", ".join(undrawn))
 

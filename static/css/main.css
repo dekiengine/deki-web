@@ -2465,7 +2465,25 @@ a.post-card:hover .post-card-media { background: color-mix(in oklab, var(--accen
 img.is-pixel { image-rendering: pixelated; }
 
 /* ── The front page ── */
-.shop-top { padding: 64px var(--gutter) 28px; }
+.shop-top { padding: 64px var(--gutter) 28px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px 40px; }
+/* Publishing an app: a panel in the accent colour with its own button, beside
+   the store's title and in the front page's store section. */
+.store-publish {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 28px;
+  padding: 18px 22px;
+  border: 1px solid var(--accent-dim);
+  border-left: 3px solid var(--accent);
+  background: var(--accent-soft);
+}
+.store-publish-text { flex: 1 1 280px; min-width: 0; }
+.store-publish-title { margin: 0 0 6px; font-family: var(--display); font-weight: 500; font-size: 19px; letter-spacing: -0.01em; color: var(--fg); }
+.store-publish-lede { margin: 0; font-size: 14.5px; line-height: 1.55; color: var(--prose); }
+.store-publish-btn { flex: none; }
+.shop-top .store-publish { flex: 0 1 640px; }
+.store-home .store-publish { margin-top: 28px; }
 .shop-title { font-family: var(--display); font-weight: 500; font-size: clamp(40px, 5vw, 64px); line-height: 1; letter-spacing: -0.03em; color: var(--fg); margin: 0; }
 
 /* The bar: search, games or apps, the device, the price and the order. */
@@ -3107,8 +3125,6 @@ a.store-file-get:hover { color: var(--fg); }
 .dev-upload-size { color: var(--dim); font-size: 12.5px; }
 .dev-upload-build .dev-upload-actions { margin-top: 6px; }
 
-.shop-dev-link { display: inline-block; margin-top: 14px; font-family: var(--mono); font-size: 12.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--dim); }
-.shop-dev-link:hover { color: var(--accent); }
 
 @media (max-width: 760px) {
   .dev-columns, .dev-pair, .dev-pair-3 { grid-template-columns: minmax(0, 1fr); }

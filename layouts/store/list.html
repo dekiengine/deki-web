@@ -34,8 +34,8 @@
 <section class="shop-top">
   <div class="shop-top-text">
     <h1 class="shop-title">{{ .Title }}</h1>
-    <a class="shop-dev-link" href="{{ "store/developer/" | relLangURL }}">{{ T "store_dev_link" }} &rarr;</a>
   </div>
+  {{ partial "store-publish-band.html" . }}
 </section>
 
 {{/* The device filter: every model on the store's list of devices

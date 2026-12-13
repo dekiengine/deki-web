@@ -201,6 +201,7 @@ store_remove_device: "移除 %s"
 # The developer page, /store/developer/. {name} marks are filled in by store-developer.js.
 store_dev_link: "发布你的应用"
 store_dev_lede: "把你的应用或游戏送去审核。通过后，它会出现在这里和 Deki Store 应用中。"
+store_publish_title: "用 Deki 做了应用或游戏？"
 store_dev_noscript: "登录和发送文件需要 JavaScript。"
 store_dev_loading: "正在检查你是否已登录..."
 store_dev_signin_title: "用 GitHub 登录"

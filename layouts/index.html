@@ -109,8 +109,8 @@
   {{ end }}
   <div class="store-home-more">
     <a href="{{ "store/" | relLangURL }}" class="btn-primary">&#8594; {{ T "store_home_visit" }}</a>
-    <a href="{{ "store/developer/" | relLangURL }}" class="btn-secondary">{{ T "store_dev_link" }}</a>
   </div>
+  {{ partial "store-publish-band.html" . }}
 </section>
 
 {{/* ============ EDITOR ============ */}}

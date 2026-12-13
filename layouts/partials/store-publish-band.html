@@ -1,0 +1,11 @@
+{{/* The way in for developers: who it is for, what happens to what they
+     send, and the button to the developer page. Beside the title of the
+     store page and in the store section of the front page, so publishing is
+     never only a small link. */}}
+<div class="store-publish">
+  <div class="store-publish-text">
+    <p class="store-publish-title">{{ T "store_publish_title" }}</p>
+    <p class="store-publish-lede">{{ T "store_dev_lede" }}</p>
+  </div>
+  <a class="btn-primary store-publish-btn" href="{{ "store/developer/" | relLangURL }}">{{ T "store_dev_link" }} &rarr;</a>
+</div>

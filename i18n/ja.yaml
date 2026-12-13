@@ -201,6 +201,7 @@ store_remove_device: "%s を外す"
 # The developer page, /store/developer/. {name} marks are filled in by store-developer.js.
 store_dev_link: "アプリを公開する"
 store_dev_lede: "アプリやゲームを審査に送れます。通過すると、ここと Deki Store アプリに掲載されます。"
+store_publish_title: "Deki でアプリやゲームを作りましたか？"
 store_dev_noscript: "サインインとファイルの送信には JavaScript が必要です。"
 store_dev_loading: "サインインしているか確認しています..."
 store_dev_signin_title: "GitHub でサインイン"

@@ -53,7 +53,24 @@
         <dl class="shop-buy-facts">
           <div><dt>{{ T "store_version" }}</dt><dd>{{ $app.version }}</dd></div>
           <div><dt>{{ T "store_size" }}</dt><dd>{{ partial "store-size.html" (index $sizes 0) }}{{ if ne (index $sizes 0) (index $sizes (sub (len $sizes) 1)) }} &ndash; {{ partial "store-size.html" (index $sizes (sub (len $sizes) 1)) }}{{ end }}</dd></div>
-          <div><dt>{{ T "store_devices" }}</dt><dd>{{ range $i, $d := partial "store-app-devices.html" $app }}{{ if $i }}, {{ end }}{{ $d.label }}{{ end }}</dd></div>
+          {{/* A model that runs the app itself by its name; the boards of a
+               system's build once, by the build's name (data/store_devices.yaml
+               targets, or the system's) and how many. */}}
+          {{ $facts := slice }}
+          {{ $builds := dict }}
+          {{ $one := dict }}
+          {{ range $d := partial "store-app-devices.html" $app }}
+            {{ if $d.system }}
+              {{ $build := $d.system }}
+              {{ with hugo.Data.store_devices.targets }}{{ with index . $d.target }}{{ $build = . }}{{ end }}{{ end }}
+              {{ $builds = merge $builds (dict $build (add (default 0 (index $builds $build)) 1)) }}
+              {{ $one = merge $one (dict $build $d.label) }}
+            {{ else }}{{ $facts = $facts | append $d.label }}{{ end }}
+          {{ end }}
+          {{ range $build, $count := $builds }}
+            {{ if gt $count 1 }}{{ $facts = $facts | append (printf "%s · %d %s" $build $count (T "store_devices")) }}{{ else }}{{ $facts = $facts | append (index $one $build) }}{{ end }}
+          {{ end }}
+          <div><dt>{{ T "store_devices" }}</dt><dd>{{ delimit $facts ", " }}</dd></div>
         </dl>
       </div>
     </aside>
@@ -80,15 +97,21 @@
     </div>
     {{ end }}
 
-      {{/* The downloads, one row per device model: each file once for every
-           model in the store's list that it runs on (store-devices.html).
-           A build for a system such as Tactility shows each approved board
-           that has what the app needs; they share the one file. */}}
+      {{/* The downloads, one row per file. A build for one device model is
+           named by that model. A build for a system such as Tactility is one
+           file for every board of it, so it is one row named by the system,
+           with the boards it runs on listed under it: each approved board
+           that has what the app needs (store-devices.html). A file no listed
+           model takes has no row. */}}
       {{ $rows := slice }}
       {{ range $app.files }}
         {{ $file := . }}
-        {{ range partial "store-devices.html" $file }}
-          {{ $rows = $rows | append (dict "name" .name "device" . "file" $file) }}
+        {{ $devices := partial "store-devices.html" $file }}
+        {{ with $devices }}
+          {{ $first := index . 0 }}
+          {{ $name := $first.name }}
+          {{ if $first.system }}{{ $name = $first.system }}{{ with hugo.Data.store_devices.targets }}{{ with index . $file.target }}{{ $name = . }}{{ end }}{{ end }}{{ else if gt (len .) 1 }}{{ $names := slice }}{{ range . }}{{ $names = $names | append .name }}{{ end }}{{ $name = delimit $names ", " }}{{ end }}
+          {{ $rows = $rows | append (dict "name" $name "devices" . "file" $file) }}
         {{ end }}
       {{ end }}
       {{/* How to get it. With the Deki Store app in the catalog, that comes
@@ -106,27 +129,20 @@
         {{ if $viaStore }}<h3 class="shop-way-title">{{ T "store_way_file" }}</h3>{{ end }}
       <div class="store-files">
         {{ range sort $rows "name" }}
-        {{ $row := partial "store-file-row.html" (dict "device" .device "file" .file) }}
-        {{ if eq (default "public" .file.download) "public" }}
-        <a class="store-file" href="{{ printf "%s/%s" site.Params.store_files .file.path }}" download>{{ $row }}<span class="store-file-get">{{ T "store_get" }}</span></a>
-        {{ else }}
-        <span class="store-file is-closed">{{ $row }}<span class="store-file-get">{{ T "store_not_open" }}</span></span>
-        {{ end }}
+        {{ $row := partial "store-file-row.html" (dict "name" .name "devices" .devices "file" .file) }}
+        {{/* The entry is a plain box with its download as the one link, so its
+             SHA-256 can be selected and copied. */}}
+        {{ $open := eq (default "public" .file.download) "public" }}
+        <div class="store-file{{ if not $open }} is-closed{{ end }}">
+          {{ $row }}
+          {{ if $open }}<a class="store-file-get" href="{{ printf "%s/%s" site.Params.store_files .file.path }}" download>{{ T "store_get" }}</a>{{ else }}<span class="store-file-get">{{ T "store_not_open" }}</span>{{ end }}
+          <span class="store-file-hash"><span class="store-file-hash-label">SHA-256</span><code>{{ .file.sha256 }}</code></span>
+        </div>
         {{ end }}
       </div>
-      {{ with $rows }}<p class="store-marks-note">{{ T "store_marks_note" }}</p>{{ end }}
+      {{ with $rows }}<p class="store-marks-note">{{ T "store_marks_note" }}</p>
+      <p class="store-marks-note">{{ T "store_hash_note" }}</p>{{ end }}
       </div>
-
-      <h2 class="shop-heading">{{ T "store_verify" }}</h2>
-      <p class="store-note">{{ T "store_hash_note" }}</p>
-      <details class="store-hashes-fold">
-        <summary>{{ T "store_show_hashes" (dict "Count" (len $app.files)) }}</summary>
-        <dl class="store-hashes">
-          {{ range $app.files }}
-          {{ $names := slice }}{{ range partial "store-devices.html" . }}{{ $names = $names | append .name }}{{ end }}<div><dt>{{ with $names }}{{ delimit . ", " }}{{ end }}</dt><dd><code>{{ .sha256 }}</code></dd></div>
-          {{ end }}
-        </dl>
-      </details>
     </div>
   </div>
 

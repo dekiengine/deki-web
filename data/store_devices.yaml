@@ -65,6 +65,12 @@ devices:
 families:
   lilygo-t-deck: LilyGO T-Deck
 
+# The name a system's build is shown by on an app's page, by its target:
+# one download for every board of that system with that kind of chip. A
+# target left out is shown by its system's name alone.
+targets:
+  tactility-esp32s3: Tactility (ESP32)
+
 # The systems a build can run through, with the mark their tag shows.
 systems:
   Tactility:

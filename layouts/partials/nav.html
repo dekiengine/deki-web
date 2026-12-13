@@ -7,14 +7,12 @@
      page links are the nav now; the sections are a scroll away. */}}
 
 {{ $cur := .RelPermalink }}
-{{/* News comes first, then the store. The store has a link once it has an
-     app: a link to an empty shelf is a wasted click. Its page is there
-     either way. */}}
-{{ $links := slice (dict "url" ("blog/" | relLangURL) "label" (T "nav_blog")) }}
-{{ if hugo.Data.store.apps }}
-  {{ $links = $links | append (dict "url" ("store/" | relLangURL) "label" (T "nav_store")) }}
-{{ end }}
-{{ $links = $links | append
+{{/* News comes first, then the store. The store's page says what the store
+     is and how an app gets in, so it is worth the click before the shelf has
+     an app on it. */}}
+{{ $links := slice
+  (dict "url" ("blog/" | relLangURL)     "label" (T "nav_blog"))
+  (dict "url" ("store/" | relLangURL)    "label" (T "nav_store"))
   (dict "url" ("engine/" | relLangURL)   "label" (T "nav_engine"))
   (dict "url" ("ai/" | relLangURL)       "label" (T "nav_ai"))
   (dict "url" ("packages/" | relLangURL) "label" (T "nav_packages"))

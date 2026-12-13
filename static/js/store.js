@@ -302,4 +302,34 @@
     }
     order();
   }
+
+  // ── The boards under a system's download: finding one among many ──
+  // Typing opens the rest of the list and keeps only the boards whose name
+  // has every word typed; clearing it shows the first six again.
+  document.querySelectorAll('[data-boards]').forEach(function (box) {
+    var find = box.querySelector('[data-boards-find]');
+    if (!find) return;
+    var input = find.querySelector('input');
+    var more = box.querySelector('.store-file-more');
+    var boards = box.querySelectorAll('[data-board]');
+    var nothing = box.querySelector('[data-boards-none]');
+    var opened = false;
+    find.hidden = false;
+    input.addEventListener('input', function () {
+      var words = input.value.toLowerCase().split(/\s+/).filter(function (word) { return word !== ''; });
+      var matches = 0;
+      boards.forEach(function (board) {
+        var name = board.getAttribute('data-board');
+        var hit = words.every(function (word) { return name.indexOf(word) !== -1; });
+        board.hidden = !hit;
+        if (hit) matches++;
+      });
+      if (more) {
+        if (words.length && !more.open) { more.open = true; opened = true; }
+        if (!words.length && opened) { more.open = false; opened = false; }
+        more.querySelector('summary').hidden = words.length !== 0;
+      }
+      nothing.hidden = matches !== 0;
+    });
+  });
 })();

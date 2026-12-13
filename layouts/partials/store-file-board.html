@@ -1,0 +1,4 @@
+{{/* One board under a system's download, such as a Tactility board: its
+     name and what the store knows about how the app runs there. Called with
+     a store-devices.html entry. */}}
+<li class="store-file-board" data-board="{{ lower .name }}"><span>{{ .name }}</span><span class="store-mark is-{{ .mark }}">{{ T (printf "store_%s_mark" .mark) }}</span></li>

@@ -83,6 +83,36 @@
 </section>
 {{ end }}
 
+{{/* ============ STORE ============ */}}
+{{/* Where the apps and games above end up: the store's catalog, the first
+     apps of its shelf as the same cards, and the way in for someone who
+     makes one. The cards come from the signed catalog (data/store.json), as
+     on /store/, so this shows only apps that passed review. While it has
+     none, the section says so. */}}
+{{ $storeApps := slice }}
+{{ range (where (where site.RegularPages "Section" "store") "Params.app.id" "ne" site.Params.store_app).ByTitle }}
+  {{ if .Params.app }}{{ $storeApps = $storeApps | append . }}{{ end }}
+{{ end }}
+<section id="store" class="store-home">
+  <div class="store-home-head">
+    <div>
+      <h2 class="section-title">{{ T "store_home_title" }}</h2>
+    </div>
+    <p class="lede">{{ T "store_home_lede" }}</p>
+  </div>
+  {{ with $storeApps }}
+  <div class="shop-grid store-home-grid">
+    {{ range first 4 . }}{{ partial "store-card.html" . }}{{ end }}
+  </div>
+  {{ else }}
+  <p class="shop-none store-home-none">{{ T "store_empty" }}</p>
+  {{ end }}
+  <div class="store-home-more">
+    <a href="{{ "store/" | relLangURL }}" class="btn-primary">&#8594; {{ T "store_home_visit" }}</a>
+    <a href="{{ "store/developer/" | relLangURL }}" class="btn-secondary">{{ T "store_dev_link" }}</a>
+  </div>
+</section>
+
 {{/* ============ EDITOR ============ */}}
 {{/* A teaser, not the tour. The walkthrough, the inspector detail and the
      Bobber listing live on /engine/, which is a whole page for them; this

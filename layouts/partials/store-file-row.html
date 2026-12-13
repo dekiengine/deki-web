@@ -1,15 +1,58 @@
-{{/* The inside of one download row on an app's page: the device's photo,
-     its maker and model with the tag of the system it runs the app through
-     when there is one, the size of the file, and what the store knows about
-     how it runs there: verified, tested or unknown.
-     Called with a dict of device (a store-devices.html entry) and file. */}}
-{{ $device := .device }}
-<span class="store-file-pic">
-  {{ with $device.image }}<img src="{{ . }}" alt="" loading="lazy">{{ end }}
+{{/* The inside of one download row on an app's page, for one file.
+     A build for one device model: the model's photo, its maker and model,
+     the size of the file, and what the store knows about how it runs
+     there: verified, tested or unknown. A build for a system such as
+     Tactility, which is one file for every board of it: the system's mark
+     and name, the size, and below them the boards it runs on, each with
+     its mark: verified first, then tested, then the rest, each by name.
+     However many boards a system has, the entry stays short: six show, the
+     rest open from a line under them, and past twelve a search finds one
+     (store.js; without it the search stays hidden and the list still opens).
+     Called with a dict of name (the row's title), devices (store-devices.html
+     entries, at least one) and file. */}}
+{{ $devices := .devices }}
+{{ $first := index $devices 0 }}
+{{ if or $first.system (gt (len $devices) 1) }}
+<span class="store-file-pic is-system">
+  {{ with $first.system }}{{ with index hugo.Data.store_devices.systems . }}{{ with .mark }}<img src="{{ . }}" alt="" loading="lazy">{{ end }}{{ end }}{{ end }}
 </span>
-<span class="store-file-name"><span class="store-file-title">{{ $device.name }}{{ partial "store-system-tag.html" $device.system }}</span>
+<span class="store-file-name"><span class="store-file-title">{{ .name }}</span>
+  <small>{{ partial "store-size.html" .file.sizeBytes }}{{ if gt (len $devices) 1 }} &middot; {{ len $devices }} {{ T "store_devices" }}{{ end }}</small>
+</span>
+{{ $byName := sort $devices "name" }}
+{{ $boards := slice }}
+{{ range where $byName "mark" "verified" }}{{ $boards = $boards | append . }}{{ end }}
+{{ range where $byName "mark" "tested" }}{{ $boards = $boards | append . }}{{ end }}
+{{ range where $byName "mark" "not in" (slice "verified" "tested") }}{{ $boards = $boards | append . }}{{ end }}
+{{ $shown := 6 }}
+<div class="store-file-devices" data-boards>
+  {{ if gt (len $boards) 12 }}
+  <label class="shop-search store-file-find" data-boards-find hidden>
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input type="search" placeholder="{{ T "store_find_device" }}" aria-label="{{ T "store_find_device" }}" autocomplete="off" spellcheck="false">
+  </label>
+  {{ end }}
+  <ul class="store-file-boards">
+    {{ range first $shown $boards }}{{ partial "store-file-board.html" . }}{{ end }}
+  </ul>
+  {{ if gt (len $boards) $shown }}
+  <details class="store-file-more">
+    <summary>{{ T "store_more_devices" (dict "Count" (sub (len $boards) $shown)) }}</summary>
+    <ul class="store-file-boards">
+      {{ range after $shown $boards }}{{ partial "store-file-board.html" . }}{{ end }}
+    </ul>
+  </details>
+  {{ end }}
+  <p class="store-file-board-none" data-boards-none hidden>{{ T "store_device_none" }}</p>
+</div>
+{{ else }}
+<span class="store-file-pic">
+  {{ with $first.image }}<img src="{{ . }}" alt="" loading="lazy">{{ end }}
+</span>
+<span class="store-file-name"><span class="store-file-title">{{ $first.name }}</span>
   <small>
     {{ partial "store-size.html" .file.sizeBytes }}
-    <span class="store-mark is-{{ $device.mark }}">{{ T (printf "store_%s_mark" $device.mark) }}</span>
+    <span class="store-mark is-{{ $first.mark }}">{{ T (printf "store_%s_mark" $first.mark) }}</span>
   </small>
 </span>
+{{ end }}

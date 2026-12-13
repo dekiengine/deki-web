@@ -1,0 +1,53 @@
+{{/* The picture on the publish card: an app's card on the left, an arrow
+     into a store on the right, where its place waits with a check for the
+     review it passes. A drawing in the site's colours (.store-art-* in
+     main.css), like the one on the Deki Store app's card; its ids differ
+     from that one's, since both are on the same page. */}}
+<svg class="store-art" viewBox="0 0 420 210" role="presentation" aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id="store-pub-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" class="store-art-glow-in"/>
+      <stop offset="100%" class="store-art-glow-out"/>
+    </radialGradient>
+    <g id="store-pub-cover">
+      <rect x="0" y="0" width="46" height="28" rx="2" fill="#8fd16a"/>
+      <rect x="0" y="18" width="46" height="10" fill="#e9d79c"/>
+      <rect x="25" y="7" width="14" height="11" fill="#e9e1d3"/>
+      <path d="M23 8 32 2 41 8Z" fill="#d6503a"/>
+      <rect x="6" y="9" width="6" height="6" fill="#3f9e4a"/>
+    </g>
+  </defs>
+
+  <ellipse cx="210" cy="105" rx="205" ry="104" fill="url(#store-pub-glow)"/>
+
+  <g transform="translate(34 58) rotate(-6)">
+    <rect class="store-art-card" x="0" y="0" width="118" height="96" rx="7"/>
+    <use href="#store-pub-cover" transform="translate(8 8) scale(2.21)"/>
+    <rect class="store-art-text" x="8" y="76" width="56" height="5" rx="1.5"/>
+    <rect class="store-art-text-dim" x="8" y="85" width="36" height="4" rx="1.5"/>
+  </g>
+
+  <path class="store-art-flow" d="M166 104 C190 104 198 92 222 92"/>
+  <path class="store-art-flow-head" d="M216 86 223 92 216 98"/>
+
+  <rect class="store-art-panel" x="236" y="26" width="160" height="160" rx="10"/>
+  <rect class="store-art-accent" x="250" y="40" width="10" height="10" rx="2"/>
+  <rect class="store-art-text" x="266" y="43" width="40" height="5" rx="1.5"/>
+
+  <g transform="translate(250 62)">
+    <rect class="store-art-slot" x="0" y="0" width="62" height="40" rx="3"/>
+    <use href="#store-pub-cover" transform="translate(4 4) scale(1.17)" opacity="0.9"/>
+  </g>
+  <rect class="store-art-tile" x="320" y="62" width="62" height="40" rx="3"/>
+  <rect class="store-art-tile" x="250" y="116" width="62" height="40" rx="3"/>
+  <rect class="store-art-tile" x="320" y="116" width="62" height="40" rx="3"/>
+  <rect class="store-art-text-dim" x="250" y="106" width="34" height="3" rx="1"/>
+  <rect class="store-art-text-dim" x="320" y="106" width="28" height="3" rx="1"/>
+  <rect class="store-art-text-dim" x="250" y="160" width="30" height="3" rx="1"/>
+  <rect class="store-art-text-dim" x="320" y="160" width="38" height="3" rx="1"/>
+
+  <g transform="translate(310 62)">
+    <circle class="store-art-accent" r="11"/>
+    <path class="store-art-arrow" d="M-5 0.5 -1.5 4 5 -3.5"/>
+  </g>
+</svg>

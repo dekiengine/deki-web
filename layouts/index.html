@@ -110,7 +110,9 @@
   <div class="store-home-more">
     <a href="{{ "store/" | relLangURL }}" class="btn-primary">&#8594; {{ T "store_home_visit" }}</a>
   </div>
-  {{ partial "store-publish-band.html" . }}
+  {{ $storeAppPage := false }}
+  {{ range where (where site.RegularPages "Section" "store") "Params.app.id" site.Params.store_app }}{{ $storeAppPage = . }}{{ end }}
+  <div class="store-home-cards">{{ partial "store-cards.html" $storeAppPage }}</div>
 </section>
 
 {{/* ============ EDITOR ============ */}}

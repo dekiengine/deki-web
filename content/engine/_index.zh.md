@@ -90,7 +90,7 @@ features:
 | 平台 | 说明 |
 | --- | --- |
 | ESP32 | 整个系列，用 ESP-IDF 构建。编辑器构建固件并烧录。目前在硬件上运行过的是 ESP32-S3。 |
-| Tactility | 项目作为 Tactility 操作系统里的应用运行，而不是固件。实验性。 |
+| Tactility | 项目作为 Tactility 操作系统里的应用运行，而不是固件。 |
 | Miyoo Mini | 一台 Linux 掌机。编辑器构建游戏并安装到 SD 卡上。 |
 | Anbernic RG40XX H | 一台 Linux 掌机。编辑器构建游戏，并通过 SD 卡或 Wi-Fi 安装。 |
 | Windows、Linux、macOS | 通过 SDL3 提供窗口、输入和文件。编辑器也运行在这里。 |

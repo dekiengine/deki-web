@@ -1,12 +1,10 @@
-{{/* The Deki Store app, as the card on the store's front beside the
-     featured app: what the app is, a picture of it, and where to get it.
-     Called with the store app's page.
-
-     It is quieter than the featured app beside it: one line of text and an
-     outlined button. Which devices it runs on is on its own page, with each
-     download; the card shows a drawing instead (store-app-art.html). On its
-     own, with no featured app beside it, the card is one band: the text, the
-     drawing, the button. */}}
+{{/* The Deki Store app, as a card: what the app is, a drawing of the store,
+     and where to get it. Called with the store app's page, or with false
+     while the catalog does not have it yet: the card is there all the same,
+     with "Coming soon" in place of the button, so the store never looks as
+     if it had no app of its own. Which devices it runs on is on its own
+     page, with each download; the card shows a drawing instead
+     (store-app-art.html). */}}
 {{ $page := . }}
 <div class="shop-storeapp">
   <div class="shop-storeapp-text">
@@ -14,5 +12,5 @@
     <p class="shop-storeapp-lede">{{ T "store_app_short" }}</p>
   </div>
   <div class="shop-storeapp-art">{{ partial "store-app-art.html" . }}</div>
-  <a class="btn-secondary shop-storeapp-btn" href="{{ $page.RelPermalink }}">{{ T "store_app_get" }}</a>
+  {{ with $page }}<a class="btn-secondary shop-storeapp-btn" href="{{ .RelPermalink }}">{{ T "store_app_get" }}</a>{{ else }}<span class="btn-secondary shop-storeapp-btn is-soon">{{ T "store_app_soon" }}</span>{{ end }}
 </div>

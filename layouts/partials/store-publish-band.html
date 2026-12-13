@@ -1,11 +1,11 @@
-{{/* The way in for developers: who it is for, what happens to what they
-     send, and the button to the developer page. Beside the title of the
-     store page and in the store section of the front page, so publishing is
-     never only a small link. */}}
-<div class="store-publish">
-  <div class="store-publish-text">
-    <p class="store-publish-title">{{ T "store_publish_title" }}</p>
-    <p class="store-publish-lede">{{ T "store_dev_lede" }}</p>
+{{/* Publishing an app, as a card beside the Deki Store app's and drawn the
+     same way: who it is for, what happens to what is sent, a drawing of an
+     app going into the store, and the button to the developer page. */}}
+<div class="shop-storeapp shop-publish">
+  <div class="shop-storeapp-text">
+    <h2 class="shop-storeapp-title">{{ T "store_publish_title" }}</h2>
+    <p class="shop-storeapp-lede">{{ T "store_dev_lede" }}</p>
   </div>
-  <a class="btn-primary store-publish-btn" href="{{ "store/developer/" | relLangURL }}">{{ T "store_dev_link" }} &rarr;</a>
+  <div class="shop-storeapp-art">{{ partial "store-publish-art.html" . }}</div>
+  <a class="btn-secondary shop-storeapp-btn" href="{{ "store/developer/" | relLangURL }}">{{ T "store_dev_link" }}</a>
 </div>

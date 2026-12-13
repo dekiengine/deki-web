@@ -2465,25 +2465,7 @@ a.post-card:hover .post-card-media { background: color-mix(in oklab, var(--accen
 img.is-pixel { image-rendering: pixelated; }
 
 /* ── The front page ── */
-.shop-top { padding: 64px var(--gutter) 28px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px 40px; }
-/* Publishing an app: a panel in the accent colour with its own button, beside
-   the store's title and in the front page's store section. */
-.store-publish {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 16px 28px;
-  padding: 18px 22px;
-  border: 1px solid var(--accent-dim);
-  border-left: 3px solid var(--accent);
-  background: var(--accent-soft);
-}
-.store-publish-text { flex: 1 1 280px; min-width: 0; }
-.store-publish-title { margin: 0 0 6px; font-family: var(--display); font-weight: 500; font-size: 19px; letter-spacing: -0.01em; color: var(--fg); }
-.store-publish-lede { margin: 0; font-size: 14.5px; line-height: 1.55; color: var(--prose); }
-.store-publish-btn { flex: none; }
-.shop-top .store-publish { flex: 0 1 640px; }
-.store-home .store-publish { margin-top: 28px; }
+.shop-top { padding: 64px var(--gutter) 28px; }
 .shop-title { font-family: var(--display); font-weight: 500; font-size: clamp(40px, 5vw, 64px); line-height: 1; letter-spacing: -0.03em; color: var(--fg); margin: 0; }
 
 /* The bar: search, games or apps, the device, the price and the order. */
@@ -2551,7 +2533,12 @@ img.is-pixel { image-rendering: pixelated; }
 
 /* The front: the featured app, and the Deki Store app beside it. */
 .shop-front { padding: 8px var(--gutter) 48px; display: grid; grid-template-columns: minmax(0, 2.4fr) minmax(0, 1fr); gap: 20px; }
-.shop-front.is-single { grid-template-columns: minmax(0, 1fr); }
+/* With no featured app, the two cards (the Deki Store app, publishing) side
+ * by side; with one, they stack in the column beside it. */
+.shop-front.is-plain { grid-template-columns: minmax(0, 1fr); }
+.shop-side { display: grid; gap: 20px; align-content: start; }
+.shop-front.is-plain .shop-side, .store-home-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.store-home-cards { margin-top: 28px; }
 .shop-front[hidden] { display: none; }
 /* The featured app: its screenshot fills the banner and the name sits over
  * it, so it never reads as one more card. */
@@ -2611,12 +2598,11 @@ img.is-pixel { image-rendering: pixelated; }
 .store-art-track { fill: var(--line2); }
 .store-art-pick { fill: none; stroke: var(--accent); stroke-width: 1.5; }
 .store-art-arrow { fill: none; stroke: var(--bg); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-/* Alone on the front, with no featured app beside it: one band, the text,
- * the drawing and the button side by side. */
-.shop-front.is-single .shop-storeapp { flex-direction: row; align-items: center; gap: 36px; }
-.shop-front.is-single .shop-storeapp-text { flex: 1 1 260px; }
-.shop-front.is-single .shop-storeapp-art { flex: 0 1 340px; padding: 0; }
-.shop-front.is-single .shop-storeapp-btn { margin-top: 0; flex: none; align-self: center; }
+/* The publish card's drawing: the way in, the place waiting in the store. */
+.store-art-flow { fill: none; stroke: var(--accent); stroke-width: 2; stroke-dasharray: 5 5; stroke-linecap: round; }
+.store-art-flow-head { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.store-art-slot { fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.store-art-tile { fill: var(--bg3); stroke: var(--line2); stroke-width: 1; }
 .shop-storeapp-btn { margin-top: auto; display: block; text-align: center; }
 .shop-storeapp-btn.btn-secondary {
   display: flex;
@@ -2628,6 +2614,9 @@ img.is-pixel { image-rendering: pixelated; }
 }
 .shop-storeapp-btn.btn-secondary::after { content: "\2192"; font-size: 14px; letter-spacing: 0; }
 .shop-storeapp-btn.btn-secondary:hover { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+/* The Deki Store app before it is in the catalog: a quiet label, no link. */
+.shop-storeapp-btn.is-soon, .shop-storeapp-btn.is-soon:hover { justify-content: center; border-color: var(--line2); background: transparent; color: var(--dim); cursor: default; }
+.shop-storeapp-btn.is-soon::after { content: none; }
 
 /* Your device: tiles to pick it from, a box to search them, and once one
  * is picked, one line with it. */
@@ -2938,11 +2927,7 @@ a.store-file-get:hover { color: var(--fg); }
 
 @media (max-width: 1100px) {
   .shop-front { grid-template-columns: minmax(0, 1fr); }
-  .shop-front .shop-storeapp-btn { align-self: flex-start; }
-  .shop-front.is-single .shop-storeapp { flex-direction: column; align-items: stretch; gap: 6px; }
-  .shop-front.is-single .shop-storeapp-text { flex: none; }
-  .shop-front.is-single .shop-storeapp-art { flex: none; padding: 14px 0; }
-  .shop-front.is-single .shop-storeapp-btn { align-self: flex-start; }
+  .shop-side { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 980px) {
   .shop-app-layout { grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "side" "body"; }
@@ -2961,7 +2946,7 @@ a.store-file-get:hover { color: var(--fg); }
   .shop-feature-pic::after { background: linear-gradient(0deg, rgba(8, 9, 11, 0.95) 0%, rgba(8, 9, 11, 0.7) 45%, rgba(8, 9, 11, 0.05) 85%); }
   .shop-feature-text { padding: 20px; }
   .shop-feature-name { font-size: 28px; }
-  .shop-front .shop-storeapp-btn { align-self: stretch; }
+  .shop-side, .shop-front.is-plain .shop-side, .store-home-cards { grid-template-columns: minmax(0, 1fr); }
   .shop-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 14px; }
   .shop-card-body { padding: 10px 0 0; }
   .shop-card-head { flex-direction: column; gap: 6px; }

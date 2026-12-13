@@ -90,7 +90,7 @@ features:
 | 플랫폼 | 설명 |
 | --- | --- |
 | ESP32 | 계열 전체를 ESP-IDF로 빌드합니다. 에디터가 펌웨어를 빌드하고 플래시합니다. 지금까지 실제 하드웨어에서 돌려 본 것은 ESP32-S3입니다. |
-| Tactility | 프로젝트가 펌웨어가 아니라 Tactility OS 안의 앱으로 실행됩니다. 실험적입니다. |
+| Tactility | 프로젝트가 펌웨어가 아니라 Tactility OS 안의 앱으로 실행됩니다. |
 | Miyoo Mini | Linux 휴대용 기기입니다. 에디터가 게임을 빌드해 SD 카드에 설치합니다. |
 | Anbernic RG40XX H | Linux 휴대용 기기입니다. 에디터가 게임을 빌드해 SD 카드나 Wi-Fi로 설치합니다. |
 | Windows, Linux, macOS | 창, 입력, 파일을 SDL3로 처리합니다. 에디터도 여기서 실행됩니다. |

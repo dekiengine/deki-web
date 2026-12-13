@@ -90,7 +90,7 @@ A platform is a package too, so one project builds for all of these.
 | Platform | What it is |
 | --- | --- |
 | ESP32 | The whole family, built with ESP-IDF. The editor builds the firmware and flashes it. Run on hardware on the ESP32-S3 so far. |
-| Tactility | Your project runs as an app inside the Tactility OS instead of as firmware. Experimental. |
+| Tactility | Your project runs as an app inside the Tactility OS instead of as firmware. |
 | Miyoo Mini | A Linux handheld. The editor builds the game and installs it on the SD card. |
 | Anbernic RG40XX H | A Linux handheld. The editor builds the game and installs it on the SD card or over Wi-Fi. |
 | Windows, Linux, macOS | A window, input and files through SDL3. The editor runs here too. |

@@ -5,7 +5,6 @@ slug: "tactility-integration"
 category: "platform"
 summary: "Deki 게임을 장치 전체를 차지하는 펌웨어가 아니라, ESP32 보드용 운영체제인 Tactility 안의 앱으로 실행합니다."
 repo: "https://github.com/dekiengine/deki-tactility-integration"
-status: "experimental"
 depends:
   - deki-input
   - Tactility SDK 0.8
@@ -35,6 +34,6 @@ cover: "/img/packages/tactility-integration.png"
 
 ## 상태
 
-실험적입니다. 에디터는 장치용 앱과 시뮬레이터를 모두 빌드하고, 둘 다 Build 패널에서 설치합니다. 시뮬레이터는 처음부터 끝까지 동작합니다. 장치용 앱은 T-Deck Plus에 설치했지만 거기서 실행되는 것은 아직 확인하지 못했습니다. 지금은 [Deki 자체 펌웨어](/ko/packages/lilygo-boards/)가 T-Deck에서 게임을 돌리는 검증된 방법입니다.
+테스트를 마쳤습니다. 에디터는 장치용 앱과 시뮬레이터를 모두 빌드하고, 둘 다 Build 패널에서 설치합니다. 둘 다 처음부터 끝까지 동작합니다. 시뮬레이터는 컴퓨터에서, 앱은 Tactility가 돌아가는 장치에서 실행됩니다.
 
 소스와 README는 [GitHub](https://github.com/dekiengine/deki-tactility-integration)에 Apache 2.0으로 공개되어 있습니다. Tactility의 SDK는 어떤 라이선스의 앱이든 허용합니다.

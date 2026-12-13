@@ -35,7 +35,6 @@
   <div class="shop-top-text">
     <h1 class="shop-title">{{ .Title }}</h1>
   </div>
-  {{ partial "store-publish-band.html" . }}
 </section>
 
 {{/* The device filter: every model on the store's list of devices
@@ -50,10 +49,11 @@
 {{ $paid := 0 }}
 {{ range $apps }}{{ if gt (int (default 0 .Params.app.priceCents)) 0 }}{{ $paid = add $paid 1 }}{{ end }}{{ end }}
 
-{{/* The front: the featured app and the Deki Store app, above the bar,
-     so the bar sits right on top of the shelf it searches and filters. */}}
-{{ if or $featured $storeApp }}
-<section class="shop-front{{ if not (and $featured $storeApp) }} is-single{{ end }}">
+{{/* The front, above the bar so the bar sits right on top of the shelf it
+     searches: the Deki Store app and publishing an app, side by side, and
+     the featured app before them once there is one, with the two cards
+     stacked beside it. */}}
+<section class="shop-front{{ if not $featured }} is-plain{{ end }}">
   {{ with $featured }}
   {{ $app := .Params.app }}
   {{ $paidApp := gt (int (default 0 $app.priceCents)) 0 }}
@@ -74,9 +74,10 @@
     </span>
   </a>
   {{ end }}
-  {{ with $storeApp }}{{ partial "store-app-band.html" . }}{{ end }}
+  <div class="shop-side">
+    {{ partial "store-cards.html" $storeApp }}
+  </div>
 </section>
-{{ end }}
 
 {{/* The bar: search, games or apps, free or paid and the order, and
      under them the devices. store.js shows it and does the finding;

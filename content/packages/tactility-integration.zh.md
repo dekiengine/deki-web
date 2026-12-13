@@ -5,7 +5,6 @@ slug: "tactility-integration"
 category: "platform"
 summary: "让 Deki 游戏作为应用运行在 Tactility（面向 ESP32 开发板的操作系统）中，而不是作为占据整个设备的固件。"
 repo: "https://github.com/dekiengine/deki-tactility-integration"
-status: "experimental"
 depends:
   - deki-input
   - Tactility SDK 0.8
@@ -35,6 +34,6 @@ cover: "/img/packages/tactility-integration.png"
 
 ## 状态
 
-实验性。编辑器可以构建设备应用和模拟器，并从构建面板安装其中任何一个。模拟器已经完整可用。设备应用已经安装到 T-Deck Plus 上，但还没有看到它在上面运行，所以目前在 T-Deck 上运行游戏的可靠方式是 [Deki 自己的固件](/zh/packages/lilygo-boards/)。
+已测试。编辑器可以构建设备应用和模拟器，并从构建面板安装其中任何一个。两者都能完整运行：模拟器在电脑上，应用在运行 Tactility 的设备上。
 
 源码及其 README 在 [GitHub](https://github.com/dekiengine/deki-tactility-integration) 上，采用 Apache 2.0 许可证。Tactility 的 SDK 允许应用使用任何许可证。

@@ -5,7 +5,6 @@ slug: "tactility-integration"
 category: "platform"
 summary: "Runs a Deki game as an app inside Tactility, the operating system for ESP32 boards, instead of as firmware that owns the whole device."
 repo: "https://github.com/dekiengine/deki-tactility-integration"
-status: "experimental"
 depends:
   - deki-input
   - Tactility SDK 0.8
@@ -50,11 +49,9 @@ not of Tactility.
 
 ## Status
 
-Experimental. The editor builds the device app and the simulator, and
-installs either from the Build panel. The simulator runs end to end. A device
-app has been installed on a T-Deck Plus but not yet seen running there, so for
-now [Deki's own firmware](/packages/lilygo-boards/) is the tested way to run a
-game on one.
+Tested. The editor builds the device app and the simulator, and installs
+either from the Build panel. Both run end to end: the simulator on the
+computer, the app on a device running Tactility.
 
 The source and its README are on
 [GitHub](https://github.com/dekiengine/deki-tactility-integration), under

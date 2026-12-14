@@ -15,7 +15,7 @@ devices:
     image: "/img/devices/crowpanel-advanced-9-p4.png"
     text: "実験的です。SD カードとオーディオはこれからです。"
     specs: ["1024x600 タッチ", "バックライト", "Wi-Fi"]
-    store: "https://www.elecrow.com/crowpanel-advanced-9inch-esp32-p4-hmi-ai-display-1024x600-ips-touch-screen-wifi-6-support.html"
+    store: "https://www.elecrow.com/crowpanel-advanced-9inch-esp32-p4-hmi-ai-display-1024x600-ips-touch-screen-wifi-6-support.html?idd=5"
     package: "/ja/packages/elecrow-boards/"
     guide: "https://dekiengine.github.io/docs/ja/guide-device-elecrow-crowpanel-advanced-9-p4.html"
 ---

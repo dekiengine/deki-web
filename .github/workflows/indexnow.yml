@@ -4,11 +4,19 @@
 # after it, waits until dekiengine.com/version.txt shows the push (or a later
 # commit), and submits the changed pages over IndexNow (tools/indexnow.py).
 # Run by hand, it submits every page.
+#
+# Publishing the store rebuilds the site with no push (the deploy hook), so
+# once an hour the store job looks at the store's catalog. When it changed and
+# the store page online shows it, the job builds the site with the catalog it
+# last saw and with the new one, and submits the pages that differ: apps
+# added, changed or removed.
 name: IndexNow
 
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: "17 * * * *"  # the store job, hourly
   workflow_dispatch:  # by hand: submits every page
 
 concurrency:
@@ -26,6 +34,7 @@ env:
 
 jobs:
   indexnow:
+    if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -57,6 +66,9 @@ jobs:
             exit 0
           fi
           git worktree add --detach "$RUNNER_TEMP/oldsrc" "$BEFORE"
+          # The same store catalog as the new build: a store change is the
+          # store job's to submit, not every push's.
+          cp data/store.json "$RUNNER_TEMP/oldsrc/data/store.json"
           cd "$RUNNER_TEMP/oldsrc"
           hugo --gc --minify --quiet -d "$RUNNER_TEMP/old" || {
             echo "The earlier commit does not build: every page will be submitted."
@@ -79,3 +91,83 @@ jobs:
 
       - name: Submit to IndexNow
         run: python3 tools/indexnow.py --old "$RUNNER_TEMP/old" --new "$RUNNER_TEMP/new"
+
+  store:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+        with:
+          fetch-depth: 0  # page dates come from git
+
+      - name: Read the store's catalog
+        id: catalog
+        run: |
+          node tools/store-catalog.mjs
+          echo "hash=$(sha256sum data/store.json | cut -c1-64)" >> "$GITHUB_OUTPUT"
+          echo "sequence=$(node -p 'require("./data/store.json").sequence')" >> "$GITHUB_OUTPUT"
+
+      # The catalog the last submission was for. An exact hit means nothing
+      # changed since.
+      - name: The catalog last submitted
+        id: last
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
+        with:
+          path: ${{ runner.temp }}/store-last
+          key: indexnow-store-${{ steps.catalog.outputs.hash }}
+          restore-keys: indexnow-store-
+
+      - name: Wait for the store page to show the catalog
+        id: live
+        if: steps.last.outputs.cache-hit != 'true'
+        env:
+          WANT: ${{ steps.catalog.outputs.sequence }}
+        run: |
+          # Minified, the page has the number without quotes.
+          for i in $(seq 1 30); do
+            live=$(curl -sf "https://dekiengine.com/store/?t=$(date +%s)" | grep -oE 'data-store-sequence="?[0-9]+' | head -1 | tr -dc '0-9' || true)
+            if [ -n "$live" ] && [ "$live" -ge "$WANT" ]; then
+              echo "The store page shows catalog $live"
+              echo "ready=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            echo "The store page shows catalog ${live:-unknown}, waiting for $WANT"
+            sleep 20
+          done
+          # The next hour tries again; nothing is saved, so nothing is missed.
+          echo "::warning::The store page did not show catalog $WANT within 10 minutes. Did the site's build after publishing fail?"
+
+      - name: Install Hugo
+        if: steps.live.outputs.ready == 'true'
+        run: |
+          curl -sSfL -o "$RUNNER_TEMP/hugo.tar.gz" "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.tar.gz"
+          echo "${HUGO_SHA256}  $RUNNER_TEMP/hugo.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/hugo.tar.gz" -C "$RUNNER_TEMP" hugo
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+
+      - name: Build the site with the last catalog and with the new one
+        if: steps.live.outputs.ready == 'true'
+        run: |
+          cp data/store.json "$RUNNER_TEMP/store-new.json"
+          hugo --gc --minify --quiet -d "$RUNNER_TEMP/new"
+          # With none saved yet, the last one is the catalog kept in git (no apps).
+          if [ -f "$RUNNER_TEMP/store-last/store.json" ]; then
+            cp "$RUNNER_TEMP/store-last/store.json" data/store.json
+          else
+            git checkout -- data/store.json
+          fi
+          hugo --gc --minify --quiet -d "$RUNNER_TEMP/old"
+          mkdir -p "$RUNNER_TEMP/store-last"
+          cp "$RUNNER_TEMP/store-new.json" "$RUNNER_TEMP/store-last/store.json"
+
+      - name: Submit to IndexNow
+        if: steps.live.outputs.ready == 'true'
+        run: python3 tools/indexnow.py --old "$RUNNER_TEMP/old" --new "$RUNNER_TEMP/new"
+
+      - name: Remember the catalog submitted
+        if: steps.live.outputs.ready == 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
+        with:
+          path: ${{ runner.temp }}/store-last
+          key: indexnow-store-${{ steps.catalog.outputs.hash }}

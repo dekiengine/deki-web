@@ -31,7 +31,8 @@
   {{ range $apps }}{{ if and (not $featured) .Params.app.screenshots }}{{ $featured = . }}{{ end }}{{ end }}
 {{ end }}
 
-<section class="shop-top">
+{{/* Which catalog this page was built from: the IndexNow workflow waits for it to go live. */}}
+<section class="shop-top" data-store-sequence="{{ site.Data.store.sequence | default 0 }}">
   <div class="shop-top-text">
     <h1 class="shop-title">{{ .Title }}</h1>
   </div>

@@ -42,7 +42,10 @@ jobs:
           "$RUNNER_TEMP/hugo" version
 
       - name: Build the site after the push
-        run: hugo --gc --minify --quiet -d "$RUNNER_TEMP/new"
+        run: |
+          # The store pages, from the store's live catalog, as the deploy makes them.
+          node tools/store-catalog.mjs
+          hugo --gc --minify --quiet -d "$RUNNER_TEMP/new"
 
       - name: Build the site before the push
         if: github.event_name == 'push'

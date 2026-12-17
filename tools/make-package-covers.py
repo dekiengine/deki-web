@@ -889,11 +889,74 @@ def art_other(d):
 
 # One drawing per package. A package with no entry gets the mark, which is a
 # placeholder loud enough to notice rather than a stand-in that passes.
+def art_camera(d):
+    """A camera module on its ribbon, and the picture it takes."""
+    for i in range(7):
+        d.line([(62 + i * 12, 190), (62 + i * 12, 290)], fill=GOLD if i in (0, 6) else LINE2, width=3)
+    d.rectangle([20, 40, 176, 196], fill=FILL, outline=LINE2, width=2)
+    for x, y in ((34, 54), (162, 54), (34, 182), (162, 182)):
+        d.ellipse([x - 6, y - 6, x + 6, y + 6], outline=LINE2, width=2)
+    for r, col in ((54, LINE2), (40, ACCENT_DIM), (22, ACCENT)):
+        d.ellipse([98 - r, 118 - r, 98 + r, 118 + r], outline=col, width=3)
+    d.ellipse([88, 108, 98, 118], fill=FG)
+    for y in (60, 176):
+        d.line([(190, 118 + (y - 118) * 0.3), (250, y)], fill=ACCENT_DIM, width=2)
+    d.rectangle([264, 30, 504, 206], fill=FILL, outline=LINE2, width=2)
+    d.ellipse([430, 54, 462, 86], outline=ACCENT, width=3)
+    curve(d, [(266, 176), (326, 104), (368, 152), (402, 118), (466, 186), (502, 162)], fill=ACCENT_DIM, width=3)
+    for x, y, sx, sy in ((254, 20, 1, 1), (514, 20, -1, 1), (254, 216, 1, -1), (514, 216, -1, -1)):
+        d.line([(x, y), (x + 26 * sx, y)], fill=ACCENT, width=3)
+        d.line([(x, y), (x, y + 26 * sy)], fill=ACCENT, width=3)
+
+
+# https://dekiengine.com as a QR code, made by deki-qr itself.
+QR_CODE = ("#######...#.#...#.#######",
+           "#.....#..#.#..##..#.....#",
+           "#.###.#.###.#.#.#.#.###.#",
+           "#.###.#.##...#....#.###.#",
+           "#.###.#.###.##..#.#.###.#",
+           "#.....#.##.######.#.....#",
+           "#######.#.#.#.#.#.#######",
+           "........#...#..#.........",
+           "#.#####..#..###...#####..",
+           "##.##..##..##...#..#...#.",
+           "....#.###.#.##.####..#.##",
+           ".#..##...#.#..#.####....#",
+           ".#.#..##.###.###.##.#.###",
+           "####.#...##.##..#..#.#.#.",
+           "#.....#.#....###...###.##",
+           "#.####..#.#.#.#.##.##...#",
+           "#.##..##....###.#####.#..",
+           "........#.#..#.##...##...",
+           "#######..####.#.#.#.#.###",
+           "#.....#.##.#..#.#...##...",
+           "#.###.#.####...######.###",
+           "#.###.#.##..##...##.#####",
+           "#.###.#.###..##......##.#",
+           "#.....#..##.##.##..###..#",
+           "#######.#...#.#..########")
+
+
+def art_qr(d):
+    """A code that works: it opens dekiengine.com."""
+    s, n = 11, len(QR_CODE)
+    # Readers need a light edge of four squares around it.
+    d.rectangle([0, 0, (n + 8) * s, (n + 8) * s], fill=FG)
+    for y, row in enumerate(QR_CODE):
+        for x, square in enumerate(row):
+            if square == "#":
+                eye = (x < 7 and y < 7) or (x >= n - 7 and y < 7) or (x < 7 and y >= n - 7)
+                # A little over its edge, so no light line shows between two.
+                d.rectangle([(x + 4) * s, (y + 4) * s, (x + 5) * s, (y + 5) * s],
+                            fill=(20, 82, 112) if eye else BG)
+
+
 ART = {
     "deki-2d": art_2d,
     "deki-3d": art_3d,
     "deki-audio": art_audio,
     "deki-ble": art_ble,
+    "deki-camera": art_camera,
     "deki-desktop-integration": art_desktop_integration,
     "deki-display": art_display,
     "deki-esp32-integration": art_esp32_integration,
@@ -912,6 +975,7 @@ ART = {
     "deki-physics-2d": art_physics_2d,
     "deki-nodegraph": art_nodegraph,
     "deki-particles": art_particles,
+    "deki-qr": art_qr,
     "deki-rendering": art_rendering,
     "deki-rtc": art_rtc,
     "deki-sdcard": art_sdcard,

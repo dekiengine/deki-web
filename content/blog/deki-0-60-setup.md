@@ -82,9 +82,23 @@ with the devices it runs on. Every app is reviewed before it is published,
 and apps of low quality are left out. No apps are published yet; developers
 can [send theirs](/store/developer/).
 
+## 0.60.1
+
+Out on 18 December, with two fixes:
+
+- **The LilyGO boards build again.** With 0.60.0 the T-Deck, T-Deck Plus and
+  T-Display S3 AMOLED stopped with an error about
+  `CONFIG_ESP_CONSOLE_UART_BAUDRATE`. deki-esp32-integration 0.60.1 fixes it.
+- **Typing in a text box on a desktop gives the letters you type:** Shift,
+  accented letters, and Japanese, Chinese or Korean through an input method.
+
+Builds for the boards were only checked at night. Now every change to the
+ESP32 or board packages builds firmware for real boards, and a release does
+not go out until every board builds.
+
 ## Before you update
 
-- **Update the editor to 0.60.0, then the packages** from **Package Manager →
+- **Update the editor to 0.60.1, then the packages** from **Package Manager →
   Updates**. 43 packages have a new version.
 - **Deki needs Git now.** The Setup screen helps you install it.
 - **Pixel Snap is on the camera,** no longer on each object. A scene that had

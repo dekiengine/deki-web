@@ -1,20 +1,20 @@
 {
   "assets": [
     {
-      "browser_download_url": "https://github.com/dekiengine/deki-editor/releases/download/0.60.0/DekiEditor-0.60.0-linux-x86_64.tar.gz",
-      "name": "DekiEditor-0.60.0-linux-x86_64.tar.gz",
-      "size": 160215719
+      "browser_download_url": "https://github.com/dekiengine/deki-editor/releases/download/0.60.1/DekiEditor-0.60.1-linux-x86_64.tar.gz",
+      "name": "DekiEditor-0.60.1-linux-x86_64.tar.gz",
+      "size": 160220052
     },
     {
-      "browser_download_url": "https://github.com/dekiengine/deki-editor/releases/download/0.60.0/DekiEditor-0.60.0-macos-arm64.tar.gz",
-      "name": "DekiEditor-0.60.0-macos-arm64.tar.gz",
-      "size": 221372906
+      "browser_download_url": "https://github.com/dekiengine/deki-editor/releases/download/0.60.1/DekiEditor-0.60.1-macos-arm64.tar.gz",
+      "name": "DekiEditor-0.60.1-macos-arm64.tar.gz",
+      "size": 221372841
     },
     {
-      "browser_download_url": "https://github.com/dekiengine/deki-editor/releases/download/0.60.0/DekiEditor-0.60.0-windows-x86_64.zip",
-      "name": "DekiEditor-0.60.0-windows-x86_64.zip",
-      "size": 232116838
+      "browser_download_url": "https://github.com/dekiengine/deki-editor/releases/download/0.60.1/DekiEditor-0.60.1-windows-x86_64.zip",
+      "name": "DekiEditor-0.60.1-windows-x86_64.zip",
+      "size": 232122437
     }
   ],
-  "tag_name": "0.60.0"
+  "tag_name": "0.60.1"
 }

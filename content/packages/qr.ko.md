@@ -5,7 +5,6 @@ slug: "qr"
 category: "data"
 summary: "QR 코드: 카메라 등의 화면에서 읽고, 텍스트로 만듭니다. 모든 플랫폼에서 실행됩니다."
 repo: "https://github.com/dekiengine/deki-qr"
-status: "0.70에서 제공 예정"
 cover: "/img/packages/qr.png"
 ---
 `deki-qr`는 화면에서 QR 코드를 읽고, 텍스트로 QR 코드를 만듭니다. 모든 것이 이 패키지 안에 있고 외부 라이브러리나 드라이버가 없어 모든 플랫폼에서 실행됩니다.
@@ -16,6 +15,6 @@ cover: "/img/packages/qr.png"
 
 버전 1부터 40까지와 네 가지 오류 정정 수준을 모두 지원하며, 숫자, 대문자, 바이트를 다룹니다. 한자 모드와 Micro QR은 지원하지 않습니다.
 
-패키지 매니저에는 Deki 0.70과 함께 추가됩니다. 소스와 README는 이미 [GitHub](https://github.com/dekiengine/deki-qr)에 있습니다.
+Deki 0.70부터 패키지 매니저에 있습니다. 소스와 README는 [GitHub](https://github.com/dekiengine/deki-qr)에 있습니다.
 
 QR Code는 DENSO WAVE INCORPORATED의 등록 상표입니다.

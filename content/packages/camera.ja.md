@@ -5,7 +5,6 @@ slug: "camera"
 category: "peripheral"
 summary: "カメラのインターフェース。オン、オフ、そして最新の画像。ドライバーはボードのプラットフォームパッケージが提供します。"
 repo: "https://github.com/dekiengine/deki-camera"
-status: "0.70 で提供予定"
 chip: "SC2336"
 bus: "MIPI-CSI"
 cover: "/img/packages/camera.png"
@@ -18,4 +17,4 @@ cover: "/img/packages/camera.png"
 
 ドライバーはボードのプラットフォームパッケージに含まれます。最初の対応は `deki-esp32-integration` の ESP32-P4 向けで、SC2336 センサーを 1024x600、毎秒 30 枚で使います。Elecrow のカメラモジュールを付けた [CrowPanel Advanced 9"](/ja/packages/elecrow-boards/) がその例です。
 
-パッケージマネージャーには Deki 0.70 で加わります。ソースと README はすでに [GitHub](https://github.com/dekiengine/deki-camera) にあります。
+Deki 0.70 からパッケージマネージャーにあります。ソースと README は [GitHub](https://github.com/dekiengine/deki-camera) にあります。

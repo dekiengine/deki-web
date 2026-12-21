@@ -5,7 +5,6 @@ slug: "camera"
 category: "peripheral"
 summary: "Camera interface: on, off and the newest picture. The board's platform package brings the driver."
 repo: "https://github.com/dekiengine/deki-camera"
-status: "coming in 0.70"
 chip: "SC2336"
 bus: "MIPI-CSI"
 cover: "/img/packages/camera.png"
@@ -18,5 +17,5 @@ The camera takes pictures only between `Start()` and `Stop()`, and the package k
 
 The driver comes from the board's platform package. The first is for the ESP32-P4, in `deki-esp32-integration`: the SC2336 sensor at 1024x600 and 30 pictures a second, as on the [CrowPanel Advanced 9"](/packages/elecrow-boards/) with Elecrow's camera module.
 
-It comes to the Package Manager with Deki 0.70. The source and its README are on
-[GitHub](https://github.com/dekiengine/deki-camera) already.
+It is in the Package Manager since Deki 0.70. The source and its README are on
+[GitHub](https://github.com/dekiengine/deki-camera).

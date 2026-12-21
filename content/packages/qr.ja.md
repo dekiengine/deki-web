@@ -5,7 +5,6 @@ slug: "qr"
 category: "data"
 summary: "QR コード。カメラなどの画像から読み取り、テキストから作成します。すべてのプラットフォームで動作します。"
 repo: "https://github.com/dekiengine/deki-qr"
-status: "0.70 で提供予定"
 cover: "/img/packages/qr.png"
 ---
 `deki-qr` は、画像から QR コードを読み取り、テキストから QR コードを作成します。すべてがこのパッケージに入っていて、外部ライブラリもドライバーも使わないため、どのプラットフォームでも動作します。
@@ -16,6 +15,6 @@ cover: "/img/packages/qr.png"
 
 バージョン 1 から 40 と 4 段階すべての誤り訂正レベルに対応し、数字、英大文字、バイトを扱えます。漢字モードとマイクロ QR には対応していません。
 
-パッケージマネージャーには Deki 0.70 で加わります。ソースと README はすでに [GitHub](https://github.com/dekiengine/deki-qr) にあります。
+Deki 0.70 からパッケージマネージャーにあります。ソースと README は [GitHub](https://github.com/dekiengine/deki-qr) にあります。
 
 QR コードは株式会社デンソーウェーブの登録商標です。

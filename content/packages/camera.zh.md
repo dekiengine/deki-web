@@ -5,7 +5,6 @@ slug: "camera"
 category: "peripheral"
 summary: "摄像头接口：开启、关闭和最新画面。驱动由开发板的平台包提供。"
 repo: "https://github.com/dekiengine/deki-camera"
-status: "将随 0.70 推出"
 chip: "SC2336"
 bus: "MIPI-CSI"
 cover: "/img/packages/camera.png"
@@ -18,4 +17,4 @@ cover: "/img/packages/camera.png"
 
 驱动来自开发板的平台包。第一个驱动面向 ESP32-P4，位于 `deki-esp32-integration`：SC2336 传感器，1024x600，每秒 30 帧，例如装有 Elecrow 摄像头模块的 [CrowPanel Advanced 9"](/zh/packages/elecrow-boards/)。
 
-它将随 Deki 0.70 进入包管理器。源码及其 README 已经在 [GitHub](https://github.com/dekiengine/deki-camera) 上。
+它从 Deki 0.70 起就在包管理器里。源码及其 README 在 [GitHub](https://github.com/dekiengine/deki-camera) 上。

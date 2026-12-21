@@ -5,7 +5,6 @@ slug: "camera"
 category: "peripheral"
 summary: "카메라 인터페이스: 켜기, 끄기, 그리고 최신 화면. 드라이버는 보드의 플랫폼 패키지가 제공합니다."
 repo: "https://github.com/dekiengine/deki-camera"
-status: "0.70에서 제공 예정"
 chip: "SC2336"
 bus: "MIPI-CSI"
 cover: "/img/packages/camera.png"
@@ -18,4 +17,4 @@ cover: "/img/packages/camera.png"
 
 드라이버는 보드의 플랫폼 패키지에 들어 있습니다. 첫 드라이버는 `deki-esp32-integration`의 ESP32-P4용으로, SC2336 센서를 1024x600, 초당 30장으로 사용합니다. Elecrow의 카메라 모듈을 단 [CrowPanel Advanced 9"](/ko/packages/elecrow-boards/)가 그 예입니다.
 
-패키지 매니저에는 Deki 0.70과 함께 추가됩니다. 소스와 README는 이미 [GitHub](https://github.com/dekiengine/deki-camera)에 있습니다.
+Deki 0.70부터 패키지 매니저에 있습니다. 소스와 README는 [GitHub](https://github.com/dekiengine/deki-camera)에 있습니다.

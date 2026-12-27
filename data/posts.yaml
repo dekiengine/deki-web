@@ -63,6 +63,13 @@ elecrow:
     text: "A home IoT demo on the 9-inch CrowPanel. The 1024x600 screen is drawn in bands of 20 rows: 55 fps on one core, 60 fps on both."
     date: 2026-11-20
 
+heltec:
+  - where: YouTube
+    title: "Deki Engine on the Heltec T190: Meshtastic Mesh Radar + T-Deck Chat"
+    url: https://www.youtube.com/shorts/COoRheENYwQ
+    text: "A Meshtastic mesh radar on the Vision Master T190, with chat sent from a LilyGO T-Deck, both made with Deki."
+    date: 2026-12-27
+
 lilygo:
   - where: YouTube
     title: "Deki Engine on the T-Deck Plus: Deki Store in Tactility OS"

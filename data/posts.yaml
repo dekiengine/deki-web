@@ -42,6 +42,16 @@ clockworkpi:
     date: 2026-11-25
 
 elecrow:
+  - where: Hackster
+    title: "Home Assistant Panel | Deki Engine on Elecrow 9\" ESP32-P4"
+    url: https://www.hackster.io/devkirbyrawr/home-assistant-panel-deki-engine-on-elecrow-9-esp32-p4-8b3001
+    text: "A touch panel for Home Assistant, running on the Elecrow CrowPanel Advanced 9\" (ESP32-P4) with Deki Engine."
+    date: 2026-12-27
+  - where: YouTube
+    title: "Home Assistant panel on the Elecrow CrowPanel 9\" ESP32-P4 | Deki Engine"
+    url: https://www.youtube.com/shorts/7cxdGIcXl3I
+    text: "A Home Assistant panel on the 9-inch CrowPanel Advanced, made with Deki."
+    date: 2026-12-26
   - where: YouTube
     title: "Deki Engine on the Elecrow CrowPanel Advance 9\" (ESP32-P4)"
     url: https://www.youtube.com/shorts/5KNenPG4RKQ

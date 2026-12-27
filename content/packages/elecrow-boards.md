@@ -11,6 +11,12 @@ depends:
   - deki-esp32-integration
   - deki-display
   - deki-input
+  - deki-i2c
+  - deki-gpio
+  - deki-sdcard
+  - deki-audio
+  - deki-i2s
+  - deki-camera
 cover: "/img/packages/elecrow-boards.png"
 ---
 Install the package and the board appears in the Build panel. Choosing it copies it into your project with a boot scene that brings the screen and touch up. The copy is yours to edit, and the Build panel says when the package has an update for it.
@@ -23,4 +29,4 @@ The ESP32-P4 runs at 360 MHz with 32 MB of PSRAM. The game draws strips in inter
 
 WiFi comes from the board's ESP32-C6 over SDIO. A game that uses `deki-wifi` gets Espressif's `esp_hosted` built in, and works with the firmware the C6 ships with.
 
-Not set up yet: the SD card, audio, Bluetooth and the battery. Pins, timing and the panel's start-up come from Elecrow's own examples. Details are in the [README](https://github.com/dekiengine/deki-elecrow-boards#readme).
+The SD card (`deki-sdcard`), the speaker (`deki-audio`) and the camera module Elecrow sells for the board (`deki-camera`) work too. Not set up yet: the microphone, Bluetooth, the wireless module slot and the battery. Pins, timing and the panel's start-up come from Elecrow's own examples. Details are in the [README](https://github.com/dekiengine/deki-elecrow-boards#readme).

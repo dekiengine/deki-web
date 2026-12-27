@@ -11,6 +11,12 @@ depends:
   - deki-esp32-integration
   - deki-display
   - deki-input
+  - deki-i2c
+  - deki-gpio
+  - deki-sdcard
+  - deki-audio
+  - deki-i2s
+  - deki-camera
 cover: "/img/packages/elecrow-boards.png"
 ---
 パッケージをインストールすると、ビルドパネルにボードが表示されます。ボードを選ぶと、画面とタッチを立ち上げるブートシーンと一緒にプロジェクトへコピーされます。コピーは自由に編集でき、パッケージにそのボードの更新があるとビルドパネルが知らせます。
@@ -23,4 +29,4 @@ ESP32-P4 は 360 MHz で動き、32 MB の PSRAM を持ちます。ゲームは�
 
 WiFi はボードの ESP32-C6 から SDIO 経由で使います。`deki-wifi` を使うゲームには Espressif の `esp_hosted` が組み込まれ、C6 に出荷時から入っているファームウェアのままで動きます。
 
-まだ設定していないのは、SD カード、オーディオ、Bluetooth、バッテリーです。ピン、タイミング、パネルの起動手順は Elecrow 自身のサンプルに基づいています。詳しくは [README](https://github.com/dekiengine/deki-elecrow-boards#readme) を参照してください。
+SD カード（`deki-sdcard`）、スピーカー（`deki-audio`）、Elecrow が販売しているカメラモジュール（`deki-camera`）も動きます。まだ設定していないのは、マイク、Bluetooth、無線モジュールのスロット、バッテリーです。ピン、タイミング、パネルの起動手順は Elecrow 自身のサンプルに基づいています。詳しくは [README](https://github.com/dekiengine/deki-elecrow-boards#readme) を参照してください。

@@ -1016,6 +1016,7 @@ BRANDS = {
     "deki-anbernic-boards": ("anbernic-logo.png", 600),
     "deki-clockworkpi-boards": ("clockworkpi-logo.png", 560),
     "deki-elecrow-boards": ("elecrow-logo.png", 600),
+    "deki-heltec-boards": ("heltec-logo.png", 480),
 }
 
 # Lines in a mark too faint to trace (thinner than a pixel, half transparent),

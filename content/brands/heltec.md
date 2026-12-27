@@ -17,6 +17,7 @@ devices:
     specs: ["170x320", "ESP32-S3", "Backlight", "Buttons", "LoRa"]
     store: "https://heltec.org/?p=87485"
     package: "/packages/heltec-boards/"
+    guide: "https://dekiengine.github.io/docs/guide-device-heltec-vision-master-t190.html"
     links:
       - name: "A Meshtastic mesh radar on it, in a video"
         url: "https://youtube.com/shorts/COoRheENYwQ"

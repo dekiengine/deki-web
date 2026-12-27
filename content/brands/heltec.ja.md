@@ -17,6 +17,7 @@ devices:
     specs: ["170x320", "ESP32-S3", "バックライト", "ボタン", "LoRa"]
     store: "https://heltec.org/?p=87485"
     package: "/ja/packages/heltec-boards/"
+    guide: "https://dekiengine.github.io/docs/ja/guide-device-heltec-vision-master-t190.html"
     links:
       - name: "Meshtastic のメッシュレーダーを動かした動画"
         url: "https://youtube.com/shorts/COoRheENYwQ"

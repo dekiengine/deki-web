@@ -17,6 +17,7 @@ devices:
     specs: ["170x320", "ESP32-S3", "背光", "按键", "LoRa"]
     store: "https://heltec.org/?p=87485"
     package: "/zh/packages/heltec-boards/"
+    guide: "https://dekiengine.github.io/docs/zh/guide-device-heltec-vision-master-t190.html"
     links:
       - name: "在它上面运行 Meshtastic 网状雷达的视频"
         url: "https://youtube.com/shorts/COoRheENYwQ"

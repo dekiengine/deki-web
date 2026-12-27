@@ -52,8 +52,11 @@ jobs:
 
       - name: Build the site after the push
         run: |
-          # The store pages, from the store's live catalog, as the deploy makes them.
-          node tools/store-catalog.mjs
+          # The store pages, from the store's live catalog, as the deploy makes
+          # them. Cloudflare can refuse GitHub's machines (403): then both
+          # builds use the catalog kept in git, so the store never stops the
+          # other pages from being submitted.
+          node tools/store-catalog.mjs || echo "::warning::The store's catalog could not be read. The store pages are compared with the catalog kept in git."
           hugo --gc --minify --quiet -d "$RUNNER_TEMP/new"
 
       - name: Build the site before the push
@@ -101,10 +104,16 @@ jobs:
         with:
           fetch-depth: 0  # page dates come from git
 
+      # A store that cannot be read is skipped, not taken as empty: that would
+      # submit every app's page as removed. The next hour tries again.
       - name: Read the store's catalog
         id: catalog
         run: |
-          node tools/store-catalog.mjs
+          if ! node tools/store-catalog.mjs; then
+            echo "::warning::The store's catalog could not be read, so nothing was compared or submitted."
+            exit 0
+          fi
+          echo "read=true" >> "$GITHUB_OUTPUT"
           echo "hash=$(sha256sum data/store.json | cut -c1-64)" >> "$GITHUB_OUTPUT"
           echo "sequence=$(node -p 'require("./data/store.json").sequence')" >> "$GITHUB_OUTPUT"
 
@@ -112,6 +121,7 @@ jobs:
       # changed since.
       - name: The catalog last submitted
         id: last
+        if: steps.catalog.outputs.read == 'true'
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
         with:
           path: ${{ runner.temp }}/store-last
@@ -120,7 +130,7 @@ jobs:
 
       - name: Wait for the store page to show the catalog
         id: live
-        if: steps.last.outputs.cache-hit != 'true'
+        if: steps.catalog.outputs.read == 'true' && steps.last.outputs.cache-hit != 'true'
         env:
           WANT: ${{ steps.catalog.outputs.sequence }}
         run: |

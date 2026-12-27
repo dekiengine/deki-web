@@ -3,6 +3,7 @@ title: "deki-esp32-integration"
 card: "ESP32에서 Deki를: SD 카드, 파일, 시리얼."
 slug: "esp32-integration"
 category: "platform"
+chip: "ESP32-S3, ESP32-P4"
 summary: "ESP32 플랫폼 HAL: ESP-IDF SDMMC를 통한 SD 카드, FATFS 파일 시스템, 시리얼 명령, 메모리 및 파일 시스템 설정."
 repo: "https://github.com/dekiengine/deki-esp32-integration"
 depends:

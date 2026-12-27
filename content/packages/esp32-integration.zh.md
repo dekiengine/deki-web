@@ -3,6 +3,7 @@ title: "deki-esp32-integration"
 card: "在 ESP32 上运行 Deki：SD 卡、文件和串口。"
 slug: "esp32-integration"
 category: "platform"
+chip: "ESP32-S3, ESP32-P4"
 summary: "ESP32 平台 HAL：通过 ESP-IDF SDMMC 使用 SD 卡、FATFS 文件系统、串口命令，以及内存和文件系统的设置。"
 repo: "https://github.com/dekiengine/deki-esp32-integration"
 depends:

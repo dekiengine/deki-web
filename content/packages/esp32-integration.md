@@ -3,6 +3,7 @@ title: "deki-esp32-integration"
 card: "Run Deki on the ESP32: SD card, files and serial."
 slug: "esp32-integration"
 category: "platform"
+chip: "ESP32-S3, ESP32-P4"
 summary: "ESP32 platform HAL: SD card via ESP-IDF SDMMC, FATFS filesystem, serial commands, memory and filesystem setup."
 repo: "https://github.com/dekiengine/deki-esp32-integration"
 depends:

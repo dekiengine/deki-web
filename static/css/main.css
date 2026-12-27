@@ -1536,6 +1536,14 @@ footer.site-footer a:hover { color: var(--accent); border-bottom-color: var(--ac
   text-transform: uppercase;
 }
 
+/* The packages page's search and filters: the store's bar, in the page's column. */
+.catalog-bar { margin-top: 40px; border: 1px solid var(--line); }
+/* The two filters share the row, and wrap where their names do not fit. */
+.catalog-bar .shop-filters { flex: 1 1 280px; }
+.shop-bar.catalog-bar select { flex: 1 1 160px; min-width: 0; }
+.catalog-group[hidden], .catalog-card[hidden], .catalog-none[hidden] { display: none; }
+.catalog-none { margin: 40px 0 0; font-family: var(--mono); font-size: 13px; color: var(--dim); }
+
 /* ──────────────────────────── BLOG ──────────────────────────── */
 /* Posts are a numbered log, not cards: date on the left like a changelog,
    title and summary on the right. Same hairline rows as the rest of the site. */

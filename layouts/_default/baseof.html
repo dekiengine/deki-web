@@ -118,6 +118,8 @@
      markup until it runs, so a failed or blocked load leaves every link in
      place rather than behind a button that does nothing. */}}
 <script src="/js/nav.js" defer></script>
+{{/* Search and filters on the packages page. */}}
+{{ if and (eq .Section "packages") .IsSection }}<script src="/js/packages.js" defer></script>{{ end }}
 
 {{/* Plays the hero device screen. Deferred: without it the canvas still shows
      frame 0 via its CSS background, so nothing is missing, just still. */}}

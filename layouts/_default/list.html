@@ -105,13 +105,48 @@
       {{ $cards = $current | append $deprecated }}
       {{ $groups = $groups | append (dict "key" "deprecated" "label" (T "group_deprecated")) }}
 
+      {{/* The bar: a search, the kind of package and the chip it is for.
+           packages.js shows it and does the finding; without JavaScript
+           every package stays listed. The chips are the boards' own, from
+           the platform packages. */}}
+      {{ $chips := slice }}
+      {{ range where $cards "category" "platform" }}
+        {{ range split (replaceRE `、` "," (.chip | default "")) "," }}
+          {{ $c := trim . " " }}
+          {{ if and $c (not (in $chips $c)) }}{{ $chips = $chips | append $c }}{{ end }}
+        {{ end }}
+      {{ end }}
+      <div class="shop-bar catalog-bar" data-catalog-tools hidden>
+        <label class="shop-search">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="search" data-catalog-search placeholder="{{ T "packages_search" }}" aria-label="{{ T "packages_search" }}" autocomplete="off" spellcheck="false">
+        </label>
+        <div class="shop-filters">
+          <select data-catalog-category aria-label="{{ T "packages_all_kinds" }}">
+            <option value="">{{ T "packages_all_kinds" }}</option>
+            {{ range $groups }}
+              {{ if where $cards "category" .key }}<option value="{{ .key }}">{{ .label | safeHTML }}</option>{{ end }}
+            {{ end }}
+          </select>
+          {{ with $chips }}
+          <select data-catalog-chip aria-label="{{ T "packages_all_chips" }}">
+            <option value="">{{ T "packages_all_chips" }}</option>
+            {{ range sort . }}<option value="{{ . }}">{{ . }}</option>{{ end }}
+          </select>
+          {{ end }}
+        </div>
+      </div>
+      <p class="catalog-none" data-catalog-none hidden>{{ T "packages_none" }}</p>
+
       {{ range $groups }}
         {{ $in := where $cards "category" .key }}
         {{ if $in }}
+          <div class="catalog-group" data-catalog-group="{{ .key }}">
           <h2 class="catalog-heading">{{ .label | safeHTML }}</h2>
           <div class="catalog-grid">
             {{ range $in }}
-              <a class="catalog-card" href="{{ .href }}">
+              <a class="catalog-card" href="{{ .href }}" data-chip="{{ .chip }}"
+                 data-search="{{ lower (delimit (slice .id (.summary | default "") (.chip | default "") (.bus | default "")) " ") }}">
                 {{ with .cover }}<img class="card-cover" src="{{ . }}" alt="" width="720" height="480" loading="lazy">{{ end }}
                 <span class="card-body">
                   <span class="card-title">{{ .id }}</span>
@@ -123,6 +158,7 @@
                 </span>
               </a>
             {{ end }}
+          </div>
           </div>
         {{ end }}
       {{ end }}

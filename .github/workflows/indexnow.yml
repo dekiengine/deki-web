@@ -81,7 +81,7 @@ jobs:
       - name: Wait for the deploy
         run: |
           for i in $(seq 1 60); do
-            live=$(curl -sf "https://dekiengine.com/version.txt?t=$(date +%s)" | tr -d '[:space:]' || true)
+            live=$(curl -sf -A "deki-web-indexnow/1" "https://dekiengine.com/version.txt?t=$(date +%s)" | tr -d '[:space:]' || true)
             if [ "$live" = "$GITHUB_SHA" ] || { [ -n "$live" ] && git merge-base --is-ancestor "$GITHUB_SHA" "$live" 2>/dev/null; }; then
               echo "Live: $live"
               exit 0
@@ -136,7 +136,7 @@ jobs:
         run: |
           # Minified, the page has the number without quotes.
           for i in $(seq 1 30); do
-            live=$(curl -sf "https://dekiengine.com/store/?t=$(date +%s)" | grep -oE 'data-store-sequence="?[0-9]+' | head -1 | tr -dc '0-9' || true)
+            live=$(curl -sf -A "deki-web-indexnow/1" "https://dekiengine.com/store/?t=$(date +%s)" | grep -oE 'data-store-sequence="?[0-9]+' | head -1 | tr -dc '0-9' || true)
             if [ -n "$live" ] && [ "$live" -ge "$WANT" ]; then
               echo "The store page shows catalog $live"
               echo "ready=true" >> "$GITHUB_OUTPUT"

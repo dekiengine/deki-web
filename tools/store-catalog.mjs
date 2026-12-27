@@ -24,6 +24,9 @@ const STORE = 'https://store.dekiengine.com';
 const CATALOG_DOMAIN = 'deki-store catalog v1\n';
 const SIGNATURE_HEADER = 'deki-store-signature 1';
 const MAX_CATALOG_BYTES = 512 * 1024;
+// Our own name: Cloudflare refuses some tools' default names (Python's, with
+// a 403) on the store, so this does not rely on Node's.
+const USER_AGENT = 'deki-web-build/1';
 const EMPTY = '{\n  "format": 1,\n  "sequence": 0,\n  "apps": [],\n  "pulled": []\n}\n';
 
 export class CatalogError extends Error {}
@@ -82,7 +85,7 @@ export function checkCatalog(catalogBytes, signatureText, keys) {
 async function download(url, limit) {
   let answer;
   try {
-    answer = await fetch(url, { signal: AbortSignal.timeout(30000), headers: { 'Cache-Control': 'no-cache' } });
+    answer = await fetch(url, { signal: AbortSignal.timeout(30000), headers: { 'Cache-Control': 'no-cache', 'User-Agent': USER_AGENT } });
   } catch (error) {
     throw new CatalogError(`${url} could not be reached (${error.cause?.code || error.message})`);
   }

@@ -28,6 +28,8 @@ import urllib.request
 
 SITE = "https://dekiengine.com"
 ENDPOINT = "https://api.indexnow.org/indexnow"
+# Our own name, not Python's (Python-urllib/...), which Cloudflare refuses.
+USER_AGENT = "deki-web-indexnow/1"
 KEY_RE = re.compile(r"^[0-9a-f]{32}$")
 BATCH = 10000  # IndexNow's limit per request
 RETRIES = 15
@@ -84,7 +86,8 @@ def submit(urls: list, key: str) -> None:
             "urlList": urls[i:i + BATCH],
         }).encode()
         req = urllib.request.Request(ENDPOINT, data=body, method="POST",
-                                     headers={"Content-Type": "application/json; charset=utf-8"})
+                                     headers={"Content-Type": "application/json; charset=utf-8",
+                                              "User-Agent": USER_AGENT})
         # A new key is checked by fetching it from the site, which takes a few
         # minutes; until then IndexNow answers 403 SiteVerificationNotCompleted.
         for attempt in range(1, RETRIES + 1):

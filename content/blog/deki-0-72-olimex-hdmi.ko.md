@@ -20,9 +20,9 @@ coverAlt: "어두운 화면에 표시된 Olimex ESP32-P4-PC 지도. 가운데 ES
 - **부품을 클릭하면** 실제 배선이 그 부품에서 퍼져 나가며 빛납니다. 접지는 초록색입니다.
 - **구리층을** 한 층씩 볼 수 있습니다.
 
-1280x720, 24비트 색상에서 60fps로 움직입니다. 프로세서의 배선을 모두 밝히는 데는 1초가 채 걸리지 않고, 그동안은 약 38fps입니다. 아직 내려받을 수는 없습니다.
+1280x720, 24비트 색상에서 60fps로 움직입니다. 프로세서의 배선을 모두 밝히는 데는 1초가 채 걸리지 않고, 그동안은 약 38fps입니다. 프로젝트 전체는 [GitHub](https://github.com/dekiengine/olimex-board-explorer)에 있습니다.
 
-{{< shot src="/img/news/olimex-copper.png" alt="ESP32-P4-PC의 구리층 네 개를 빨간색과 파란색으로 보여 주는 화면. 층마다 켜고 끄는 버튼이 있다" >}}보드의 구리층. [Olimex 설계 파일](https://github.com/OLIMEX/ESP32-P4-PC)(MIT)에서 가져왔습니다.{{< /shot >}}
+{{< shot src="/img/news/olimex-copper.png" alt="ESP32-P4-PC의 구리층 네 개를 빨간색과 파란색으로 보여 주는 화면. 층마다 켜고 끄는 버튼이 있다" >}}보드의 구리층. [Olimex 설계 파일](https://github.com/OLIMEX/ESP32-P4-PC)(CERN-OHL-S)에서 가져왔습니다.{{< /shot >}}
 
 ## 쓸 수 있는 것
 

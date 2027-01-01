@@ -6,8 +6,8 @@ date: 2027-01-01T03:20:00+01:00
 draft: false
 author: "Jai"
 summary: "Olimex ESP32-P4-PC가 빌드 대상에 추가되었습니다. HDMI 화면, USB 키보드와 마우스, 소리, 이더넷을 지원합니다. 24비트 화면에서 모든 이미지 형식이 빠르게 그려지고, 마우스 휠로 목록을 스크롤할 수 있습니다."
-cover: "/img/news/olimex-explorer.png"
-coverAlt: "어두운 화면에 표시된 Olimex ESP32-P4-PC 지도. 가운데 ESP32-P4의 배선이 파란색, 주황색, 초록색으로 빛나고, 옆 패널에 연결된 부품이 나열되어 있다."
+cover: "/img/olimex-explorer-board.png"
+coverAlt: "어두운 화면에 전체가 그려진 Olimex ESP32-P4-PC. 커넥터와 칩이 있는 빨간 보드와, 프로세서부터 접지까지 항목을 고르는 패널."
 ---
 
 지금까지 Deki는 화면이 달린 보드에서 돌아갔습니다. **[Olimex ESP32-P4-PC](https://www.olimex.com/Products/IoT/ESP32-P4/ESP32-P4-PC/open-source-hardware)** 는 다릅니다. PC처럼 모니터, 키보드, 마우스를 꽂아서 씁니다. ESP32-P4를 얹은 오픈 하드웨어 보드이고, 이번 릴리스부터 빌드 대상으로 고를 수 있습니다.

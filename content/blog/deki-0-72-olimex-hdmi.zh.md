@@ -6,8 +6,8 @@ date: 2027-01-01T03:20:00+01:00
 draft: false
 author: "Jai"
 summary: "Olimex ESP32-P4-PC 成为新的构建目标，支持 HDMI 画面、USB 键盘和鼠标、声音和以太网。在 24 位屏幕上，各种格式的图片都能快速绘制，鼠标滚轮也可以滚动列表。"
-cover: "/img/news/olimex-explorer.png"
-coverAlt: "深色屏幕上的 Olimex ESP32-P4-PC 地图：中间的 ESP32-P4 的线路亮起蓝色、橙色和绿色，旁边的面板列出它连接的部件。"
+cover: "/img/olimex-explorer-board.png"
+coverAlt: "深色屏幕上完整绘制的 Olimex ESP32-P4-PC：红色电路板上的接口和芯片，旁边是可选主题的面板，从处理器到接地。"
 ---
 
 以前，Deki 运行在自带屏幕的开发板上。**[Olimex ESP32-P4-PC](https://www.olimex.com/Products/IoT/ESP32-P4/ESP32-P4-PC/open-source-hardware)** 不一样：像电脑一样，接上显示器、键盘和鼠标就能用。它是一块搭载 ESP32-P4 的开源硬件开发板，从这个版本起可以作为构建目标。

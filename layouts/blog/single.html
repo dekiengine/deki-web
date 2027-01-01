@@ -25,7 +25,7 @@
          nothing. */}}
     {{ with .Params.cover }}
       <figure class="post-cover">
-        <img src="{{ . }}" alt="{{ $.Params.coverAlt | default "" }}" loading="lazy">
+        <img src="{{ partial "web-image.html" (dict "src" . "width" 1600) }}" alt="{{ $.Params.coverAlt | default "" }}" loading="lazy">
         {{/* coverCredit: who made what the picture shows, as markdown, on a
              strip joined to its bottom edge. */}}
         {{ with $.Params.coverCredit }}<figcaption class="post-credit">{{ . | markdownify }}</figcaption>{{ end }}

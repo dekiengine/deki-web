@@ -147,7 +147,7 @@
             {{ range $in }}
               <a class="catalog-card" href="{{ .href }}" data-chip="{{ .chip }}"
                  data-search="{{ lower (delimit (slice .id (.summary | default "") (.chip | default "") (.bus | default "")) " ") }}">
-                {{ with .cover }}<img class="card-cover" src="{{ . }}" alt="" width="720" height="480" loading="lazy">{{ end }}
+                {{ with .cover }}<img class="card-cover" src="{{ partial "web-image.html" (dict "src" . "width" 900) }}" alt="" width="720" height="480" loading="lazy">{{ end }}
                 <span class="card-body">
                   <span class="card-title">{{ .id }}</span>
                   <span class="card-summary">{{ .summary }}</span>

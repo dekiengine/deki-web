@@ -17,3 +17,14 @@
 /zh/store/developer/*
   Content-Security-Policy: frame-ancestors 'none'
   X-Frame-Options: DENY
+
+# The playable demos' files. Cloudflare compresses by type, and not a type it
+# does not know: as plain text, Tiny Farm's data is 73 KB to fetch and not
+# 1.3 MB. The game reads the bytes and never the type.
+/play/:game/index.data
+  Content-Type: text/plain
+
+# A picture changes its name when it changes, or nearly never changes: a
+# browser may keep one for a day without asking again.
+/img/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800

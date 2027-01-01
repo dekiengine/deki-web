@@ -18,6 +18,18 @@
   (function () {
     var root = document.getElementById("{{ $id }}");
     var button = root.querySelector(".play-game-button");
+    // The game's files start to load when the pointer or the focus reaches the
+    // button, so less of them is left to wait for after the click.
+    var warm = function () {
+      ["index.js", "index.wasm", "index.data"].forEach(function (name) {
+        var link = document.createElement("link");
+        link.rel = "prefetch";
+        link.href = "{{ .src }}" + name;
+        document.head.appendChild(link);
+      });
+    };
+    button.addEventListener("pointerenter", warm, { once: true });
+    button.addEventListener("focus", warm, { once: true });
     button.addEventListener("click", function () {
       var screen = root.querySelector(".play-game-screen");
       var frame = document.createElement("iframe");

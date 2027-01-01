@@ -24,7 +24,7 @@
     {{ range .Params.devices }}
     <article class="device-card">
       <div class="device-shot">
-        {{ with .image }}<img src="{{ . }}" alt="{{ $.Title }} {{ $name }}" loading="lazy">{{ else }}<span class="device-shot-empty">{{ $name }}</span>{{ end }}
+        {{ with .image }}<img src="{{ partial "web-image.html" (dict "src" . "width" 900) }}" alt="{{ $.Title }} {{ $name }}" loading="lazy">{{ else }}<span class="device-shot-empty">{{ $name }}</span>{{ end }}
       </div>
       <div class="device-body">
         <span class="device-status{{ if eq .status "works" }} is-works{{ end }}">{{ if eq .status "works" }}{{ T "device_works" }}{{ else }}{{ T "device_soon" }}{{ end }}</span>

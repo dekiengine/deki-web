@@ -1,0 +1,18 @@
+{{/* The address to show a picture of the site's own from: the same picture as
+     WebP, and no wider than "width" when that is given, made when the site is
+     built. A photo or a screenshot is a fifth to a tenth of its PNG that way.
+     Gives back the address it got when the picture is somewhere else, is
+     moving or a drawing (gif, svg), or would not get smaller.
+
+       <img src="{{ partial "web-image.html" (dict "src" .cover "width" 800) }}"> */}}
+{{ $src := .src }}
+{{ $out := $src }}
+{{ if and (hasPrefix $src "/img/") (in (slice ".png" ".jpg" ".jpeg") (path.Ext $src)) }}
+  {{ with $img := resources.Get (strings.TrimPrefix "/" $src) }}
+    {{ $how := "webp q88" }}
+    {{ with $.width }}{{ if gt $img.Width . }}{{ $how = printf "resize %dx webp q88" . }}{{ end }}{{ end }}
+    {{ $made := .Process $how }}
+    {{ if lt (len $made.Content) (len .Content) }}{{ $out = $made.RelPermalink }}{{ end }}
+  {{ end }}
+{{ end }}
+{{ return $out }}

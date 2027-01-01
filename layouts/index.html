@@ -36,11 +36,15 @@
       </div>
     </div>
     <div class="run-card">
-      {{ partial "play-game.html" (dict "id" "app-home" "src" "/play/home-panel/" "poster" "/img/news/home-panel.png" "title" "Home Panel" "play" (T "run_app_play") "smooth" true) }}
+      {{ partial "play-game.html" (dict "id" "app-home" "src" "/play/olimex/" "poster" (partial "web-image.html" (dict "src" "/img/news/olimex-explorer.png" "width" 1200)) "title" "ESP32-P4-PC explorer" "play" (T "run_app_play") "smooth" true "width" 1280 "height" 720) }}
       <div class="run-card-body">
         <h2 class="run-card-title">{{ T "run_apps_title" }}</h2>
         <p>{{ T "run_apps_lede" }}</p>
-        <a href="{{ $docs }}guide-first-app.html" class="run-card-link">{{ T "hero_first_app" }} &#8594;</a>
+        <p class="run-art">{{ T "run_apps_art" | safeHTML }}</p>
+        <div class="run-card-links">
+          <a href="{{ $docs }}guide-first-app.html" class="run-card-link">{{ T "hero_first_app" }} &#8594;</a>
+          <a href="/play/olimex/" target="_blank" rel="noopener" class="run-card-link run-card-full">{{ T "run_app_full" }} &#8599;</a>
+        </div>
       </div>
     </div>
   </div>
@@ -69,7 +73,7 @@
     {{ range . }}
       <a class="news-card" href="{{ .Permalink }}">
         <span class="news-cover">
-          <img src="{{ .Params.cover | default "/img/news-default.png" }}" alt=""
+          <img src="{{ partial "web-image.html" (dict "src" (.Params.cover | default "/img/news-default.png") "width" 900) }}" alt=""
                width="1200" height="675" loading="lazy">
         </span>
         <span class="news-date">
@@ -135,7 +139,7 @@
   <figure class="shot-figure">
     <a href="https://www.youtube.com/watch?v=g4cOAVp7dQQ" class="shot video-shot"
        data-youtube="g4cOAVp7dQQ" data-title="{{ T "tour_title" }}" aria-label="{{ T "tour_aria" }}"><span class="ch"></span>
-      <img src="/img/editor-tour.jpg" width="1920" height="1080" loading="lazy"
+      <img src="{{ partial "web-image.html" (dict "src" "/img/editor-tour.jpg" "width" 1600) }}" width="1920" height="1080" loading="lazy"
            alt="{{ T "tour_alt" }}">
       <span class="video-play" aria-hidden="true">
         <svg viewBox="0 0 24 24" width="22" height="22"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>

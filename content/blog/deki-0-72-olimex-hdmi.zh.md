@@ -33,9 +33,9 @@ coverAlt: "深色屏幕上的 Olimex ESP32-P4-PC 地图：中间的 ESP32-P4 的
 - **以太网：** 使用新的 **deki-ethernet** 包。它和 BOOT 按键共用一个引脚，所以只能二选一。
 - **耳机接口和 microSD 卡槽。**
 
-其中有三项我们还没有充分测试：插上网线的以太网、真正的 microSD 卡，以及用耳机听声音。如果你试过，请[告诉我们结果](https://github.com/dekiengine/deki-editor/issues)。
+其中有三项我还没有充分测试：插上网线的以太网、真正的 microSD 卡，以及用耳机听声音。如果你试过，请[告诉我结果](https://github.com/dekiengine/deki-editor/issues)。
 
-**有一个已知问题。** 我们的开发板是 Rev C，当两个核心不停地绘制时，它偶尔会死机。10 秒后 Deki 会自动重启它。原因还不清楚，我们也没有在 Rev D 上试过。
+**有一个已知问题。** 我的开发板是 Rev C，当两个核心不停地绘制时，它偶尔会死机。10 秒后 Deki 会自动重启它。原因还不清楚，我也没有在 Rev D 上试过。
 
 ## 所有开发板
 
@@ -51,6 +51,6 @@ coverAlt: "深色屏幕上的 Olimex ESP32-P4-PC 地图：中间的 ESP32-P4 的
 - **先把编辑器更新到 0.72.0，再从** **包管理器 → 更新** **一起更新各个包。**
 - **在桌面上，现在只有左键算点击。** 以前点右键也会按下下面的按钮。
 - **deki-fsm 需要** 这个版本的 deki-rendering 和 deki-input。
-- **这个版本在开发板中只在 ESP32-P4-PC 上实际运行过。** 如果你的开发板有什么不对，请[告诉我们](https://github.com/dekiengine/deki-editor/issues)。
+- **这个版本在开发板中只在 ESP32-P4-PC 上实际运行过。** 如果你的开发板有什么不对，请[告诉我](https://github.com/dekiengine/deki-editor/issues)。
 
 [更新日志](https://github.com/dekiengine/deki-editor/blob/master/CHANGELOG.md) · [下载编辑器](/zh/editor/#download)

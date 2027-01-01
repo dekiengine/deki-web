@@ -18,7 +18,7 @@ release.
 ## A board that explains itself
 
 The picture above is from a program that runs on the board and draws the board
-itself on your monitor. We made it from Olimex's own design files, which are
+itself on your monitor. I made it from Olimex's own design files, which are
 open. (This one was saved from the same program on a PC.)
 
 - **Slide and zoom** over the whole board with the mouse.
@@ -43,12 +43,12 @@ Install **deki-olimex-boards** and pick the board in the Build panel.
   BOOT button, so it is one or the other.
 - **The headphone jack and the microSD slot.**
 
-Three of these we have not tried fully: Ethernet with a cable in, a real
+Three of these I have not tried fully: Ethernet with a cable in, a real
 microSD card, and listening on headphones. If you do,
-[tell us how it went](https://github.com/dekiengine/deki-editor/issues).
+[tell me how it went](https://github.com/dekiengine/deki-editor/issues).
 
-**One known problem.** Our board is a Rev C, and when both cores draw without a
-pause it sometimes freezes. Deki restarts it by itself after 10 seconds. We do
+**One known problem.** My board is a Rev C, and when both cores draw without a
+pause it sometimes freezes. Deki restarts it by itself after 10 seconds. I do
 not know the cause yet, and have not tried a Rev D.
 
 ## For every board
@@ -72,7 +72,7 @@ not know the cause yet, and have not tried a Rev D.
 - **On a desktop, only the left button clicks now.** A right click used to press
   the button under it.
 - **deki-fsm needs deki-rendering and deki-input** from this release.
-- **Of the boards, we ran this release on the ESP32-P4-PC only.** If something
-  looks wrong on yours, [tell us](https://github.com/dekiengine/deki-editor/issues).
+- **Of the boards, I ran this release on the ESP32-P4-PC only.** If something
+  looks wrong on yours, [tell me](https://github.com/dekiengine/deki-editor/issues).
 
 [Changelog](https://github.com/dekiengine/deki-editor/blob/master/CHANGELOG.md) · [Download the editor](/editor/#download)

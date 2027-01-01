@@ -1,7 +1,9 @@
 {{/* A game built with Deki's Web platform, playable in the page. Used by
      the play-game shortcode and by the front page. Takes id, src, poster,
-     title, play, credit (markdown), inner (markdown), width, height, and
-     smooth (true for an app whose text should not be scaled as pixel art). */}}
+     title, play, credit (markdown), inner (markdown), width, height, smooth
+     (true for an app whose text should not be scaled as pixel art), and fills
+     (true for one that lays itself out for any size: it is not scaled, and on
+     a phone it opens as a page of its own). */}}
 {{ $id := .id }}
 <figure class="play-game{{ if .smooth }} is-smooth{{ end }}" id="{{ $id }}">
   <div class="play-game-screen">
@@ -31,19 +33,31 @@
     button.addEventListener("pointerenter", warm, { once: true });
     button.addEventListener("focus", warm, { once: true });
     button.addEventListener("click", function () {
+      {{- if .fills }}
+      if (window.matchMedia("(max-width: 700px), (max-height: 500px)").matches) {
+        window.location.href = "{{ .src }}";
+        return;
+      }
+      {{- end }}
       var screen = root.querySelector(".play-game-screen");
       var frame = document.createElement("iframe");
       frame.src = "{{ .src }}";
       frame.title = "{{ .title }}";
       frame.allow = "fullscreen; gamepad";
       frame.setAttribute("allowfullscreen", "");
+      {{- if .fills }}
+      frame.style.width = frame.style.height = "100%";
+      {{- else }}
       frame.width = {{ .width | default 960 }};
       frame.height = {{ .height | default 540 }};
+      {{- end }}
       screen.innerHTML = "";
       screen.appendChild(frame);
+      {{- if not .fills }}
       var fit = function () { frame.style.transform = "scale(" + screen.clientWidth / frame.width + ")"; };
       fit();
       window.addEventListener("resize", fit);
+      {{- end }}
       frame.addEventListener("load", function () { frame.focus(); });
     });
   })();

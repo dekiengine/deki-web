@@ -37,6 +37,7 @@
   {{ partial "editor-download.html" (dict "files" $files "names" $names "label" $p.download_label) }}
   <p class="editor-meta">
     {{ replace $p.meta "{version}" $release.tag_name }} &middot;
+    <a href="{{ "changelog/" | relLangURL }}">{{ T "changelog_short" }}</a> &middot;
     <a href="https://github.com/dekiengine/deki-editor/releases/latest">{{ $p.all_downloads }}</a> &middot;
     <a href="{{ $docs }}guide-getting-started.html">{{ $p.getting_started }}</a> &middot;
     <a href="{{ $docs }}guide-first-game.html">{{ $p.first_game }}</a> &middot;

@@ -338,3 +338,11 @@ store_need_external-storage: "SD card"
 store_need_psram: "Extra memory (PSRAM)"
 store_need_spi: "SPI"
 store_need_i2c: "I2C"
+
+# Changelog
+footer_changelog: "CHANGELOG"
+changelog_from_news: 'Every version, small ones too, is in the <a href="%s">changelog</a>.'
+changelog_short: "what changed"
+changelog_download: "downloads"
+changelog_parts: "Engine and packages"
+changelog_earlier: "Earlier versions"

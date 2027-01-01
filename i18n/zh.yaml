@@ -336,3 +336,11 @@ store_need_external-storage: "SD 卡"
 store_need_psram: "额外内存（PSRAM）"
 store_need_spi: "SPI"
 store_need_i2c: "I2C"
+
+# Changelog
+footer_changelog: "更新日志"
+changelog_from_news: '所有版本（包括小版本）都在<a href="%s">更新日志</a>里。'
+changelog_short: "更新内容"
+changelog_download: "下载"
+changelog_parts: "引擎和包"
+changelog_earlier: "更早的版本"

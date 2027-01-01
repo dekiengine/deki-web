@@ -20,9 +20,9 @@ coverAlt: "暗い画面に表示された Olimex ESP32-P4-PC の地図。中央�
 - **部品をクリックすると、** 本物の配線がそこから広がるように光ります。グラウンドは緑です。
 - **銅箔の層を** 1 枚ずつ見られます。
 
-1280x720、24 ビットカラーで、60 fps で動かせます。プロセッサーの配線をすべて光らせるのにかかるのは 1 秒足らずで、その間は約 38 fps です。ダウンロードはまだ公開していません。
+1280x720、24 ビットカラーで、60 fps で動かせます。プロセッサーの配線をすべて光らせるのにかかるのは 1 秒足らずで、その間は約 38 fps です。プロジェクト全体は [GitHub](https://github.com/dekiengine/olimex-board-explorer) で公開しています。
 
-{{< shot src="/img/news/olimex-copper.png" alt="ESP32-P4-PC の 4 つの銅箔層を赤と青で表示した画面。層ごとに表示を切り替えるボタンがある" >}}ボードの銅箔。[Olimex の設計ファイル](https://github.com/OLIMEX/ESP32-P4-PC)（MIT）より。{{< /shot >}}
+{{< shot src="/img/news/olimex-copper.png" alt="ESP32-P4-PC の 4 つの銅箔層を赤と青で表示した画面。層ごとに表示を切り替えるボタンがある" >}}ボードの銅箔。[Olimex の設計ファイル](https://github.com/OLIMEX/ESP32-P4-PC)（CERN-OHL-S）より。{{< /shot >}}
 
 ## 使えるもの
 

@@ -20,9 +20,9 @@ coverAlt: "深色屏幕上的 Olimex ESP32-P4-PC 地图：中间的 ESP32-P4 的
 - **点击一个部件，** 它真实的线路就会从那里向外亮起，地线是绿色。
 - **查看铜层，** 可以一层一层地看。
 
-在 1280x720、24 位色下，拖动时保持每秒 60 帧。点亮处理器的全部线路不到一秒，这段时间约为每秒 38 帧。目前还没有提供下载。
+在 1280x720、24 位色下，拖动时保持每秒 60 帧。点亮处理器的全部线路不到一秒，这段时间约为每秒 38 帧。整个项目已在 [GitHub](https://github.com/dekiengine/olimex-board-explorer) 上公开。
 
-{{< shot src="/img/news/olimex-copper.png" alt="用红色和蓝色显示的 ESP32-P4-PC 四个铜层，每层都有开关按钮" >}}开发板的铜层，来自 [Olimex 的设计文件](https://github.com/OLIMEX/ESP32-P4-PC)（MIT）。{{< /shot >}}
+{{< shot src="/img/news/olimex-copper.png" alt="用红色和蓝色显示的 ESP32-P4-PC 四个铜层，每层都有开关按钮" >}}开发板的铜层，来自 [Olimex 的设计文件](https://github.com/OLIMEX/ESP32-P4-PC)（CERN-OHL-S）。{{< /shot >}}
 
 ## 能用的功能
 

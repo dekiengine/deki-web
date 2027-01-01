@@ -27,10 +27,10 @@ open. (This one was saved from the same program on a PC.)
 - **Look at the copper,** one layer at a time.
 
 It slides at 60 frames a second in 1280x720 and 24-bit colour. Lighting all of
-the processor's wires takes under a second, at about 38. It is not out as a
-download yet.
+the processor's wires takes under a second, at about 38. The whole
+project is [on GitHub](https://github.com/dekiengine/olimex-board-explorer).
 
-{{< shot src="/img/news/olimex-copper.png" alt="The four copper layers of the ESP32-P4-PC in red and blue, with buttons to turn each one on or off" >}}The board's copper, from [Olimex's design files](https://github.com/OLIMEX/ESP32-P4-PC) (MIT).{{< /shot >}}
+{{< shot src="/img/news/olimex-copper.png" alt="The four copper layers of the ESP32-P4-PC in red and blue, with buttons to turn each one on or off" >}}The board's copper, from [Olimex's design files](https://github.com/OLIMEX/ESP32-P4-PC) (CERN-OHL-S).{{< /shot >}}
 
 ## What works on it
 

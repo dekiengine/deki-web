@@ -1,4 +1,4 @@
-"""Announce new posts of dekiengine.com on the Discord server.
+"""Announce new posts and versions of dekiengine.com on the Discord server.
 
 The script compares the news feeds of two Hugo builds, the site before a push
 and after it, and sends one card for every post that is only in the new one: its
@@ -7,9 +7,16 @@ post and its translations are one card.
 
     python tools/discord-news.py --old /tmp/old --new /tmp/new [--dry-run]
 
-One post of the site, by the last part of its address, new or not:
+A small version, 0.72.1 and not 0.72.0, has no post. With the changelog from
+before the push it gets a card too: what changed for the editor's users, and a
+link to the changelog page. A version ending in .0 is announced by its post.
 
-    python tools/discord-news.py --new /tmp/new --post deki-0-71-home-assistant-panel
+    python tools/discord-news.py ... --old-changelog /tmp/oldsrc/data/changelog.json
+
+One post, by the last part of its address, or one version, new or not:
+
+    python tools/discord-news.py --new /tmp/new --only deki-0-71-home-assistant-panel
+    python tools/discord-news.py --new /tmp/new --only 0.72.1
 
 The channel is the webhook in the environment variable DISCORD_NEWS_WEBHOOK
 (Discord: the channel's settings, Integrations, Webhooks). Whoever has that
@@ -23,6 +30,7 @@ import html.parser
 import json
 import os
 import pathlib
+import re
 import sys
 import time
 import urllib.error
@@ -31,7 +39,10 @@ import urllib.request
 import xml.etree.ElementTree
 
 USER_AGENT = "deki-web-discord-news/1"
-# More new posts than this in one push is a mistake in the comparison.
+SITE = "https://dekiengine.com"
+# What every release writes, for the changelog page.
+CHANGELOG = pathlib.Path(__file__).resolve().parent.parent / "data" / "changelog.json"
+# More new cards than this in one push is a mistake in the comparison.
 MOST = 3
 RETRIES = 5
 # The line at the card's left, in the site's blue.
@@ -75,14 +86,36 @@ def cover(page: pathlib.Path) -> str:
     return next((node["image"] for node in nodes if "headline" in node and isinstance(node.get("image"), str)), "")
 
 
-def message(build: pathlib.Path, url: str, title: str, summary: str) -> dict:
-    page = build / urllib.parse.urlparse(url).path.strip("/") / "index.html"
-    picture = cover(page)
-    card = {"title": title[:256], "url": url, "description": summary[:4096], "color": COLOR}
+def card(url: str, title: str, text: str, picture: str = "") -> dict:
+    fields = {"title": title[:256], "url": url, "description": text[:4096], "color": COLOR}
     if picture:
-        card["image"] = {"url": picture}
-    # A post's text never pings anyone.
-    return {"embeds": [card], "allowed_mentions": {"parse": []}}
+        fields["image"] = {"url": picture}
+    return fields
+
+
+def post_card(build: pathlib.Path, url: str, title: str, summary: str) -> dict:
+    page = build / urllib.parse.urlparse(url).path.strip("/") / "index.html"
+    return card(url, title, summary, cover(page))
+
+
+def versions(changelog: pathlib.Path) -> dict:
+    """The versions in a changelog, newest first: version -> what changed in it."""
+    releases = json.loads(changelog.read_text(encoding="utf-8"))["releases"]
+    return {release["version"]: release["parts"] for release in releases}
+
+
+def flowing(text: str) -> str:
+    """Markdown with each paragraph and list item on one line: Discord shows
+    every line break, and a changelog's lines are cut at 80 characters."""
+    return re.sub(r"(?<=\S)\n[ \t]*(?![-*#\s]|\d+\. )", " ", text)
+
+
+def version_card(version: str, parts: list) -> dict:
+    # The first part is the editor's, which tells what its users notice. A link
+    # to a file of its repository goes to that file on GitHub.
+    files = f"](https://github.com/dekiengine/{parts[0]['ids'][0]}/blob/{version}/"
+    text = re.sub(r"\]\((?![a-z]+:)", files, flowing(parts[0]["text"]))
+    return card(f"{SITE}/changelog/#{version}", f"Deki {version}", text)
 
 
 def send(webhook: str, body: dict) -> None:
@@ -102,51 +135,73 @@ def send(webhook: str, body: dict) -> None:
 
 
 def new_posts(old: pathlib.Path, new: pathlib.Path) -> list:
-    """The posts that only the new build has, as (address, title, summary)."""
+    """The cards of the posts that only the new build has, oldest first."""
     if not (old / "blog" / "index.xml").exists():
         print("No earlier build to compare with.")
         return []
     before = posts(old)
-    fresh = [(url, *text) for url, text in posts(new).items() if url not in before]
-    if len(fresh) > MOST:
-        sys.exit(f"::error::{len(fresh)} new posts at once: nothing is announced")
-    return fresh
+    return [post_card(new, url, *text) for url, text in reversed(posts(new).items()) if url not in before]
 
 
-def announce(build: pathlib.Path, fresh: list, dry_run: bool) -> None:
-    if not fresh:
-        print("No new posts.")
+def new_versions(old: pathlib.Path, new: pathlib.Path) -> list:
+    """The cards of the small versions that only the new changelog has, oldest first."""
+    if not old.exists():
+        print("No earlier changelog to compare with.")
+        return []
+    before = versions(old)
+    return [version_card(version, parts) for version, parts in reversed(versions(new).items())
+            if version not in before and not version.endswith(".0")]
+
+
+def only(build: pathlib.Path, changelog: pathlib.Path, name: str) -> dict:
+    """The card of one post or version."""
+    for url, text in posts(build).items():
+        if url.rstrip("/").rsplit("/", 1)[-1] == name:
+            return post_card(build, url, *text)
+    parts = versions(changelog).get(name)
+    if parts is None:
+        sys.exit(f"::error::There is no post or version {name}")
+    return version_card(name, parts)
+
+
+def announce(cards: list, dry_run: bool) -> None:
+    if not cards:
+        print("Nothing new.")
         return
+    if len(cards) > MOST:
+        sys.exit(f"::error::{len(cards)} new cards at once: nothing is announced")
     webhook = os.environ.get("DISCORD_NEWS_WEBHOOK", "").strip()
-    for url, title, summary in reversed(fresh):
-        body = message(build, url, title, summary)
+    for fields in cards:
+        # A card's text never pings anyone.
+        body = {"embeds": [fields], "allowed_mentions": {"parse": []}}
         if dry_run or not webhook:
             print(f"Would announce: {json.dumps(body, ensure_ascii=False)}")
             continue
         send(webhook, body)
-        print(f"Announced: {url}")
+        print(f"Announced: {fields['url']}")
     if not webhook and not dry_run:
-        print("::warning::There is a post to announce, but DISCORD_NEWS_WEBHOOK is not set.")
+        print("::warning::There is something to announce, but DISCORD_NEWS_WEBHOOK is not set.")
 
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--old", type=pathlib.Path)
-    parser.add_argument("--new", type=pathlib.Path, required=True)
-    parser.add_argument("--post", help="announce this one, whether it is new or not")
+    parser.add_argument("--old", type=pathlib.Path, help="the site before the push, built")
+    parser.add_argument("--new", type=pathlib.Path, required=True, help="the site now, built")
+    parser.add_argument("--old-changelog", type=pathlib.Path, help="data/changelog.json before the push")
+    parser.add_argument("--changelog", type=pathlib.Path, default=CHANGELOG, help="data/changelog.json now")
+    parser.add_argument("--only", help="announce this post or version, whether it is new or not")
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
 
-    if args.post:
-        fresh = [(url, *text) for url, text in posts(args.new).items()
-                 if url.rstrip("/").rsplit("/", 1)[-1] == args.post]
-        if not fresh:
-            sys.exit(f"::error::There is no post {args.post}")
+    if args.only:
+        cards = [only(args.new, args.changelog, args.only)]
     elif args.old is None:
-        parser.error("--old or --post is needed")
+        parser.error("--old or --only is needed")
     else:
-        fresh = new_posts(args.old, args.new)
-    announce(args.new, fresh, args.dry_run)
+        cards = new_posts(args.old, args.new)
+        if args.old_changelog:
+            cards += new_versions(args.old_changelog, args.changelog)
+    announce(cards, args.dry_run)
 
 
 if __name__ == "__main__":

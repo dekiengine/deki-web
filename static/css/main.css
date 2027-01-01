@@ -1603,6 +1603,20 @@ footer.site-footer a:hover { color: var(--accent); border-bottom-color: var(--ac
   max-width: 64ch;
 }
 
+/* ──────────────────────────── CHANGELOG ──────────────────────────── */
+.news-changelog { margin: 16px 0 0; color: var(--dim); font-size: 13px; }
+.news-changelog a { color: var(--accent); }
+.changelog .change { padding-bottom: 32px; margin-bottom: 40px; border-bottom: 1px solid var(--line); scroll-margin-top: 90px; }
+.changelog .change h2 { display: flex; align-items: baseline; gap: 16px; margin: 0; }
+.content-body.changelog .change h2 a { color: var(--fg); border-bottom: none; }
+.changelog time { color: var(--dim); font-family: var(--mono); font-size: 12px; font-weight: 400; letter-spacing: 0.08em; }
+.changelog .change-links { margin: 8px 0 20px; font-size: 12.5px; }
+.changelog .change h3 { margin: 24px 0 10px; }
+.changelog h4 { margin: 28px 0 8px; color: var(--accent); font-family: var(--mono); font-size: 13px; font-weight: 500; overflow-wrap: anywhere; }
+.changelog summary { cursor: pointer; color: var(--dim); font-size: 13px; }
+.changelog summary:hover { color: var(--fg); }
+.changelog .change-earlier { list-style: none; margin-left: 0; }
+
 /* ──────────────────────────── FRONT: NEWS + ABOUT ──────────────────────────── */
 .news-section,
 .about-section {

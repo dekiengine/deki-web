@@ -1,0 +1,53 @@
+{{/* What changed in each version: data/changelog.json, which every release
+     writes from the CHANGELOG.md of the editor, the engine and the packages
+     (deki-editor's tools/ci/release.py). The texts are in English in every
+     language. The latest versions are here in full; an earlier one is a link
+     to its release on GitHub. */}}
+{{ define "main" }}
+{{ $full := 12 }}
+{{ $releases := hugo.Data.changelog.releases }}
+<section class="content-page post">
+  <div class="content-inner">
+    <h1 class="content-title">{{ .Title }}</h1>
+    {{ with .Params.summary }}<p class="content-lede">{{ . }}</p>{{ end }}
+
+    <div class="content-body changelog">
+      {{ range first $full $releases }}
+      {{ $version := .version }}
+      <article class="change" id="{{ $version }}">
+        <h2><a href="#{{ $version }}">{{ $version }}</a> {{ with .date }}<time datetime="{{ . }}">{{ . }}</time>{{ end }}</h2>
+        <p class="change-links">
+          <a href="https://github.com/dekiengine/deki-editor/releases/tag/{{ $version }}" rel="noopener">{{ T "changelog_download" }}</a>
+          {{/* A version with a post of its own: deki-0-72-olimex-hdmi.md is 0.72.0's. */}}
+          {{ if strings.HasSuffix $version ".0" }}
+            {{ $name := printf "deki-%s-" (replace (strings.TrimSuffix ".0" $version) "." "-") }}
+            {{ range where site.RegularPages "Section" "blog" }}
+              {{ if strings.HasPrefix .File.ContentBaseName $name }}&middot; <a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}
+            {{ end }}
+          {{ end }}
+        </p>
+        {{ with index .parts 0 }}{{ partial "changelog-text.html" (dict "page" $ "text" .text "repo" (index .ids 0) "version" $version) }}{{ end }}
+        {{ with after 1 .parts }}
+        <details>
+          <summary>{{ T "changelog_parts" }}</summary>
+          {{ range . }}
+          <h4>{{ delimit .ids ", " }}</h4>
+          {{ partial "changelog-text.html" (dict "page" $ "text" .text "repo" (index .ids 0) "version" $version) }}
+          {{ end }}
+        </details>
+        {{ end }}
+      </article>
+      {{ end }}
+
+      {{ with after $full $releases }}
+      <h2 id="earlier">{{ T "changelog_earlier" }}</h2>
+      <ul class="change-earlier">
+        {{ range . }}
+        <li><a href="https://github.com/dekiengine/deki-editor/releases/tag/{{ .version }}" rel="noopener">{{ .version }}</a> {{ with .date }}<time datetime="{{ . }}">{{ . }}</time>{{ end }}</li>
+        {{ end }}
+      </ul>
+      {{ end }}
+    </div>
+  </div>
+</section>
+{{ end }}

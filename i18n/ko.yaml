@@ -336,3 +336,11 @@ store_need_external-storage: "SD 카드"
 store_need_psram: "추가 메모리 (PSRAM)"
 store_need_spi: "SPI"
 store_need_i2c: "I2C"
+
+# Changelog
+footer_changelog: "변경 기록"
+changelog_from_news: '작은 버전까지 모든 버전은 <a href="%s">변경 기록</a>에 있습니다.'
+changelog_short: "변경 사항"
+changelog_download: "다운로드"
+changelog_parts: "엔진과 패키지"
+changelog_earlier: "이전 버전"

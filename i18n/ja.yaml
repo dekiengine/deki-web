@@ -336,3 +336,11 @@ store_need_external-storage: "SD カード"
 store_need_psram: "追加メモリ（PSRAM）"
 store_need_spi: "SPI"
 store_need_i2c: "I2C"
+
+# Changelog
+footer_changelog: "変更履歴"
+changelog_from_news: '小さなものも含むすべてのバージョンは<a href="%s">変更履歴</a>にあります。'
+changelog_short: "変更点"
+changelog_download: "ダウンロード"
+changelog_parts: "エンジンとパッケージ"
+changelog_earlier: "以前のバージョン"

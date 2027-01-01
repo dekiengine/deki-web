@@ -1,0 +1,7 @@
+{{/* One changelog's text. Its headings (Added, Fixed) repeat in every
+     version, so they get no id, and a link to a file of its repository goes
+     to that file on GitHub, as the version has it. */}}
+{{ $html := .page.RenderString (dict "display" "block") .text }}
+{{ $html = replaceRE `<h3 id="[^"]*">` "<h3>" $html }}
+{{ $files := printf `href="https://github.com/dekiengine/%s/blob/%s/` .repo .version }}
+{{ replaceRE `href="([A-Za-z][^":]*")` (printf "%s$1" $files) $html | safeHTML }}

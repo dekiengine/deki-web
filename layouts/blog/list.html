@@ -7,6 +7,8 @@
     <h1 class="content-title">{{ .Title }}</h1>
     {{ with .Params.summary }}<p class="content-lede">{{ . }}</p>{{ end }}
 
+    <p class="news-changelog">{{ printf (T "changelog_from_news") ("changelog/" | relLangURL) | safeHTML }}</p>
+
     {{ with .Content }}<div class="content-body">{{ . }}</div>{{ end }}
 
     {{ $posts := .Pages.ByDate.Reverse }}

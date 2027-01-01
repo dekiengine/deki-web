@@ -238,21 +238,22 @@ nav.site-nav::after {
 .nav-ext { margin-left: -3px; color: var(--dim); font-size: 10px; }
 .site-nav-links a:hover .nav-ext { color: var(--accent); }
 
-/* The language menu: the current language, opening onto the others. */
+/* The language menu: the translate mark, opening onto the other languages. */
 .nav-lang { position: relative; }
 .nav-lang summary {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 11px 14px;
+  padding: 9px 10px;
   color: var(--fg);
   cursor: pointer;
   list-style: none;
   transition: background-color 120ms linear;
 }
 .nav-lang summary::-webkit-details-marker { display: none; }
+.nav-lang summary .nav-label { display: none; }
 .nav-lang summary:hover,
-.nav-lang details[open] summary { background: var(--bg2); }
+.nav-lang details[open] summary { background: var(--bg2); color: var(--accent); }
 .nav-lang ul {
   position: absolute;
   right: 0;
@@ -1606,6 +1607,9 @@ footer.site-footer a:hover { color: var(--accent); border-bottom-color: var(--ac
 /* ──────────────────────────── CHANGELOG ──────────────────────────── */
 .news-changelog { margin: 16px 0 0; color: var(--dim); font-size: 13px; }
 .news-changelog a { color: var(--accent); }
+/* Long names in code break rather than widen the page on a phone. */
+.changelog { overflow-wrap: anywhere; }
+.content-body.changelog code { white-space: normal; }
 .changelog .change { padding-bottom: 32px; margin-bottom: 40px; border-bottom: 1px solid var(--line); scroll-margin-top: 90px; }
 .changelog .change h2 { display: flex; align-items: baseline; gap: 16px; margin: 0; }
 .content-body.changelog .change h2 a { color: var(--fg); border-bottom: none; }
@@ -1959,7 +1963,9 @@ footer.site-footer a:hover { color: var(--accent); border-bottom-color: var(--ac
    * widest labels: it needs 1376px at full spacing. */
   .site-nav-right { gap: 8px 16px; }
   .nav-social { padding-left: 14px; }
-  .site-nav-links a { padding-left: 9px; padding-right: 9px; }
+  .site-nav-links { column-gap: 3px; }
+  .site-nav-links a { padding-left: 7px; padding-right: 7px; }
+  .site-nav-links a::after { left: 7px; right: 7px; }
   .nav-chip { padding-left: 11px; padding-right: 11px; }
 }
 
@@ -2025,11 +2031,11 @@ footer.site-footer a:hover { color: var(--accent); border-bottom-color: var(--ac
   /* The language menu is a row like the others, and opens in place. */
   .nav-lang summary {
     display: flex;
-    justify-content: space-between;
+    gap: 12px;
     padding: 15px 4px 15px 14px;
     border-bottom: 1px solid var(--line);
   }
-  .nav-lang summary .nav-label { font-size: 14px; }
+  .nav-lang summary .nav-label { display: inline; font-size: 14px; }
   .nav-lang ul {
     position: static;
     border: 0;

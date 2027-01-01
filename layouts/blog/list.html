@@ -19,7 +19,7 @@
             {{/* The post's own cover, or the house picture the front page's
                  news cards fall back to, so every row has one. */}}
             <span class="post-thumb">
-              <img src="{{ $p.Params.cover | default "/img/news-default.png" }}" alt=""
+              <img src="{{ partial "web-image.html" (dict "src" ($p.Params.cover | default "/img/news-default.png") "width" 900) }}" alt=""
                    width="1200" height="675" loading="lazy">
             </span>
             <span class="post-body">

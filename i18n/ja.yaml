@@ -132,7 +132,8 @@ run_play: "プレイ"
 run_help: "矢印キーで歩く、Space で植える・収穫する。行きたい場所をタップしても動きます"
 hero_first_app: "最初のアプリを作る"
 run_apps_title: "アプリ"
-run_apps_lede: "家のコントロールパネル、Home Panel。部屋を選び、ダイヤルやスライダーを動かし、シーンを押してみてください。どの操作部品も、エディターで置いたウィジェットです。"
+run_apps_lede: "自分の配線をモニターに映すボード、Olimex ESP32-P4-PC の地図です。ドラッグで移動、ホイールで拡大、部品をクリックすると配線が光ります。"
+run_apps_art: "ボード: <a href=\"https://github.com/OLIMEX/ESP32-P4-PC\">Olimex ESP32-P4-PC</a> (CERN-OHL-S) · <a href=\"https://github.com/dekiengine/olimex-board-explorer\">ソース</a>"
 run_apps_guide: "このタイマーを作る"
 run_app_timer: "ダイヤル、スライダー、停止ボタンのあるカウントダウンタイマー"
 run_app_pickers: "数値ステッパー、ドロップダウン、ボタン、日付ピッカーのある画面"
@@ -140,6 +141,7 @@ run_app_dialog: "終了を確認するダイアログ。ボタンが 2 つある
 run_games_title: "ゲーム"
 run_games_lede: "最初のガイドで作るゲーム、Tiny Farm。このページでも、LilyGO T-Deck でも、Anbernic RG40XX H でも動きます。"
 run_app_play: "試す"
+run_app_full: "実寸で開く"
 
 # Store (layouts/store)
 nav_store: "ストア"

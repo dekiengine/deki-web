@@ -44,7 +44,7 @@
          says one word, and the page below it is what anyone came for. */}}
     {{ with .Params.cover }}
       <figure class="page-cover">
-        <img src="{{ . }}" alt="" width="720" height="480" loading="lazy">
+        <img src="{{ partial "web-image.html" (dict "src" . "width" 1440) }}" alt="" width="720" height="480" loading="lazy">
       </figure>
     {{ end }}
 

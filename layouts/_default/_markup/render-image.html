@@ -1,0 +1,3 @@
+{{- /* A picture in a text written in markdown. */ -}}
+<img src="{{ partial "web-image.html" (dict "src" .Destination "width" 1600) }}" alt="{{ .PlainText }}"{{ with .Title }} title="{{ . }}"{{ end }} loading="lazy">
+{{- /**/ -}}

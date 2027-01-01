@@ -44,7 +44,7 @@
     <a href="{{ $docs }}guide-first-app.html">{{ $p.first_app }}</a>
   </p>
   <p class="editor-note">{{ $p.windows_note | markdownify }}</p>
-  <img class="editor-shot" src="/img/editor-full.png" alt="{{ $p.shot_alt }}" width="1600" height="900">
+  <img class="editor-shot" src="{{ partial "web-image.html" (dict "src" "/img/editor-full.png" "width" 1600) }}" alt="{{ $p.shot_alt }}" width="1600" height="900">
 </section>
 
 {{/* What it is for, before how it works: a game, an app, or no screen at all. */}}
@@ -53,7 +53,7 @@
   <div class="makes-grid">
     {{ range $p.makes }}
     <div class="make-card">
-      <img src="{{ .image }}" alt="{{ .alt }}" loading="lazy">
+      <img src="{{ partial "web-image.html" (dict "src" .image "width" 1200) }}" alt="{{ .alt }}" loading="lazy">
       <h3>{{ .title }}</h3>
       <p>{{ .text | markdownify }}</p>
     </div>
@@ -72,7 +72,7 @@
     {{ if strings.HasPrefix .url "docs:" }}{{ $href = printf "%s%s" $docs (strings.TrimPrefix "docs:" .url) }}
     {{ else if not (or (strings.HasPrefix .url "http") (strings.HasPrefix .url "/")) }}{{ $href = .url | relLangURL }}{{ end }}
     <a class="make-card example-card" href="{{ $href }}">
-      <img src="{{ .image }}" alt="{{ .alt }}" loading="lazy">
+      <img src="{{ partial "web-image.html" (dict "src" .image "width" 1200) }}" alt="{{ .alt }}" loading="lazy">
       <h3>{{ .title }}</h3>
       <p>{{ .text | markdownify }}</p>
       <span class="example-link">{{ .link }} &#8594;</span>
@@ -87,7 +87,7 @@
     <h2>{{ $f.title }}</h2>
     <p>{{ $f.text | markdownify }}</p>
   </div>
-  <img src="{{ $f.image }}" alt="{{ $f.alt }}" loading="lazy">
+  <img src="{{ partial "web-image.html" (dict "src" $f.image "width" 1200) }}" alt="{{ $f.alt }}" loading="lazy">
 </section>
 {{ end }}
 

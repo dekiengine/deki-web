@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ESP32-P4-PC explorer</title>
+<!-- The explorer of the Olimex ESP32-P4-PC, an app made with Deki and built by its Web platform. The
+     front page loads this page in a 1280x720 frame when its button is
+     pressed and scales the frame to fit; the app itself is never scaled
+     here, so clicks and taps land where they are aimed.
+
+     The board: Olimex ESP32-P4-PC, https://github.com/OLIMEX/ESP32-P4-PC,
+     CERN-OHL-S-2.0. This program is made from its design files and is under
+     the same licence, without any warranty. Its source, with what was changed
+     and the licences: https://github.com/dekiengine/olimex-board-explorer -->
+<style>
+  html, body { margin: 0; height: 100%; background: #0a0b0d; overflow: hidden; }
+  body { display: flex; align-items: center; justify-content: center; }
+  #canvas {
+    display: block;
+    outline: 0;
+    width: 1280px;
+    height: 720px;
+    touch-action: none;
+    /* The app draws its own pointer. */
+    cursor: none !important;
+  }
+  #status { position: fixed; color: #8f8f8a; font: 14px monospace; }
+</style>
+</head>
+<body>
+<div id="status">Loading...</div>
+<canvas id="canvas" oncontextmenu="event.preventDefault()" tabindex="0"></canvas>
+<script>
+  var Module = {
+    canvas: document.getElementById("canvas"),
+    setStatus: function (text) {
+      var status = document.getElementById("status");
+      if (status) { status.textContent = text; }
+    },
+    onRuntimeInitialized: function () {
+      var status = document.getElementById("status");
+      if (status) { status.remove(); }
+      document.getElementById("canvas").focus();
+    }
+  };
+  // Keys go to the game once it has focus; a click or tap gives it focus.
+  document.getElementById("canvas").addEventListener("pointerdown", function () { this.focus(); });
+</script>
+<script async src="index.js"></script>
+</body>
+</html>

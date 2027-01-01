@@ -1647,6 +1647,9 @@ footer.site-footer a:hover { color: var(--accent); border-bottom-color: var(--ac
 .run-art a:hover { color: var(--accent); }
 .run-card-link { align-self: flex-start; margin-top: auto; padding-top: 10px; font-family: var(--mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
 .run-card-link:hover { color: var(--fg); }
+.run-card-links { display: flex; flex-wrap: wrap; gap: 0 28px; margin-top: auto; }
+/* The app at its own size, 1280 pixels wide: only where it fits. */
+@media (max-width: 1279px) { .run-card-full { display: none; } }
 @media (max-width: 900px) {
   .top-showcase { padding: 48px var(--gutter) 52px; }
   .run-grid { grid-template-columns: 1fr; margin-top: 40px; }

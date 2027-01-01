@@ -1,6 +1,36 @@
 {
   "releases": [
     {
+      "version": "0.72.2",
+      "date": "2027-01-01",
+      "parts": [
+        {
+          "ids": [
+            "deki-editor"
+          ],
+          "text": "### Fixed\n- **Games built for a browser use much less of the processor and move evenly.**\n  They keep to the project's target frame rate and to the screen's refresh. Build\n  your game again to get it."
+        },
+        {
+          "ids": [
+            "deki-engine"
+          ],
+          "text": "### Fixed\n- **A game in a browser keeps to the project's target frame rate.** It ran as\n  often as the browser called it. Now it runs on the whole number of screen\n  refreshes nearest the target: for 60, each one at 60 Hz and every second one at\n  120 and 144.\n- A page that was hidden goes on from where it was, and not with one step as long\n  as it was away."
+        },
+        {
+          "ids": [
+            "deki-rendering"
+          ],
+          "text": "### Changed\n- **Games in a browser, and every game drawn by the GPU, leave the processor far\n  more idle.** With the 2D on the GPU the frame buffer is usually blank, and all\n  of it was still converted each frame to find that out. Blank rows are now seen\n  as they are, without converting them.\n- OpenGL is asked for errors every 64th frame, and not each one: a browser stops\n  until the GPU has answered."
+        },
+        {
+          "ids": [
+            "deki-sdl3-integration"
+          ],
+          "text": "### Fixed\n- **In a browser, frames follow the screen.** They ran on a timer, which drew\n  some that were never shown and out of step with the rest."
+        }
+      ]
+    },
+    {
       "version": "0.72.1",
       "date": "2027-01-01",
       "parts": [

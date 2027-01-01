@@ -36,7 +36,7 @@
       </div>
     </div>
     <div class="run-card">
-      {{ partial "play-game.html" (dict "id" "app-home" "src" "/play/olimex/" "poster" (partial "web-image.html" (dict "src" "/img/olimex-explorer-board.png" "width" 1200)) "title" "ESP32-P4-PC explorer" "play" (T "run_app_play") "smooth" true "width" 1280 "height" 720) }}
+      {{ partial "play-game.html" (dict "id" "app-home" "src" "/play/olimex/" "poster" (partial "web-image.html" (dict "src" "/img/olimex-explorer-board.png" "width" 1200)) "title" "ESP32-P4-PC explorer" "play" (T "run_app_play") "smooth" true "fills" true) }}
       <div class="run-card-body">
         <h2 class="run-card-title">{{ T "run_apps_title" }}</h2>
         <p>{{ T "run_apps_lede" }}</p>

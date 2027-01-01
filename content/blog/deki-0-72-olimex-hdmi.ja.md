@@ -6,8 +6,8 @@ date: 2027-01-01T03:20:00+01:00
 draft: false
 author: "Jai"
 summary: "Olimex ESP32-P4-PC がビルド先に加わりました。HDMI 出力、USB キーボードとマウス、サウンド、イーサネットに対応しています。24 ビット画面ではどの形式の画像も速く描けるようになり、マウスホイールでリストをスクロールできます。"
-cover: "/img/news/olimex-explorer.png"
-coverAlt: "暗い画面に表示された Olimex ESP32-P4-PC の地図。中央の ESP32-P4 の配線が青、オレンジ、緑に光り、横のパネルに接続先が並ぶ。"
+cover: "/img/olimex-explorer-board.png"
+coverAlt: "暗い画面に全体が描かれた Olimex ESP32-P4-PC。コネクターとチップが並ぶ赤い基板と、プロセッサーからグランドまでの項目を選ぶパネル。"
 ---
 
 これまで Deki が動いていたのは、画面の付いたボードでした。**[Olimex ESP32-P4-PC](https://www.olimex.com/Products/IoT/ESP32-P4/ESP32-P4-PC/open-source-hardware)** は違います。パソコンのように、モニターとキーボードとマウスをつないで使います。ESP32-P4 を載せたオープンハードウェアのボードで、このリリースからビルド先として選べます。

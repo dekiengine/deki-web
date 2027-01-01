@@ -6,8 +6,8 @@ date: 2027-01-01T03:20:00+01:00
 draft: false
 author: "Jai"
 summary: "The Olimex ESP32-P4-PC is a build target, with its picture over HDMI, USB keyboards and mice, sound and Ethernet. Every picture format draws fast on 24-bit screens, and the mouse wheel scrolls lists."
-cover: "/img/news/olimex-explorer.png"
-coverAlt: "A map of the Olimex ESP32-P4-PC on a dark screen: the ESP32-P4 in the middle with its wires lit in blue, orange and green, and a panel listing what it is joined to."
+cover: "/img/olimex-explorer-board.png"
+coverAlt: "The Olimex ESP32-P4-PC drawn whole on a dark screen: the red board with its connectors and chips, and a panel of topics to pick, from the processor to ground."
 ---
 
 Until now Deki ran on boards with a screen of their own. This one is different:

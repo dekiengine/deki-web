@@ -5,8 +5,9 @@
 # commit), and submits the changed pages over IndexNow (tools/indexnow.py).
 # Run by hand, it submits every page.
 #
-# A push that adds a post to the news also announces it on Discord
-# (tools/discord-news.py), once the page is live.
+# A push that adds a post to the news, or a small version such as 0.72.1 to the
+# changelog, also announces it on Discord (tools/discord-news.py), once the page
+# is live.
 #
 # Publishing the store rebuilds the site with no push (the deploy hook), so
 # once an hour the store job looks at the store's catalog. When it changed and
@@ -95,15 +96,15 @@ jobs:
           echo "The deploy did not show up within 20 minutes."
           exit 1
 
-      # A new post in the news goes to the Discord server's announcements. Not
+      # A new post or small version goes to the Discord server's announcements. Not
       # when the job is run again, which would announce it twice, and a Discord
       # that is down does not stop the pages from being submitted.
-      - name: Announce new posts on Discord
+      - name: Announce new posts and versions on Discord
         if: github.event_name == 'push' && github.run_attempt == 1
         continue-on-error: true
         env:
           DISCORD_NEWS_WEBHOOK: ${{ secrets.DISCORD_NEWS_WEBHOOK }}
-        run: python3 tools/discord-news.py --old "$RUNNER_TEMP/old" --new "$RUNNER_TEMP/new"
+        run: python3 tools/discord-news.py --old "$RUNNER_TEMP/old" --new "$RUNNER_TEMP/new" --old-changelog "$RUNNER_TEMP/oldsrc/data/changelog.json"
 
       - name: Submit to IndexNow
         run: python3 tools/indexnow.py --old "$RUNNER_TEMP/old" --new "$RUNNER_TEMP/new"

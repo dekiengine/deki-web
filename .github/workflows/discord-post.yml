@@ -1,13 +1,13 @@
-# Announce one post of the news on Discord by hand: one from before posts were
-# announced, or one whose announcement failed. New posts need nothing:
-# indexnow.yml announces them.
+# Announce one post of the news, or one version of the changelog, on Discord by
+# hand: one from before they were announced, or one whose announcement failed.
+# New ones need nothing: indexnow.yml announces them.
 name: Announce a post on Discord
 
 on:
   workflow_dispatch:
     inputs:
       post:
-        description: "The last part of the post's address, such as deki-0-71-home-assistant-panel"
+        description: "The last part of the post's address, such as deki-0-71-home-assistant-panel, or a version, such as 0.72.1"
         required: true
       dry_run:
         description: "Only show what would be sent"
@@ -43,4 +43,4 @@ jobs:
           DRY_RUN: ${{ inputs.dry_run && '--dry-run' || '' }}
         run: |
           hugo --gc --minify --quiet -d "$RUNNER_TEMP/new"
-          python3 tools/discord-news.py --new "$RUNNER_TEMP/new" --post "$POST" $DRY_RUN
+          python3 tools/discord-news.py --new "$RUNNER_TEMP/new" --only "$POST" $DRY_RUN

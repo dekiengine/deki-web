@@ -273,6 +273,26 @@ def art_esp32_integration(d):
         x, y = x + 22, nxt
 
 
+def art_ethernet(d):
+    """The port, its eight contacts and two lights, and the cable to a switch."""
+    d.rectangle([0, 0, 150, 150], fill=FILL, outline=LINE2, width=2)
+    d.rectangle([12, 12, 34, 24], fill=ACCENT)
+    d.rectangle([116, 12, 138, 24], fill=ACCENT_DIM)
+    # The opening, with the steps the plug's catch goes into.
+    d.polygon([(20, 38), (130, 38), (130, 106), (104, 106), (104, 122), (90, 122), (90, 136),
+               (60, 136), (60, 122), (46, 122), (46, 106), (20, 106)], fill=BG, outline=DIM)
+    for i in range(8):
+        x = 33 + i * 12
+        d.line([(x, 40), (x, 64)], fill=GOLD, width=4)
+    # The cable, and the switch it goes to.
+    d.line([(150, 75), (236, 75)], fill=ACCENT, width=4)
+    d.rectangle([236, 48, 396, 102], fill=FILL, outline=LINE2, width=2)
+    for i in range(4):
+        x = 250 + i * 35
+        d.rectangle([x, 66, x + 24, 90], fill=BG, outline=ACCENT if i == 0 else DIM)
+        d.line([(x + 4, 57), (x + 20, 57)], fill=ACCENT if i == 0 else LINE2, width=3)
+
+
 def art_fsm(d):
     """Three states, the transitions between them, and one that loops."""
     states = ((60, 150), (220, 60), (380, 150))
@@ -960,6 +980,7 @@ ART = {
     "deki-desktop-integration": art_desktop_integration,
     "deki-display": art_display,
     "deki-esp32-integration": art_esp32_integration,
+    "deki-ethernet": art_ethernet,
     "deki-fsm": art_fsm,
     "deki-gpio": art_gpio,
     "deki-gps": art_gps,
@@ -1017,7 +1038,12 @@ BRANDS = {
     "deki-clockworkpi-boards": ("clockworkpi-logo.png", 560),
     "deki-elecrow-boards": ("elecrow-logo.png", 600),
     "deki-heltec-boards": ("heltec-logo.png", 480),
+    "deki-olimex-boards": ("olimex-logo.png", 560),
 }
+
+# Marks with a shadow or a white filling drawn into them: only what is in the
+# mark's own red is traced.
+RED = {"olimex-logo.png"}
 
 # Lines in a mark too faint to trace (thinner than a pixel, half transparent),
 # as rotated rectangles: top-left corner, angle, width and height in the PNG's
@@ -1058,7 +1084,12 @@ def inside(p, cs):
 
 def mark_shape(logo, width):
     """The mark's shape, smooth, at width * SS wide, with a margin round it."""
-    a = Image.open(SITE / "static" / "img" / logo).convert("RGBA").getchannel("A")
+    mark = Image.open(SITE / "static" / "img" / logo).convert("RGBA")
+    a = mark.getchannel("A")
+    if logo in RED:
+        red, green, blue, _ = mark.split()
+        own = ImageChops.subtract(red, ImageChops.lighter(green, blue))
+        a = ImageChops.multiply(a, own.point(lambda v: min(255, round(v * 1.2))))
     ox, oy = a.getbbox()[:2]
     a = a.crop(a.getbbox())
     frames = [[(x - ox, y - oy) for x, y in frame_corners(f)] for f in FRAMES.get(logo, [])]
